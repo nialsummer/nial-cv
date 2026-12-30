@@ -502,12 +502,20 @@
       "skills": ["dataweave", "api-security", "soa"]
     },
     {
-      "meta": "Summersolt · Essays",
-      "title": "Startup Decisions & Complexity and Design at Summersolt",
-      "text": "Reflections on architectural trade-offs, system complexity and product decisions while building a marketplace from scratch.",
-      "url": "",
-      "lenses": ["founder"],
-      "skills": ["marketplace"]
+      "meta": "Medium · Summersolt",
+      "title": "Startup Decisions at Summersolt (Architecture of Summersolt, Part 1)",
+      "text": "Early architectural trade-offs and product decisions while building a two-sided marketplace from scratch.",
+      "url": "https://medium.com/@nial_53348/architecture-of-summersolt-548a32a1c4aa",
+      "lenses": ["founder", "enterprise"],
+      "skills": ["marketplace", "enterprise-arch"]
+    },
+    {
+      "meta": "Medium · Summersolt",
+      "title": "Complexity and Design at Summersolt (Architecture of Summersolt, Part 2)",
+      "text": "How complex systems emerge from a clear arrangement of recognizable parts.",
+      "url": "https://medium.com/@nial_53348/part-2-of-summersolts-architecture-a-complex-arrangement-of-recognizable-parts-da0fab98cc7e",
+      "lenses": ["founder", "enterprise"],
+      "skills": ["marketplace", "enterprise-arch"]
     }
   ],
 
