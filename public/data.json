@@ -470,6 +470,54 @@
 
   "publications": [
     {
+      "meta": "Medium · Summersolt",
+      "title": "Startup Decisions at Summersolt (Architecture of Summersolt, Part 1)",
+      "text": "Early architectural trade-offs and product decisions while building a two-sided marketplace from scratch.",
+      "url": "https://medium.com/@nial_53348/architecture-of-summersolt-548a32a1c4aa",
+      "lenses": ["founder", "enterprise"],
+      "skills": ["marketplace", "enterprise-arch"]
+    },
+    {
+      "meta": "Medium · Summersolt",
+      "title": "Complexity and Design at Summersolt (Architecture of Summersolt, Part 2)",
+      "text": "How complex systems emerge from a clear arrangement of recognizable parts.",
+      "url": "https://medium.com/@nial_53348/part-2-of-summersolts-architecture-a-complex-arrangement-of-recognizable-parts-da0fab98cc7e",
+      "lenses": ["founder", "enterprise"],
+      "skills": ["marketplace", "enterprise-arch"]
+    },
+    {
+      "meta": "MuleSoft blog · May 2019",
+      "title": "Streaming in Mule 4",
+      "text": "Part of the Mule 4 redesign series: repeatable streaming architecture for large payloads without memory exhaustion.",
+      "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/streaming-in-mule-4/",
+      "lenses": ["enterprise"],
+      "skills": ["mulesoft", "enterprise-arch"]
+    },
+    {
+      "meta": "MuleSoft blog · May 2019",
+      "title": "Thread management and auto-tuning in Mule 4",
+      "text": "Part of the Mule 4 redesign series: how the runtime classifies tasks and auto-tunes thread pools for throughput.",
+      "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/thread-management-auto-tuning-mule-4/",
+      "lenses": ["enterprise"],
+      "skills": ["mulesoft", "enterprise-arch"]
+    },
+    {
+      "meta": "MuleSoft blog · Mar 2019",
+      "title": "Reactive programming in Mule 4",
+      "text": "Part of the Mule 4 redesign series: non-blocking reactive execution and backpressure in the Mule 4 runtime.",
+      "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/mule-4-reactive-programming/",
+      "lenses": ["enterprise"],
+      "skills": ["mulesoft", "enterprise-arch"]
+    },
+    {
+      "meta": "MuleSoft blog · Feb 2019",
+      "title": "Scale your APIs with Mule 4",
+      "text": "Part of the Mule 4 redesign series: architectural foundations for scaling enterprise API programs on Mule 4.",
+      "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/scale-api-programs-mule-4/",
+      "lenses": ["enterprise"],
+      "skills": ["mulesoft", "api-strategy", "enterprise-arch"]
+    },
+    {
       "meta": "MuleSoft whitepaper · May 2017",
       "title": "Principles of Microservice Security: How to Manage Digital Risk at Scale",
       "text": "Guidelines for addressing security across microservice design, implementation, deployment and management.",
@@ -500,22 +548,6 @@
       "url": "https://blogs.mulesoft.com/dev/getting-started-with-dataweave-part-1/",
       "lenses": ["enterprise"],
       "skills": ["dataweave", "api-security", "soa"]
-    },
-    {
-      "meta": "Medium · Summersolt",
-      "title": "Startup Decisions at Summersolt (Architecture of Summersolt, Part 1)",
-      "text": "Early architectural trade-offs and product decisions while building a two-sided marketplace from scratch.",
-      "url": "https://medium.com/@nial_53348/architecture-of-summersolt-548a32a1c4aa",
-      "lenses": ["founder", "enterprise"],
-      "skills": ["marketplace", "enterprise-arch"]
-    },
-    {
-      "meta": "Medium · Summersolt",
-      "title": "Complexity and Design at Summersolt (Architecture of Summersolt, Part 2)",
-      "text": "How complex systems emerge from a clear arrangement of recognizable parts.",
-      "url": "https://medium.com/@nial_53348/part-2-of-summersolts-architecture-a-complex-arrangement-of-recognizable-parts-da0fab98cc7e",
-      "lenses": ["founder", "enterprise"],
-      "skills": ["marketplace", "enterprise-arch"]
     }
   ],
 
