@@ -14,25 +14,25 @@
       "id": "all",
       "label": "All",
       "headline": "Software & Enterprise Architect · Solutions Engineer · AI Systems Builder",
-      "summary": "Software and enterprise architect with over twenty-five years across software engineering, enterprise integration, API strategy, technical consulting in public sector, healthcare, telecommunications and financial services, and significant thought-leadership for MuleSoft's sales strategy with API-led connectivity. Bridges business objectives and IT capability, from founding and shipping marketplace and consumer products to leading enterprise transformations and building AI-native systems in Rust, SwiftUI, TypeScript and Flutter."
+      "summary": "Software and enterprise architect with over twenty-five years across software engineering, enterprise integration, API strategy, technical consulting in public sector, healthcare, telecommunications and financial services, and significant thought-leadership for MuleSoft's sales strategy with API-led connectivity. Bridged business objectives and IT capability, from founding and shipping marketplace and consumer products to leading enterprise transformations and building AI-native systems in Rust, SwiftUI, TypeScript and Flutter."
     },
     {
       "id": "ai",
       "label": "Agentic AI & Builder",
       "headline": "AI Systems Builder · Agents, MCP, RAG and LLM Gateways",
-      "summary": "Builds agentic systems hands-on: a configurable LLM gateway in Rust at chAI, RAG-constrained synthesis in the Pyr iOS app, and live AI, RAG and MCP demos for state agencies built with Claude Code and Open GSD. Twenty-five years of architecture work keep those systems grounded in governance, security and integration."
+      "summary": "Built agentic systems hands-on: a configurable LLM gateway in Rust at chAI, RAG-constrained synthesis in the Pyr iOS app, and live AI, RAG and MCP demos for state agencies built with Claude Code and Open GSD. Twenty-five years of architecture work kept those systems grounded in governance, security and integration."
     },
     {
       "id": "enterprise",
       "label": "Enterprise & Public-Sector Architecture",
       "headline": "Enterprise Architect · Public Sector, Healthcare and API Strategy",
-      "summary": "Advises state governments on API strategy, data foundations and readiness for agentic AI at Salesforce (MuleSoft), including the Illinois Mobile Driver's License, Ohio DODD's HATEOAS APIs and Indiana's API 2.0 approach. Previously Chief Architect at WellHive, and eight years at MuleSoft as Client Architect and Principal Solutions Consultant."
+      "summary": "Advised state governments on API strategy, data foundations and readiness for agentic AI at Salesforce (MuleSoft), including the Illinois Mobile Driver's License, Ohio DODD's HATEOAS APIs and Indiana's API 2.0 approach. Previously served as Chief Architect at WellHive, and spent eight years at MuleSoft as Client Architect and Principal Solutions Consultant."
     },
     {
       "id": "founder",
       "label": "Founder & CTO",
       "headline": "Founder & CTO · Marketplace, Consumer and AI Products",
-      "summary": "Founded Summersolt and architected its two-sided marketplace for summer camps and extracurricular providers: the CampFire provider platform in Next.js, a Flutter parent app, and strategic acquisition discussions. Co-founded chAI, a Rust AI gateway, and is building Pyr, a direct-to-consumer iOS app, in SwiftUI."
+      "summary": "Founded Summersolt and architected its two-sided marketplace for summer camps and extracurricular providers: the CampFire provider platform in Next.js, a Flutter parent app, and strategic acquisition discussions. Co-founded chAI, a Rust AI gateway, and built Pyr, a direct-to-consumer iOS app, in SwiftUI."
     }
   ],
   "facts": [
@@ -231,7 +231,7 @@
           "embed": true
         }
       ],
-      "summary": "A live demonstration of how an agent is assembled from a model, retrieval and MCP tools, used in the session \"Understanding the Components of an Agent\".",
+      "summary": "A live demonstration of how an agent was assembled from a model, retrieval and MCP tools, used in the session \"Understanding the Components of an Agent\".",
       "facts": [
         {
           "k": "Audience",
@@ -247,7 +247,7 @@
         }
       ],
       "points": [
-        "Shows AI, RAG and MCP working together in one running application.",
+        "Showed AI, RAG and MCP working together in one running application.",
         "Led to ongoing Data Foundations and Agentic Infrastructure consultancy."
       ]
     },
@@ -257,7 +257,7 @@
       "kind": "Claude Desktop plugin",
       "status": "Docs live",
       "title": "Medicaid Claims Integrity Control Review",
-      "blurb": "Claude Desktop plugin showing AI on Salesforce Agentic Infrastructure for an onsite state presentation.",
+      "blurb": "Claude Desktop plugin that demonstrated AI on Salesforce Agentic Infrastructure for an onsite state presentation.",
       "role": "salesforce",
       "lenses": [
         "ai",
@@ -278,7 +278,7 @@
           "embed": true
         }
       ],
-      "summary": "A Claude Desktop plugin that demonstrates AI working with Salesforce Agentic Infrastructure to review Medicaid claims integrity controls.",
+      "summary": "A Claude Desktop plugin that demonstrated AI working with Salesforce Agentic Infrastructure to review Medicaid claims integrity controls.",
       "facts": [
         {
           "k": "Stack",
@@ -301,7 +301,7 @@
       "kind": "AI gateway",
       "status": "Co-founded",
       "title": "chAI: Rust AI gateway",
-      "blurb": "Configurable gateway controlling access to, and content from, multiple LLM providers.",
+      "blurb": "Configurable gateway built in Rust to control access to, and content from, multiple LLM providers.",
       "role": "chai",
       "lenses": [
         "ai",
@@ -312,7 +312,7 @@
         "llm-gateway"
       ],
       "links": [],
-      "summary": "A configurable AI gateway written in Rust that controls access to and content from multiple LLM providers.",
+      "summary": "A configurable AI gateway written in Rust that controlled access to and content from multiple LLM providers.",
       "facts": [
         {
           "k": "Role",
@@ -325,7 +325,7 @@
       ],
       "points": [
         "Multi-language policy extensibility model for third-party developers.",
-        "Deterministic and probabilistic policies evaluate, accept or override upstream AI requests."
+        "Deterministic and probabilistic policies evaluated, accepted or overrode upstream AI requests."
       ]
     },
     {
@@ -466,7 +466,7 @@
         "marketplace"
       ],
       "links": [],
-      "summary": "A direct-to-consumer iOS app that finds AI-driven typological alignments across biblical texts.",
+      "summary": "A direct-to-consumer iOS app built to find AI-driven typological alignments across biblical texts.",
       "facts": [
         {
           "k": "Role",
@@ -496,7 +496,7 @@
       "kind": "Marketplace · Web & Mobile",
       "status": "Live",
       "title": "Summersolt & CampFire",
-      "blurb": "Two-sided marketplace connecting parents with summer camp and extracurricular providers, with drag-and-drop branded storefronts.",
+      "blurb": "Two-sided marketplace built to connect parents with summer camp and extracurricular providers, with drag-and-drop branded storefronts.",
       "role": "summersolt",
       "lenses": [
         "founder",
@@ -577,7 +577,7 @@
         }
       ],
       "points": [
-        "Mule APIs back the license enrollment and maintenance processes."
+        "Mule APIs backed the license enrollment and maintenance processes."
       ]
     },
     {
@@ -613,7 +613,7 @@
         }
       ],
       "points": [
-        "REST and HATEOAS principles keep clients resilient to continuous State-mandated form changes."
+        "Applied REST and HATEOAS principles to keep clients resilient to continuous State-mandated form changes."
       ]
     },
     {
@@ -673,7 +673,7 @@
         }
       ],
       "points": [
-        "Enables claim reconciliation with supporting documentation prior to payment."
+        "Enabled claim reconciliation with supporting documentation prior to payment."
       ]
     }
   ],
@@ -723,7 +723,7 @@
       ],
       "bullets": [
         {
-          "text": "Advises state governments on API strategy, data foundations and agentic AI, and builds the live demos and enablement assets that support that work.",
+          "text": "Advised state governments on API strategy, data foundations and agentic AI, and built the live demos and enablement assets that supported that work.",
           "lenses": [
             "ai",
             "enterprise"
@@ -809,7 +809,7 @@
           ]
         },
         {
-          "text": "**Developer, Pyr** (Nov 2024 – Present): a direct-to-consumer iOS app in **SwiftUI** and **Google Cloud** with AI-driven typological alignments across biblical texts, multi-modal semantic search and multi-perspective RAG-constrained LLM synthesis.",
+          "text": "**Developer, Pyr** (Nov 2024 – Present): designed and built a direct-to-consumer iOS app in **SwiftUI** and **Google Cloud** with AI-driven typological alignments across biblical texts, multi-modal semantic search and multi-perspective RAG-constrained LLM synthesis.",
           "lenses": [
             "founder",
             "ai"
@@ -861,7 +861,7 @@
           ]
         },
         {
-          "text": "Architected a multi-language policy extensibility model so third-party developers can write deterministic and probabilistic policies that evaluate, accept or override upstream AI requests.",
+          "text": "Architected a multi-language policy extensibility model so third-party developers could write deterministic and probabilistic policies that evaluated, accepted or overrode upstream AI requests.",
           "lenses": [
             "ai"
           ]
@@ -1151,7 +1151,7 @@
       ],
       "bullets": [
         {
-          "text": "Working in a carpentry workshop — a decade of hands-on craft and making outside software.",
+          "text": "Worked in a carpentry workshop — a decade of hands-on craft and making outside software.",
           "lenses": []
         }
       ],
@@ -1163,7 +1163,7 @@
     },
     {
       "id": "programming-foundations",
-      "title": "Studying Computer Programming",
+      "title": "Studied Computer Programming",
       "company": "Donahies School of Computing",
       "dates": "1988 – 1990",
       "location": "Dublin, Ireland",
@@ -1180,7 +1180,7 @@
       ],
       "bullets": [
         {
-          "text": "Studying computer programming (C, Unix, Pascal and Assembly).",
+          "text": "Studied computer programming (C, Unix, Pascal and Assembly).",
           "lenses": []
         }
       ],
@@ -1480,7 +1480,7 @@
         {
           "start": 1988,
           "end": 1990,
-          "label": "Studying computer programming"
+          "label": "Studied computer programming"
         }
       ],
       "roleIds": [
@@ -1506,13 +1506,13 @@
         {
           "start": 1990,
           "end": 2000,
-          "label": "Working in a carpentry workshop"
+          "label": "Worked in a carpentry workshop"
         }
       ],
       "roleIds": [
         "carpentry"
       ],
-      "note": "Working in a carpentry workshop — a chapter of craft and hands-on making, outside software.",
+      "note": "Worked in a carpentry workshop — a chapter of craft and hands-on making, outside software.",
       "highlights": []
     },
     {
