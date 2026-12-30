@@ -120,7 +120,7 @@
       "role": "salesforce",
       "lenses": ["ai", "enterprise"],
       "skills": ["mcp", "rag", "claude-code", "open-gsd", "public-sector"],
-      "links": [{ "label": "Open demo", "url": "https://finance-demo-whcsqy5uzq-uc.a.run.app/" }],
+      "links": [{ "label": "Open demo", "url": "https://finance-demo-whcsqy5uzq-uc.a.run.app/", "embed": true }],
       "summary": "A live demonstration of how an agent is assembled from a model, retrieval and MCP tools, used in the session \"Understanding the Components of an Agent\".",
       "facts": [
         { "k": "Audience", "v": "State bodies, including Michigan DHS" },
@@ -219,7 +219,7 @@
       "role": "salesforce",
       "lenses": ["ai"],
       "skills": ["gemini", "dataweave", "mulesoft", "claude-code", "open-gsd"],
-      "links": [{ "label": "Open WeaveLab", "url": "https://weavelab-web--weavelab-27299.us-central1.hosted.app/" }],
+      "links": [{ "label": "Open WeaveLab", "url": "https://weavelab-web--weavelab-27299.us-central1.hosted.app/", "embed": true }],
       "summary": "An interactive DataWeave education platform with Gemini assistance, built to overcome the limits of the Playground and public documentation.",
       "facts": [
         { "k": "Assistant", "v": "Gemini" },
@@ -238,7 +238,7 @@
       "role": "salesforce",
       "lenses": ["ai"],
       "skills": ["claude-code", "open-gsd"],
-      "links": [{ "label": "Read docs", "url": "https://open-gsd-docs-33048.web.app/" }],
+      "links": [{ "label": "Read docs", "url": "https://open-gsd-docs-33048.web.app/", "embed": true }],
       "summary": "Internal enablement documentation introducing Claude Code and Open GSD.",
       "facts": [{ "k": "Purpose", "v": "Internal enablement" }],
       "points": []

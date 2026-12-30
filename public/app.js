@@ -112,7 +112,11 @@
           '<div class="card-foot">' +
             '<button type="button" class="link-btn" data-open="' + esc(a.id) + '" aria-haspopup="dialog">Details</button>' +
             (primary
-              ? '<a href="' + esc(primary.url) + '" target="_blank" rel="noopener noreferrer">' + esc(primary.label) + ' <span aria-hidden="true">↗</span></a>'
+              ? '<a href="' + esc(primary.url) + '"' +
+                (primary.embed
+                  ? ' data-embed="true" data-embed-title="' + esc(a.title) + '"'
+                  : ' target="_blank" rel="noopener noreferrer"') +
+                '>' + esc(primary.label) + (primary.embed ? '' : ' <span aria-hidden="true">↗</span>') + '</a>'
               : '<span class="muted">No public link</span>') +
           "</div>" +
         "</div>";
@@ -284,7 +288,11 @@
       '<div><p class="sub-label">Trace a skill</p><div class="chip-row">' + r.skills.map(function (s) { return chip(s, false); }).join("") + "</div></div>" +
       '<div class="sheet-actions">' +
         (r.links || []).map(function (l) {
-          return '<a class="btn btn-primary" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' <span aria-hidden="true">↗</span></a>';
+          return '<a class="btn btn-primary" href="' + esc(l.url) + '"' +
+            (l.embed
+              ? ' data-embed="true" data-embed-title="' + esc(r.title) + '"'
+              : ' target="_blank" rel="noopener noreferrer"') +
+            '>' + esc(l.label) + (l.embed ? '' : ' <span aria-hidden="true">↗</span>') + '</a>';
         }).join("") +
         (role ? '<button type="button" class="btn btn-ghost" data-goto-role="' + esc(role.id) + '">See role: ' + esc(role.company) + "</button>" : "") +
       "</div>";
@@ -295,6 +303,32 @@
   $("sheet-close").addEventListener("click", function () { sheet.close(); });
   /* Click on the backdrop (the dialog element itself) closes. Esc is native. */
   sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
+
+  /* ---------- in-page overlay viewer ---------- */
+  var viewer = $("viewer");
+  var viewerFrame = $("viewer-frame");
+  var viewerStage = $("viewer-stage");
+  function openViewer(url, title) {
+    if (sheet.open) sheet.close();
+    $("viewer-title").textContent = title || "Preview";
+    try { $("viewer-url").textContent = new URL(url).host; } catch (e) { $("viewer-url").textContent = url; }
+    $("viewer-external").href = url;
+    viewerStage.classList.remove("is-loaded");
+    viewerFrame.src = url;
+    if (!viewer.open) viewer.showModal();
+  }
+  viewerFrame.addEventListener("load", function () {
+    if (viewerFrame.src && viewerFrame.src !== "about:blank") viewerStage.classList.add("is-loaded");
+  });
+  function closeViewer() {
+    if (viewer.open) viewer.close();
+  }
+  viewer.addEventListener("close", function () {
+    viewerFrame.src = "about:blank";
+    viewerStage.classList.remove("is-loaded");
+  });
+  $("viewer-close").addEventListener("click", closeViewer);
+  viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
 
   /* ---------- state ---------- */
   function setLens(id) {
@@ -406,6 +440,12 @@
 
   /* ---------- global delegated clicks ---------- */
   document.addEventListener("click", function (e) {
+    var embedLink = e.target.closest("a[data-embed='true']");
+    if (embedLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      openViewer(embedLink.href, embedLink.dataset.embedTitle || embedLink.textContent.trim());
+      return;
+    }
     var t = e.target.closest("[data-skill], [data-open], [data-goto-role]");
     if (!t) return;
     if (t.dataset.skill) {
