@@ -1145,7 +1145,7 @@
         {
           "label": "Carpentry",
           "start": "1990-01",
-          "end": "2000-01",
+          "end": "2000-05",
           "lane": 0
         }
       ],
@@ -1172,9 +1172,9 @@
       "tags": [],
       "spans": [
         {
-          "label": "Programming",
-          "start": "1988-09",
-          "end": "1990-06",
+          "label": "Student",
+          "start": "1988-01",
+          "end": "1990-01",
           "lane": 0
         }
       ],
