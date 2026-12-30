@@ -397,7 +397,18 @@
           "v": "Claude Code and Open GSD"
         }
       ],
-      "points": []
+      "points": [],
+      "gallery": [
+        { "src": "images/mfs/mfs-01-open-app.webp", "caption": "Launching Mule Flow Studio via /open-app in Claude Desktop" },
+        { "src": "images/mfs/mfs-02-inline-flow.webp", "caption": "Inline MCP App — flow diagram rendered inside the conversation" },
+        { "src": "images/mfs/mfs-03-inline-mcp.webp", "caption": "Inline MCP App — Tools, Resources & Prompts inspector" },
+        { "src": "images/mfs/mfs-04-mcp-overview.webp", "caption": "Full-window view — MCP server tools, resources & session gate" },
+        { "src": "images/mfs/mfs-05-flow-trace.webp", "caption": "Inbound & outbound pathway tracing across Mule flows" },
+        { "src": "images/mfs/mfs-06-mcp-try.webp", "caption": "Interactive MCP Try console — live JSON-RPC request runner" },
+        { "src": "images/mfs/mfs-07-xml-source.webp", "caption": "Live XML flow slice, global configs & property inspector" },
+        { "src": "images/mfs/mfs-08-dataweave.webp", "caption": "Embedded DataWeave 2.0 Playground with live execution" },
+        { "src": "images/mfs/mfs-09-var-lineage.webp", "caption": "Variable lineage tracing (Set / Used highlighted across flow)" }
+      ]
     },
     {
       "id": "weavelab",
