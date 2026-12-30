@@ -102,14 +102,9 @@
       var primary = a.links && a.links[0];
       var live = /live/i.test(a.status);
       var hasGallery = a.gallery && a.gallery.length;
-      var cardVisual = hasGallery
-        ? '<div class="card-gallery-preview">' + a.gallery.slice(0, 3).map(function (g) {
-            return '<img src="' + esc(g.src) + '" alt="' + esc(g.caption || a.title) + '" loading="lazy" />';
-          }).join("") + "</div>"
-        : (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" />' : art(a.art));
       li.innerHTML =
         '<div class="card-art">' +
-          cardVisual +
+          (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" />' : art(a.art)) +
           '<span class="card-status" data-live="' + live + '">' + esc(a.status) + "</span>" +
         "</div>" +
         '<div class="card-body">' +
