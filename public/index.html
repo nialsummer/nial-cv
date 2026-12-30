@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nial Darbey CV</title>
+  <meta name="claude:search" content="Interactive curriculum vitae for Nial Darbey, software and enterprise architect, solutions engineer, founder and AI systems builder. Visitors switch audience lenses, browse a showcase of live demos and projects, and click skills to trace them through a career timeline. Dark navy hero with blueprint grid, cobalt and amber accents, light and dark themes. Also called a resume site or portfolio." />
+  <meta name="description" content="Nial Darbey: Software & Enterprise Architect, Solutions Engineer at Salesforce (MuleSoft), Founder & CTO, and AI systems builder with 25+ years across public sector, healthcare, telecom and enterprise integration." />
+  <meta property="og:title" content="Nial Darbey — Curriculum Vitae" />
+  <meta property="og:description" content="Software & Enterprise Architect · Solutions Engineer · Founder & CTO · AI Systems Builder (25+ years)" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0C1730" />
+  <script>
+    /* Apply a saved theme before first paint. */
+    try { var t = localStorage.getItem("cv-theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand" aria-label="Nial Darbey, back to top"><span class="brand-mark" aria-hidden="true">ND</span><span class="brand-name">Nial Darbey</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#career">Career</a>
+        <a href="#writing">Writing</a>
+        <a href="#education">Education</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark theme">
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+        <a href="Nial_Darbey_CV.pdf" download="Nial_Darbey_CV.pdf" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>
+          <span>PDF</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: always dark "drawing sheet" panel in both themes -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow">Curriculum vitae · Okemos, Michigan</p>
+          <h1 id="hero-name">Nial Darbey</h1>
+          <p class="hero-headline" id="lens-headline">Software &amp; Enterprise Architect · Solutions Engineer · AI Systems Builder</p>
+          <p class="hero-summary" id="lens-summary">Software and enterprise architect with over twenty-five years across software engineering, enterprise integration, API strategy and technical consulting in public sector, healthcare, telecommunications and financial services.</p>
+          <div class="hero-cta">
+            <a href="Nial_Darbey_CV.pdf" download="Nial_Darbey_CV.pdf" class="btn btn-signal">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>
+              <span>Download PDF</span><span class="btn-note">2 pages</span>
+            </a>
+            <a href="mailto:nial@summersolt.com" class="btn btn-ghost">Email Nial</a>
+            <a href="https://www.linkedin.com/in/nial-darbey-4347794/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="titleblock" aria-label="At a glance">
+          <dl id="facts"></dl>
+          <div class="titleblock-contact">
+            <div class="contact-line">
+              <a href="mailto:nial@summersolt.com">nial@summersolt.com</a>
+              <button type="button" id="copy-email" class="mini-btn">Copy</button>
+            </div>
+            <div class="contact-line"><a href="tel:+14156225326">(415) 622-5326</a></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LENS BAR: sticky audience switch + live filter status -->
+    <div class="lensbar" id="lensbar">
+      <div class="wrap lensbar-inner">
+        <span class="lensbar-label" id="lens-label">View as</span>
+        <div class="lens-tabs" id="lens-tabs" role="radiogroup" aria-labelledby="lens-label"></div>
+        <div class="filter-status" id="filter-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <section id="work" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Selected work</h2>
+          <p>Live demos, tools and products built hands-on. Open one for the details.</p>
+        </header>
+        <ul class="showcase" id="showcase"></ul>
+      </div>
+    </section>
+
+    <section id="career" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Career</h2>
+          <p>Select a skill or domain to trace it through the roles and work.</p>
+        </header>
+
+        <div class="strip" id="strip" aria-label="Career timeline, 2000 to today"></div>
+
+        <div class="career-grid">
+          <aside class="skills" id="skills" aria-label="Skills and domains"></aside>
+          <ol class="roles" id="roles"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Writing</h2>
+          <p>Whitepapers, technical series and essays.</p>
+        </header>
+        <ul class="pubs" id="pubs"></ul>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Education &amp; languages</h2>
+        </header>
+        <div class="edu" id="edu"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-title">Take the two-page version with you.</p>
+        <p class="footer-sub">References available on request.</p>
+      </div>
+      <div class="hero-cta">
+        <a href="Nial_Darbey_CV.pdf" download="Nial_Darbey_CV.pdf" class="btn btn-signal">Download PDF</a>
+        <a href="mailto:nial@summersolt.com" class="btn btn-ghost">nial@summersolt.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DETAIL SHEET: one dialog reused for work items and engagement deep-dives -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <p class="eyebrow" id="sheet-kind"></p>
+        <button type="button" class="icon-btn" id="sheet-close" aria-label="Close details">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </header>
+      <div id="sheet-body"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="wrap noscript">This page needs JavaScript for the interactive view. <a href="Nial_Darbey_CV.pdf">Download the PDF instead.</a></div>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

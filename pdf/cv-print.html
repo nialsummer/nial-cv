@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nial Darbey — Curriculum Vitae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: Letter;
+      margin: 0.48in 0.5in;
+    }
+
+    :root {
+      --ink: #0D1626;
+      --ink-2: #36435A;
+      --ink-3: #5B677B;
+      --line: #D3DADC;
+      --line-strong: #A9B4BD;
+      --paper: #F1F4F3;
+      --accent: #1B45C4;
+      --signal: #A65200;
+      --signal-fill: #F2A93B;
+      --sheet: #0C1730;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font: 400 8.85pt/1.39 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink-2);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Header: 3pt navy top rule, 0.75pt ink bottom rule */
+    .header {
+      border-top: 3pt solid var(--sheet);
+      border-bottom: 0.75pt solid var(--ink);
+      padding: 9px 0 9px;
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .name {
+      margin: 0;
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 800;
+      font-stretch: 116%;
+      font-size: 25pt;
+      line-height: 1.02;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+      font-stretch: 104%;
+      font-size: 10pt;
+      color: var(--ink);
+    }
+
+    .contact {
+      text-align: right;
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      font-weight: 400;
+      font-size: 7.8pt;
+      line-height: 1.5;
+      color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .contact a {
+      color: var(--ink-2);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      font-weight: 500;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      border-bottom: 0.5pt solid var(--line);
+      padding-bottom: 2.5px;
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--ink-2);
+    }
+
+    /* Competencies: Plex Mono 7.5pt, 0.5pt border, 2pt radius, white fill */
+    .competencies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 5px;
+      margin-top: 6px;
+    }
+
+    .competencies span {
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      font-size: 7.3pt;
+      font-weight: 400;
+      color: var(--ink-2);
+      background: #FFFFFF;
+      border: 0.5pt solid var(--line-strong);
+      border-radius: 2pt;
+      padding: 1.5px 6px;
+    }
+
+    /* Roles */
+    .role {
+      margin-bottom: 8.5px;
+      break-inside: avoid;
+    }
+
+    .role:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .role-title {
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      font-stretch: 106%;
+      font-size: 10.2pt;
+      color: var(--ink);
+    }
+
+    .role-company {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .role-dates {
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      font-weight: 400;
+      font-size: 7.8pt;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .role-sub {
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      font-size: 7.5pt;
+      color: var(--ink-3);
+      margin: 1px 0 3px;
+    }
+
+    ul {
+      margin: 3px 0 0;
+      padding-left: 14px;
+    }
+
+    li {
+      margin-bottom: 2.2px;
+      color: var(--ink-2);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Callout: #F1F4F3 background, 2pt amber left rule, Plex Mono #A65200 headings */
+    .assets-box {
+      margin-top: 5px;
+      padding: 6px 9px;
+      background: var(--paper);
+      border-left: 2pt solid var(--signal-fill);
+      border-radius: 2pt;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-size: 8.2pt;
+    }
+
+    .assets-box h4 {
+      margin: 0 0 3px;
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      font-size: 7.2pt;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--signal);
+    }
+
+    .assets-box ul {
+      margin: 0;
+      padding-left: 13px;
+    }
+
+    .assets-box li {
+      margin-bottom: 2px;
+    }
+
+    /* Two-column grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 18px;
+    }
+
+    .skill-row {
+      margin-bottom: 4px;
+      font-size: 8.6pt;
+    }
+
+    .pub-list {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 8.6pt;
+    }
+
+    .pub-list li {
+      margin-bottom: 2.5px;
+    }
+
+    .edu-item {
+      margin-bottom: 4px;
+      font-size: 8.6pt;
+    }
+
+    .muted {
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      font-size: 7.7pt;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      margin-top: 9px;
+      padding-top: 5px;
+      border-top: 0.5pt solid var(--line);
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      font-size: 7.5pt;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1 class="name">Nial Darbey</h1>
+      <p class="subtitle">Software &amp; Enterprise Architect &middot; Solutions Engineer &middot; AI Systems Builder</p>
+    </div>
+    <div class="contact">
+      <div>Okemos, Michigan</div>
+      <div><a href="mailto:nial@summersolt.com">nial@summersolt.com</a> &middot; (415) 622-5326</div>
+      <div><a href="https://www.linkedin.com/in/nial-darbey-4347794/">linkedin.com/in/nial-darbey-4347794</a></div>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">Professional Summary</h2>
+    <p class="summary">
+      Software and enterprise architect with 25+ years across software engineering, enterprise integration, API strategy, and technical consulting in public sector, healthcare, telecommunications, and financial services. Bridges business objectives and IT capability&mdash;from founding and shipping marketplace and consumer products to leading enterprise transformations and building AI-native systems in Rust, SwiftUI, TypeScript, and Flutter.
+    </p>
+    <div class="competencies">
+      <span>Software &amp; Enterprise Architecture</span>
+      <span>API Strategy &amp; Security</span>
+      <span>Agentic AI, MCP &amp; RAG</span>
+      <span>LLM Gateways</span>
+      <span>Domain-Driven Design</span>
+      <span>Business Process Improvement</span>
+      <span>Digital Transformation</span>
+      <span>Agile, DevOps &amp; CI/CD</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Professional Experience</h2>
+
+    <div class="role">
+      <div class="role-header">
+        <div><span class="role-title">Solutions Engineer</span> &mdash; <span class="role-company">Salesforce (MuleSoft)</span></div>
+        <div class="role-dates">Aug 2025 &ndash; Present</div>
+      </div>
+      <ul>
+        <li>Oversaw planning and rollout of the <strong>State of Illinois Secretary of State Mobile Driving License</strong>, backed by Mule APIs for license enrollment and maintenance processes.</li>
+        <li>Designed the replacement of a brittle API architecture between the <strong>State of Ohio Dept. of Developmental Disabilities</strong>, county boards, and third-party vendors for Medicaid benefits questionnaires, applying <strong>REST &amp; HATEOAS</strong> principles for resilience to continuous State-mandated form changes.</li>
+        <li>Designed an <strong>AI-driven solution</strong> for State Education Departments&rsquo; Excess Costs process, enabling claim reconciliation with supporting documentation prior to payment.</li>
+        <li>Strategized with the <strong>State of Indiana Office of Technology</strong> on an <strong>API 2.0</strong> Enterprise Architecture approach across all agencies, and with the <strong>Indiana Management Performance Hub</strong> on a federated Data Management rollout readying agencies for agentic AI.</li>
+      </ul>
+      <div class="assets-box">
+        <div>
+          <h4>Customer-Oriented Assets &amp; Demos</h4>
+          <ul>
+            <li><a href="https://carahevents.carahsoft.com/Register/80121-midweek-with-mulesoft-demystifying-agentic-systems-with-mulesoft">Demystifying Agentic Systems with MuleSoft</a> &mdash; Public Carahsoft webinar.</li>
+            <li><strong>Understanding Components of an Agent</strong> &mdash; Presented to State bodies incl. <strong>Michigan DHS</strong> (repeat session for 70+ attendees, ongoing consultancy); live <a href="https://finance-demo-whcsqy5uzq-uc.a.run.app/">AI, RAG &amp; MCP Demo</a> (Claude Code / Open GSD).</li>
+            <li><strong>Medicaid Claims Integrity Review Plugin</strong> &mdash; Claude Desktop plugin showcasing AI &amp; Salesforce Agentic Infrastructure (MuleSoft, Informatica, Data360, Tableau); <a href="https://minn-dhs-ai-infrastructure.web.app/#/">Docs</a>.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Internal Assets (Claude Code &amp; Open GSD)</h4>
+          <ul>
+            <li><strong>Agentic MuleSoft Studio / ACB</strong> &mdash; Reimagined as an <strong>MCP Apps</strong> agentic experience for Claude Desktop, Codex, and Copilot.</li>
+            <li><a href="https://weavelab-web--weavelab-27299.us-central1.hosted.app/">WeaveLab</a> &mdash; Gemini-assisted DataWeave education platform overcoming Playground and public doc limitations.</li>
+            <li><a href="https://open-gsd-docs-33048.web.app/">Intro to Claude Code &amp; Open GSD</a> &mdash; Internal enablement documentation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-header">
+        <div><span class="role-title">Founder &amp; CTO</span> &mdash; <span class="role-company">Summersolt (including Pyr)</span></div>
+        <div class="role-dates">Oct 2022 &ndash; Present &middot; Okemos, MI</div>
+      </div>
+      <ul>
+        <li>Founded and architected a two-sided marketplace platform connecting parents with summer camp and extracurricular providers for rapid discovery, comparison, reservation, and payment.</li>
+        <li>Built the provider storefront and admin application (<strong>CampFire</strong>) in <strong>Next.js</strong> on <strong>Google Cloud</strong>, featuring drag-and-drop storefronts, dynamic pricing policy calculation, and custom registration forms.</li>
+        <li>Built the cross-platform parent mobile application in <strong>Flutter</strong> backed by <strong>Google Cloud</strong>, and led strategic discussions around potential acquisition.</li>
+        <li><strong>Developer, Pyr</strong> (<em>Nov 2024 &ndash; Present</em>): Designing and developing a direct-to-consumer iOS app (<strong>SwiftUI</strong> + <strong>Google Cloud</strong>) enabling AI-driven typological alignments across biblical texts, multi-modal semantic search, and multi-perspective RAG-constrained LLM synthesis.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-header">
+        <div><span class="role-title">Co-Founder &amp; Developer</span> &mdash; <span class="role-company">chAI</span></div>
+        <div class="role-dates">Apr 2025 &ndash; Aug 2025</div>
+      </div>
+      <ul>
+        <li>Designed and developed a configurable <strong>AI gateway in Rust</strong> controlling access to and content from multiple LLM providers.</li>
+        <li>Architected a multi-language policy extensibility model allowing third-party developers to write deterministic and probabilistic policies that evaluate, accept, or override upstream AI requests.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-header">
+        <div><span class="role-title">Software Engineer</span> &mdash; <span class="role-company">Stealth Clinical Healthcare Startup</span></div>
+        <div class="role-dates">Jun 2024 &ndash; Nov 2024</div>
+      </div>
+      <ul>
+        <li>Designed and built a native <strong>SwiftUI</strong> prototype for a clinical healthcare marketplace startup.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-header">
+        <div><span class="role-title">Chief Architect</span> &mdash; <span class="role-company">WellHive</span></div>
+        <div class="role-dates">Apr 2020 &ndash; Sep 2022 &middot; Michigan</div>
+      </div>
+      <ul>
+        <li>Led business process analysis and architectural improvement for the rollout of WellHive&rsquo;s appointment scheduling, care coordination, and insurance capture and collection systems serving US Veterans across VA and community care providers.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-header">
+        <div><span class="role-title">Client Architect &amp; Principal Solutions Consultant</span> &mdash; <span class="role-company">MuleSoft</span></div>
+        <div class="role-dates">Feb 2012 &ndash; Apr 2020</div>
+      </div>
+      <div class="role-sub">Client Architect (2018&ndash;2020, East Lansing, MI) &middot; Principal Solutions Consultant (2012&ndash;2018, San Francisco Bay Area &amp; Buenos Aires)</div>
+      <ul>
+        <li>Led the design and implementation of enterprise-wide API-driven integration solutions ensuring scalability, security, and business alignment across global enterprise clients.</li>
+        <li>Partnered with executive and technical stakeholders to define IT and API strategies, provide enterprise architecture governance, and enforce industry security standards (OAuth 2.0, federated identity, API policies).</li>
+        <li>Led stakeholder workshops and technical presentations, authored MuleSoft whitepapers on API and microservices security, and guided enterprise adoption of DevOps and CI/CD practices.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-header">
+        <div><span class="role-title">Earlier Engineering, Architecture &amp; Academic Roles</span></div>
+        <div class="role-dates">May 2000 &ndash; Feb 2012 &middot; Germany &amp; Dublin, Ireland</div>
+      </div>
+      <ul>
+        <li><strong>Senior Web Developer, EMBL</strong> (<em>2009&ndash;2012</em>): Developed the PhD and PostDoc Recruitment System and maintained standalone and web-based applications.</li>
+        <li><strong>SOA Architect, Meteor Mobile Communications</strong> (<em>2007&ndash;2009, Dublin</em>): Designed services, domain model messages, and Oracle Service Bus implementations for the Billing Replacement &amp; SOA Architecture program.</li>
+        <li><strong>Senior Oracle Service Bus Developer, Zurich Insurance</strong> (<em>2007</em>): Built ALSB message flows and WSDL Subversion deployment monitoring tooling.</li>
+        <li><strong>Lecturer of Computing Science, Griffith College Dublin</strong> (<em>2005&ndash;2007, Dublin</em>): Taught Honours Degree modules in Java Programming, Object-Oriented Design, and VB.NET.</li>
+        <li><strong>Senior Software Engineer, Beaumont Hospital</strong> (<em>2000&ndash;2007, Dublin</em>): Led engineering teams building Nurse Rostering and Disease Management systems on JBoss and WebLogic (JSP/EJB).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="break-inside: avoid;">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="grid-2">
+      <div>
+        <div class="skill-row"><strong>Languages, Frameworks &amp; AI Tooling:</strong> Claude Code, Open GSD, Rust, Swift (SwiftUI), TypeScript / JavaScript (Next.js), Dart (Flutter), Java</div>
+        <div class="skill-row"><strong>Cloud &amp; DevOps:</strong> Google Cloud Platform (GCP), AWS, Docker, Kubernetes, CI/CD</div>
+      </div>
+      <div>
+        <div class="skill-row"><strong>Integration &amp; APIs:</strong> MuleSoft Anypoint Platform, ESB (Mule, Oracle Service Bus), REST &amp; HATEOAS, SOAP APIs, OAuth 2.0, Message Brokers</div>
+        <div class="skill-row"><strong>Data &amp; AI:</strong> Agentic AI &amp; MCP, RAG, Multi-Modal Semantic Search, LLM Policy Gateways, Gemini, SQL, NoSQL</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="break-inside: avoid;">
+    <h2 class="section-title">Selected Publications</h2>
+    <ul class="pub-list">
+      <li><a href="https://www.mulesoft.com/lp/whitepaper/api/digital-risk-management"><em>Principles of Microservice Security: How to Manage Digital Risk at Scale</em></a> &mdash; MuleSoft Whitepaper <span class="muted">(May 2017)</span></li>
+      <li><a href="https://www.mulesoft.com/lp/whitepaper/api/microservices-best-practices"><em>Best Practices for Microservices</em></a> &mdash; MuleSoft Whitepaper <span class="muted">(May 2016)</span></li>
+      <li><a href="https://www.mulesoft.com/lp/whitepaper/api/protect-APIs"><em>Protect Your APIs</em></a> &mdash; MuleSoft Whitepaper <span class="muted">(Jan 2016)</span></li>
+      <li><a href="https://blogs.mulesoft.com/dev/getting-started-with-dataweave-part-1/"><em>Getting Started with DataWeave</em></a>, <em>Securing Your Web APIs</em> &amp; <em>SOA School</em> &mdash; MuleSoft Technical Series <span class="muted">(2013&ndash;2015)</span></li>
+      <li><em>Startup Decisions at Summersolt</em> &amp; <em>Complexity and Design at Summersolt</em> &mdash; Summersolt Essays</li>
+    </ul>
+  </section>
+
+  <section class="section" style="break-inside: avoid;">
+    <h2 class="section-title">Education &amp; Languages</h2>
+    <div class="grid-2">
+      <div>
+        <div class="edu-item"><strong>BSc in Computer Science</strong> &mdash; Griffith College Dublin <span class="muted">(2001&ndash;2004)</span></div>
+        <div class="edu-item"><strong>National Certificate in Computer Programming</strong> &mdash; Donahies School of Computing <span class="muted">(1988&ndash;1991)</span></div>
+      </div>
+      <div>
+        <div class="edu-item"><strong>Languages:</strong> English (Native/Bilingual), Spanish (Native/Bilingual), German (Limited Working, CEFR B2 &mdash; Heidelberg Sprachschule)</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    <span>NIAL DARBEY &middot; CURRICULUM VITAE</span>
+    <span>REFERENCES AVAILABLE UPON REQUEST</span>
+  </div>
+</body>
+</html>

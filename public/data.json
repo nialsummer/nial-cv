@@ -1,0 +1,524 @@
+{
+  "person": {
+    "name": "Nial Darbey",
+    "location": "Okemos, Michigan",
+    "email": "nial@summersolt.com",
+    "phone": "(415) 622-5326",
+    "phoneHref": "tel:+14156225326",
+    "linkedin": "https://www.linkedin.com/in/nial-darbey-4347794/",
+    "linkedinLabel": "linkedin.com/in/nial-darbey-4347794",
+    "pdf": "Nial_Darbey_CV.pdf"
+  },
+
+  "lenses": [
+    {
+      "id": "all",
+      "label": "All",
+      "headline": "Software & Enterprise Architect · Solutions Engineer · AI Systems Builder",
+      "summary": "Software and enterprise architect with over twenty-five years across software engineering, enterprise integration, API strategy and technical consulting in public sector, healthcare, telecommunications and financial services. Bridges business objectives and IT capability, from founding and shipping marketplace and consumer products to leading enterprise transformations and building AI-native systems in Rust, SwiftUI, TypeScript and Flutter."
+    },
+    {
+      "id": "ai",
+      "label": "Agentic AI & Builder",
+      "headline": "AI Systems Builder · Agents, MCP, RAG and LLM Gateways",
+      "summary": "Builds agentic systems hands-on: a configurable LLM gateway in Rust at chAI, RAG-constrained synthesis in the Pyr iOS app, and live AI, RAG and MCP demos for state agencies built with Claude Code and Open GSD. Twenty-five years of architecture work keep those systems grounded in governance, security and integration."
+    },
+    {
+      "id": "enterprise",
+      "label": "Enterprise & Public-Sector Architecture",
+      "headline": "Enterprise Architect · Public Sector, Healthcare and API Strategy",
+      "summary": "Advises state governments on API strategy, data foundations and readiness for agentic AI at Salesforce (MuleSoft), including the Illinois Mobile Driver's License, Ohio DODD's HATEOAS APIs and Indiana's API 2.0 approach. Previously Chief Architect at WellHive, and eight years at MuleSoft as Client Architect and Principal Solutions Consultant."
+    },
+    {
+      "id": "founder",
+      "label": "Founder & CTO",
+      "headline": "Founder & CTO · Marketplace, Consumer and AI Products",
+      "summary": "Founded Summersolt and architected its two-sided marketplace for summer camps and extracurricular providers: the CampFire provider platform in Next.js, a Flutter parent app, and strategic acquisition discussions. Co-founded chAI, a Rust AI gateway, and is building Pyr, a direct-to-consumer iOS app, in SwiftUI."
+    }
+  ],
+
+  "facts": [
+    { "k": "Now", "v": "Solutions Engineer, Salesforce (MuleSoft)" },
+    { "k": "Also", "v": "Founder & CTO, Summersolt · Developer, Pyr" },
+    { "k": "Experience", "v": "25+ years, since 2000" },
+    { "k": "Sectors", "v": "Public sector, healthcare, telecom, financial services" },
+    { "k": "Languages", "v": "English and Spanish (bilingual) · German (B2)" }
+  ],
+
+  "skillGroups": [
+    {
+      "label": "AI & agents",
+      "skills": [
+        { "id": "mcp", "label": "Agentic AI & MCP" },
+        { "id": "rag", "label": "RAG & semantic search" },
+        { "id": "claude-code", "label": "Claude Code" },
+        { "id": "open-gsd", "label": "Open GSD" },
+        { "id": "llm-gateway", "label": "LLM gateways & policy" },
+        { "id": "gemini", "label": "Gemini" }
+      ]
+    },
+    {
+      "label": "Languages & frameworks",
+      "skills": [
+        { "id": "rust", "label": "Rust" },
+        { "id": "swiftui", "label": "Swift / SwiftUI" },
+        { "id": "typescript", "label": "TypeScript / Next.js" },
+        { "id": "flutter", "label": "Dart / Flutter" },
+        { "id": "java", "label": "Java" },
+        { "id": "dataweave", "label": "DataWeave" }
+      ]
+    },
+    {
+      "label": "Integration & APIs",
+      "skills": [
+        { "id": "mulesoft", "label": "MuleSoft Anypoint" },
+        { "id": "rest", "label": "REST & HATEOAS" },
+        { "id": "api-security", "label": "API security & OAuth 2.0" },
+        { "id": "microservices", "label": "Microservices" },
+        { "id": "soa", "label": "SOA / ESB" }
+      ],
+      "also": "SOAP APIs, message brokers"
+    },
+    {
+      "label": "Cloud & delivery",
+      "skills": [
+        { "id": "gcp", "label": "Google Cloud" },
+        { "id": "cicd", "label": "CI/CD & DevOps" }
+      ],
+      "also": "AWS, Docker, Kubernetes, SQL, NoSQL"
+    },
+    {
+      "label": "Architecture & strategy",
+      "skills": [
+        { "id": "enterprise-arch", "label": "Enterprise architecture" },
+        { "id": "api-strategy", "label": "API strategy" },
+        { "id": "data-strategy", "label": "Data strategy" },
+        { "id": "bpi", "label": "Business process improvement" }
+      ],
+      "also": "Domain-driven design, stakeholder management"
+    },
+    {
+      "label": "Domains",
+      "skills": [
+        { "id": "public-sector", "label": "Public sector" },
+        { "id": "healthcare", "label": "Healthcare" },
+        { "id": "telecom", "label": "Telecom" },
+        { "id": "financial", "label": "Insurance & finance" },
+        { "id": "marketplace", "label": "Marketplaces & consumer" }
+      ]
+    }
+  ],
+
+  "assets": [
+    {
+      "id": "michigan-demo",
+      "art": "rag",
+      "kind": "Live demo",
+      "status": "Live",
+      "title": "AI, RAG & MCP live demo",
+      "blurb": "The working demo behind \"Understanding the Components of an Agent\", presented to state bodies including Michigan DHS.",
+      "role": "salesforce",
+      "lenses": ["ai", "enterprise"],
+      "skills": ["mcp", "rag", "claude-code", "open-gsd", "public-sector"],
+      "links": [{ "label": "Open demo", "url": "https://finance-demo-whcsqy5uzq-uc.a.run.app/" }],
+      "summary": "A live demonstration of how an agent is assembled from a model, retrieval and MCP tools, used in the session \"Understanding the Components of an Agent\".",
+      "facts": [
+        { "k": "Audience", "v": "State bodies, including Michigan DHS" },
+        { "k": "Result", "v": "Repeat session for 70+ attendees" },
+        { "k": "Built with", "v": "Claude Code and Open GSD" }
+      ],
+      "points": [
+        "Shows AI, RAG and MCP working together in one running application.",
+        "Led to ongoing Data Foundations and Agentic Infrastructure consultancy."
+      ]
+    },
+    {
+      "id": "carahsoft-webinar",
+      "art": "talk",
+      "kind": "Webinar",
+      "status": "Public",
+      "title": "Demystifying Agentic Systems with MuleSoft",
+      "blurb": "Public Carahsoft \"Midweek with MuleSoft\" webinar on agentic AI for government audiences.",
+      "role": "salesforce",
+      "lenses": ["ai", "enterprise"],
+      "skills": ["mcp", "mulesoft", "public-sector"],
+      "links": [{ "label": "View webinar", "url": "https://carahevents.carahsoft.com/Register/80121-midweek-with-mulesoft-demystifying-agentic-systems-with-mulesoft" }],
+      "summary": "A public webinar on agentic AI, hosted by Carahsoft in the \"Midweek with MuleSoft\" series.",
+      "facts": [
+        { "k": "Format", "v": "Public webinar" },
+        { "k": "Host", "v": "Carahsoft" }
+      ],
+      "points": []
+    },
+    {
+      "id": "medicaid-plugin",
+      "art": "plugin",
+      "kind": "Claude Desktop plugin",
+      "status": "Docs live",
+      "title": "Medicaid Claims Integrity Control Review",
+      "blurb": "Claude Desktop plugin showing AI on Salesforce Agentic Infrastructure for an onsite state presentation.",
+      "role": "salesforce",
+      "lenses": ["ai", "enterprise"],
+      "skills": ["mcp", "claude-code", "open-gsd", "mulesoft", "healthcare", "public-sector"],
+      "links": [{ "label": "Read docs", "url": "https://minn-dhs-ai-infrastructure.web.app/#/" }],
+      "summary": "A Claude Desktop plugin that demonstrates AI working with Salesforce Agentic Infrastructure to review Medicaid claims integrity controls.",
+      "facts": [
+        { "k": "Stack", "v": "MuleSoft, Informatica, Data360, Tableau" },
+        { "k": "Setting", "v": "Onsite presentation" },
+        { "k": "Built with", "v": "Claude Code and GSD" }
+      ],
+      "points": []
+    },
+    {
+      "id": "chai-gateway",
+      "art": "gateway",
+      "kind": "AI gateway",
+      "status": "Co-founded",
+      "title": "chAI: Rust AI gateway",
+      "blurb": "Configurable gateway controlling access to, and content from, multiple LLM providers.",
+      "role": "chai",
+      "lenses": ["ai", "founder"],
+      "skills": ["rust", "llm-gateway"],
+      "links": [],
+      "summary": "A configurable AI gateway written in Rust that controls access to and content from multiple LLM providers.",
+      "facts": [
+        { "k": "Role", "v": "Co-Founder & Developer" },
+        { "k": "Language", "v": "Rust" }
+      ],
+      "points": [
+        "Multi-language policy extensibility model for third-party developers.",
+        "Deterministic and probabilistic policies evaluate, accept or override upstream AI requests."
+      ]
+    },
+    {
+      "id": "mcp-apps",
+      "art": "ide",
+      "kind": "MCP Apps",
+      "status": "Internal",
+      "title": "Agentic MuleSoft Studio",
+      "blurb": "Anypoint Code Builder reimagined as an MCP Apps experience for Claude Desktop, Codex and Copilot.",
+      "role": "salesforce",
+      "lenses": ["ai"],
+      "skills": ["mcp", "mulesoft", "claude-code", "open-gsd"],
+      "links": [],
+      "summary": "MuleSoft Studio / Anypoint Code Builder reimagined as an agentic experience delivered through MCP Apps.",
+      "facts": [
+        { "k": "Runs in", "v": "Claude Desktop, Codex, Copilot" },
+        { "k": "Purpose", "v": "Internal enablement" },
+        { "k": "Built with", "v": "Claude Code and Open GSD" }
+      ],
+      "points": []
+    },
+    {
+      "id": "weavelab",
+      "art": "lab",
+      "kind": "Web app",
+      "status": "Live",
+      "title": "WeaveLab",
+      "blurb": "Gemini-assisted interactive platform for learning DataWeave.",
+      "role": "salesforce",
+      "lenses": ["ai"],
+      "skills": ["gemini", "dataweave", "mulesoft", "claude-code", "open-gsd"],
+      "links": [{ "label": "Open WeaveLab", "url": "https://weavelab-web--weavelab-27299.us-central1.hosted.app/" }],
+      "summary": "An interactive DataWeave education platform with Gemini assistance, built to overcome the limits of the Playground and public documentation.",
+      "facts": [
+        { "k": "Assistant", "v": "Gemini" },
+        { "k": "Purpose", "v": "Internal enablement" },
+        { "k": "Built with", "v": "Claude Code and Open GSD" }
+      ],
+      "points": []
+    },
+    {
+      "id": "open-gsd-docs",
+      "art": "docs",
+      "kind": "Documentation",
+      "status": "Live",
+      "title": "Introduction to Claude Code & Open GSD",
+      "blurb": "Enablement documentation for building with Claude Code and Open GSD.",
+      "role": "salesforce",
+      "lenses": ["ai"],
+      "skills": ["claude-code", "open-gsd"],
+      "links": [{ "label": "Read docs", "url": "https://open-gsd-docs-33048.web.app/" }],
+      "summary": "Internal enablement documentation introducing Claude Code and Open GSD.",
+      "facts": [{ "k": "Purpose", "v": "Internal enablement" }],
+      "points": []
+    },
+    {
+      "id": "pyr",
+      "art": "ios",
+      "kind": "iOS app",
+      "status": "In development",
+      "title": "Pyr",
+      "blurb": "Direct-to-consumer iOS app for AI-driven typological alignments across biblical texts.",
+      "role": "summersolt",
+      "lenses": ["ai", "founder"],
+      "skills": ["swiftui", "rag", "gcp", "marketplace"],
+      "links": [],
+      "summary": "A direct-to-consumer iOS app that finds AI-driven typological alignments across biblical texts.",
+      "facts": [
+        { "k": "Role", "v": "Developer, since Nov 2024" },
+        { "k": "Stack", "v": "SwiftUI, Google Cloud" }
+      ],
+      "points": [
+        "Multi-modal semantic search.",
+        "Multi-perspective, RAG-constrained LLM synthesis."
+      ]
+    }
+  ],
+
+  "engagements": [
+    {
+      "id": "illinois-mdl",
+      "kind": "Engagement",
+      "title": "Illinois Mobile Driver's License",
+      "client": "State of Illinois, Secretary of State",
+      "blurb": "Planning and rollout of the mobile driver's license, backed by Mule APIs.",
+      "role": "salesforce",
+      "lenses": ["enterprise"],
+      "skills": ["mulesoft", "public-sector", "api-strategy"],
+      "summary": "Oversaw planning and rollout of the State of Illinois Secretary of State Mobile Driver's License.",
+      "facts": [
+        { "k": "Client", "v": "State of Illinois, Secretary of State" },
+        { "k": "Platform", "v": "Mule APIs" }
+      ],
+      "points": ["Mule APIs back the license enrollment and maintenance processes."]
+    },
+    {
+      "id": "ohio-dodd",
+      "kind": "Engagement",
+      "title": "Ohio DODD HATEOAS APIs",
+      "client": "State of Ohio, Department of Developmental Disabilities",
+      "blurb": "Replaced a brittle API architecture for Medicaid benefits questionnaires.",
+      "role": "salesforce",
+      "lenses": ["enterprise"],
+      "skills": ["rest", "mulesoft", "public-sector", "healthcare", "enterprise-arch"],
+      "summary": "Designed the replacement of a brittle API architecture between the department, county boards and third-party vendors for Medicaid benefits questionnaires.",
+      "facts": [
+        { "k": "Client", "v": "State of Ohio, Department of Developmental Disabilities" },
+        { "k": "Parties", "v": "County boards and third-party vendors" },
+        { "k": "Pattern", "v": "REST & HATEOAS" }
+      ],
+      "points": ["REST and HATEOAS principles keep clients resilient to continuous State-mandated form changes."]
+    },
+    {
+      "id": "indiana-api2",
+      "kind": "Engagement",
+      "title": "Indiana API 2.0 & agentic data strategy",
+      "client": "State of Indiana, Office of Technology and Management Performance Hub",
+      "blurb": "Enterprise architecture approach for state service delivery, plus federated data management.",
+      "role": "salesforce",
+      "lenses": ["enterprise", "ai"],
+      "skills": ["api-strategy", "enterprise-arch", "data-strategy", "mcp", "public-sector"],
+      "summary": "Strategized with the State of Indiana on an API 2.0 Enterprise Architecture approach and a federated data management rollout.",
+      "facts": [
+        { "k": "Clients", "v": "Indiana Office of Technology; Indiana Management Performance Hub" },
+        { "k": "Scope", "v": "All state agencies" }
+      ],
+      "points": [
+        "API 2.0 Enterprise Architecture approach to improve State service delivery across all agencies.",
+        "Federated Data Management rollout to ready agencies for agentic AI."
+      ]
+    },
+    {
+      "id": "excess-costs",
+      "kind": "Engagement",
+      "title": "Excess Costs claim reconciliation",
+      "client": "State Education Departments",
+      "blurb": "AI-driven reconciliation of claims with supporting documentation before payment.",
+      "role": "salesforce",
+      "lenses": ["ai", "enterprise"],
+      "skills": ["mcp", "public-sector"],
+      "summary": "Designed an AI-driven solution for State Education Departments' Excess Costs process.",
+      "facts": [{ "k": "Client", "v": "State Education Departments" }],
+      "points": ["Enables claim reconciliation with supporting documentation prior to payment."]
+    }
+  ],
+
+  "roles": [
+    {
+      "id": "salesforce",
+      "title": "Solutions Engineer",
+      "company": "Salesforce (MuleSoft)",
+      "dates": "Aug 2025 – Present",
+      "location": "",
+      "lenses": ["ai", "enterprise"],
+      "skills": ["mulesoft", "mcp", "claude-code", "open-gsd", "rest", "rag", "enterprise-arch", "api-strategy", "data-strategy", "public-sector", "healthcare", "dataweave", "gemini"],
+      "tags": ["mulesoft", "mcp", "claude-code", "open-gsd", "rest", "rag", "enterprise-arch", "public-sector"],
+      "spans": [{ "label": "Salesforce", "start": "2025-08", "end": null, "lane": 0 }],
+      "bullets": [
+        { "text": "Advises state governments on API strategy, data foundations and agentic AI, and builds the live demos and enablement assets that support that work.", "lenses": ["ai", "enterprise"] }
+      ],
+      "engagements": ["illinois-mdl", "ohio-dodd", "indiana-api2", "excess-costs"],
+      "assets": ["michigan-demo", "carahsoft-webinar", "medicaid-plugin", "mcp-apps", "weavelab", "open-gsd-docs"]
+    },
+    {
+      "id": "summersolt",
+      "title": "Founder & CTO",
+      "company": "Summersolt · including Pyr",
+      "dates": "Oct 2022 – Present",
+      "location": "Okemos, MI",
+      "lenses": ["founder", "ai"],
+      "skills": ["swiftui", "typescript", "flutter", "gcp", "rag", "marketplace"],
+      "tags": ["swiftui", "typescript", "flutter", "gcp", "rag", "marketplace"],
+      "spans": [{ "label": "Summersolt · Pyr", "start": "2022-10", "end": null, "lane": 1 }],
+      "bullets": [
+        { "text": "Founded and architected a two-sided marketplace connecting parents with summer camp and extracurricular providers for discovery, comparison, reservation and payment.", "lenses": ["founder"] },
+        { "text": "Built the provider admin and storefront platform (**CampFire**) in **Next.js** on **Google Cloud**: drag-and-drop branded storefronts, dynamic pricing policy calculation and custom registration form authoring.", "lenses": ["founder"] },
+        { "text": "Built the cross-platform parent mobile app in **Flutter** on **Google Cloud**, and led strategic discussions around potential acquisition.", "lenses": ["founder"] },
+        { "text": "**Developer, Pyr** (Nov 2024 – Present): a direct-to-consumer iOS app in **SwiftUI** and **Google Cloud** with AI-driven typological alignments across biblical texts, multi-modal semantic search and multi-perspective RAG-constrained LLM synthesis.", "lenses": ["founder", "ai"] }
+      ],
+      "engagements": [],
+      "assets": ["pyr"]
+    },
+    {
+      "id": "chai",
+      "title": "Co-Founder & Developer",
+      "company": "chAI",
+      "dates": "Apr 2025 – Aug 2025",
+      "location": "",
+      "lenses": ["ai", "founder"],
+      "skills": ["rust", "llm-gateway"],
+      "tags": ["rust", "llm-gateway"],
+      "spans": [{ "label": "chAI", "start": "2025-04", "end": "2025-08", "lane": 0 }],
+      "bullets": [
+        { "text": "Designed and developed a configurable **AI gateway in Rust** controlling access to and content from multiple LLM providers.", "lenses": ["ai", "founder"] },
+        { "text": "Architected a multi-language policy extensibility model so third-party developers can write deterministic and probabilistic policies that evaluate, accept or override upstream AI requests.", "lenses": ["ai"] }
+      ],
+      "engagements": [],
+      "assets": ["chai-gateway"]
+    },
+    {
+      "id": "stealth",
+      "title": "Software Engineer",
+      "company": "Stealth clinical healthcare startup",
+      "dates": "Jun 2024 – Nov 2024",
+      "location": "",
+      "lenses": ["ai", "founder"],
+      "skills": ["swiftui", "healthcare", "marketplace"],
+      "tags": ["swiftui", "healthcare", "marketplace"],
+      "spans": [{ "label": "Stealth startup", "start": "2024-06", "end": "2024-11", "lane": 0 }],
+      "bullets": [
+        { "text": "Designed and built a native **SwiftUI** prototype for a clinical healthcare marketplace startup.", "lenses": ["ai", "founder"] }
+      ],
+      "engagements": [],
+      "assets": []
+    },
+    {
+      "id": "wellhive",
+      "title": "Chief Architect",
+      "company": "WellHive",
+      "dates": "Apr 2020 – Sep 2022",
+      "location": "Michigan",
+      "lenses": ["enterprise"],
+      "skills": ["enterprise-arch", "healthcare", "bpi"],
+      "tags": ["enterprise-arch", "healthcare", "bpi"],
+      "spans": [{ "label": "WellHive", "start": "2020-04", "end": "2022-09", "lane": 0 }],
+      "bullets": [
+        { "text": "Led business process analysis and architectural improvement for the rollout of WellHive's appointment scheduling, care coordination, and insurance capture and collection systems.", "lenses": ["enterprise"] },
+        { "text": "Supported mission-critical healthcare workflows connecting US Veterans with VA and community care providers.", "lenses": ["enterprise"] }
+      ],
+      "engagements": [],
+      "assets": []
+    },
+    {
+      "id": "mulesoft",
+      "title": "Client Architect & Principal Solutions Consultant",
+      "company": "MuleSoft",
+      "dates": "Feb 2012 – Apr 2020",
+      "location": "East Lansing, MI · San Francisco · Buenos Aires",
+      "note": "Client Architect (2018–2020) · Principal Solutions Consultant (2012–2018)",
+      "lenses": ["enterprise"],
+      "skills": ["mulesoft", "api-security", "microservices", "cicd", "api-strategy", "enterprise-arch", "dataweave"],
+      "tags": ["mulesoft", "api-security", "microservices", "api-strategy", "cicd"],
+      "spans": [{ "label": "MuleSoft", "start": "2012-02", "end": "2020-04", "lane": 0 }],
+      "bullets": [
+        { "text": "Led the design and implementation of enterprise-wide API-driven integration solutions for scalability, security and alignment with business goals across global accounts.", "lenses": ["enterprise"] },
+        { "text": "Partnered with executive and IT stakeholders to define integration and API strategies, establish enterprise architecture governance, and enforce security standards (OAuth 2.0, federated identity, API policies).", "lenses": ["enterprise"] },
+        { "text": "Delivered technical workshops and executive presentations, and published MuleSoft whitepapers on microservices security and API best practices.", "lenses": ["enterprise"] },
+        { "text": "Guided customer adoption of DevOps and CI/CD practices to streamline software delivery.", "lenses": ["enterprise"] }
+      ],
+      "engagements": [],
+      "assets": []
+    },
+    {
+      "id": "earlier",
+      "title": "Earlier engineering, architecture & academic roles",
+      "company": "EMBL · Meteor · Zurich Insurance · Griffith College Dublin · Beaumont Hospital",
+      "dates": "May 2000 – Feb 2012",
+      "location": "Germany · Dublin, Ireland",
+      "lenses": ["enterprise"],
+      "skills": ["java", "soa", "telecom", "financial", "healthcare"],
+      "tags": ["java", "soa", "telecom", "financial", "healthcare"],
+      "spans": [
+        { "label": "Beaumont Hospital", "start": "2000-05", "end": "2007-01", "lane": 0 },
+        { "label": "Zurich", "start": "2007-01", "end": "2007-07", "lane": 0 },
+        { "label": "Meteor", "start": "2007-07", "end": "2009-03", "lane": 0 },
+        { "label": "EMBL", "start": "2009-03", "end": "2012-02", "lane": 0 },
+        { "label": "Griffith College", "start": "2005-02", "end": "2007-07", "lane": 1 }
+      ],
+      "bullets": [
+        { "text": "**Senior Web Developer, EMBL** (2009–2012): developed the PhD and PostDoc Recruitment System alongside standalone and web-based institutional applications.", "lenses": ["enterprise"] },
+        { "text": "**SOA Architect, Meteor Mobile Communications** (2007–2009, Dublin): designed services, domain model messages and Oracle Service Bus implementations for the Billing Replacement & SOA Architecture program.", "lenses": ["enterprise"] },
+        { "text": "**Senior Oracle Service Bus Developer, Zurich Insurance** (2007): built ALSB message flows and WSDL Subversion deployment monitoring tooling.", "lenses": ["enterprise"] },
+        { "text": "**Lecturer of Computing Science, Griffith College Dublin** (2005–2007): taught Honours Degree modules in Java Programming, Object-Oriented Design and VB.NET.", "lenses": ["enterprise"] },
+        { "text": "**Senior Software Engineer, Beaumont Hospital** (2000–2007, Dublin): led engineering teams developing Nurse Rostering and Disease Management systems on JBoss and WebLogic (JSP/EJB).", "lenses": ["enterprise"] }
+      ],
+      "engagements": [],
+      "assets": []
+    }
+  ],
+
+  "publications": [
+    {
+      "meta": "MuleSoft whitepaper · May 2017",
+      "title": "Principles of Microservice Security: How to Manage Digital Risk at Scale",
+      "text": "Guidelines for addressing security across microservice design, implementation, deployment and management.",
+      "url": "https://www.mulesoft.com/lp/whitepaper/api/digital-risk-management",
+      "lenses": ["enterprise"],
+      "skills": ["api-security", "microservices"]
+    },
+    {
+      "meta": "MuleSoft whitepaper · May 2016",
+      "title": "Best Practices for Microservices",
+      "text": "Architectural patterns and governance practices for enterprise microservices adoption.",
+      "url": "https://www.mulesoft.com/lp/whitepaper/api/microservices-best-practices",
+      "lenses": ["enterprise"],
+      "skills": ["microservices", "enterprise-arch"]
+    },
+    {
+      "meta": "MuleSoft whitepaper · Jan 2016",
+      "title": "Protect Your APIs",
+      "text": "Enterprise API protection strategies, OAuth 2.0, federated identity and policy enforcement.",
+      "url": "https://www.mulesoft.com/lp/whitepaper/api/protect-APIs",
+      "lenses": ["enterprise"],
+      "skills": ["api-security"]
+    },
+    {
+      "meta": "MuleSoft technical series · 2013–2015",
+      "title": "Getting Started with DataWeave, Securing Web APIs & SOA School",
+      "text": "Technical guides covering DataWeave transformations, SOAP-to-REST modernization and enterprise security.",
+      "url": "https://blogs.mulesoft.com/dev/getting-started-with-dataweave-part-1/",
+      "lenses": ["enterprise"],
+      "skills": ["dataweave", "api-security", "soa"]
+    },
+    {
+      "meta": "Summersolt · Essays",
+      "title": "Startup Decisions & Complexity and Design at Summersolt",
+      "text": "Reflections on architectural trade-offs, system complexity and product decisions while building a marketplace from scratch.",
+      "url": "",
+      "lenses": ["founder"],
+      "skills": ["marketplace"]
+    }
+  ],
+
+  "education": [
+    { "title": "BSc in Computer Science", "school": "Griffith College Dublin", "meta": "2001 – 2004 · Dublin, Ireland" },
+    { "title": "National Certificate in Computer Programming", "school": "Donahies School of Computing", "meta": "1988 – 1991 · C, Unix, Pascal, Assembly" }
+  ],
+
+  "languages": [
+    { "name": "English", "level": "Native / bilingual" },
+    { "name": "Spanish", "level": "Native / bilingual" },
+    { "name": "German", "level": "Limited working (CEFR B2, Heidelberg Sprachschule)" }
+  ]
+}
