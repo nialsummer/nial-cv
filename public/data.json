@@ -520,6 +520,7 @@
       "gallery": [
         { "src": "images/pyr/pyr-bible.webp", "caption": "Holy Bible — Old & New Testament" },
         { "src": "images/pyr/pyr-gospels.webp", "caption": "New Testament — Gospels" },
+        { "src": "images/pyr/pyr-john-ch1.webp", "caption": "John Chapter 1 — Context, typological alignments & commentary" },
         { "src": "images/pyr/pyr-prayer.webp", "caption": "Prayer — Rosary (Joyful Mysteries)" },
         { "src": "images/pyr/pyr-fathers.webp", "caption": "Church Fathers — Apostolic" },
         { "src": "images/pyr/pyr-doctors.webp", "caption": "Doctors of the Church — Scholastic" }
