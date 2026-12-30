@@ -9,7 +9,6 @@
     "linkedinLabel": "linkedin.com/in/nial-darbey-4347794",
     "pdf": "Nial_Darbey_CV.pdf"
   },
-
   "lenses": [
     {
       "id": "all",
@@ -36,79 +35,175 @@
       "summary": "Founded Summersolt and architected its two-sided marketplace for summer camps and extracurricular providers: the CampFire provider platform in Next.js, a Flutter parent app, and strategic acquisition discussions. Co-founded chAI, a Rust AI gateway, and is building Pyr, a direct-to-consumer iOS app, in SwiftUI."
     }
   ],
-
   "facts": [
-    { "k": "Now", "v": "Solutions Engineer, Salesforce (MuleSoft)" },
-    { "k": "Also", "v": "Founder & CTO, Summersolt · Developer, Pyr" },
-    { "k": "Experience", "v": "25+ years, since 2000" },
-    { "k": "Sectors", "v": "Public sector, healthcare, telecom, financial services" },
-    { "k": "Languages", "v": "English and Spanish (bilingual) · German (B2)" }
+    {
+      "k": "Now",
+      "v": "Solutions Engineer, Salesforce (MuleSoft)"
+    },
+    {
+      "k": "Also",
+      "v": "Founder & CTO, Summersolt · Developer, Pyr"
+    },
+    {
+      "k": "Experience",
+      "v": "25+ years, since 2000"
+    },
+    {
+      "k": "Sectors",
+      "v": "Public sector, healthcare, telecom, financial services"
+    },
+    {
+      "k": "Languages",
+      "v": "English and Spanish (bilingual) · German (B2)"
+    }
   ],
-
   "skillGroups": [
     {
       "label": "AI & agents",
       "skills": [
-        { "id": "mcp", "label": "Agentic AI & MCP" },
-        { "id": "rag", "label": "RAG & semantic search" },
-        { "id": "claude-code", "label": "Claude Code" },
-        { "id": "open-gsd", "label": "Open GSD" },
-        { "id": "llm-gateway", "label": "LLM gateways & policy" },
-        { "id": "gemini", "label": "Gemini" }
+        {
+          "id": "mcp",
+          "label": "Agentic AI & MCP"
+        },
+        {
+          "id": "rag",
+          "label": "RAG & semantic search"
+        },
+        {
+          "id": "claude-code",
+          "label": "Claude Code"
+        },
+        {
+          "id": "open-gsd",
+          "label": "Open GSD"
+        },
+        {
+          "id": "llm-gateway",
+          "label": "LLM gateways & policy"
+        },
+        {
+          "id": "gemini",
+          "label": "Gemini"
+        }
       ]
     },
     {
       "label": "Languages & frameworks",
       "skills": [
-        { "id": "rust", "label": "Rust" },
-        { "id": "swiftui", "label": "Swift / SwiftUI" },
-        { "id": "typescript", "label": "TypeScript / Next.js" },
-        { "id": "flutter", "label": "Dart / Flutter" },
-        { "id": "java", "label": "Java" },
-        { "id": "dataweave", "label": "DataWeave" }
+        {
+          "id": "rust",
+          "label": "Rust"
+        },
+        {
+          "id": "swiftui",
+          "label": "Swift / SwiftUI"
+        },
+        {
+          "id": "typescript",
+          "label": "TypeScript / Next.js"
+        },
+        {
+          "id": "flutter",
+          "label": "Dart / Flutter"
+        },
+        {
+          "id": "java",
+          "label": "Java"
+        },
+        {
+          "id": "dataweave",
+          "label": "DataWeave"
+        }
       ]
     },
     {
       "label": "Integration & APIs",
       "skills": [
-        { "id": "mulesoft", "label": "MuleSoft Anypoint" },
-        { "id": "rest", "label": "REST & HATEOAS" },
-        { "id": "api-security", "label": "API security & OAuth 2.0" },
-        { "id": "microservices", "label": "Microservices" },
-        { "id": "soa", "label": "SOA / ESB" }
+        {
+          "id": "mulesoft",
+          "label": "MuleSoft Anypoint"
+        },
+        {
+          "id": "rest",
+          "label": "REST & HATEOAS"
+        },
+        {
+          "id": "api-security",
+          "label": "API security & OAuth 2.0"
+        },
+        {
+          "id": "microservices",
+          "label": "Microservices"
+        },
+        {
+          "id": "soa",
+          "label": "SOA / ESB"
+        }
       ],
       "also": "SOAP APIs, message brokers"
     },
     {
       "label": "Cloud & delivery",
       "skills": [
-        { "id": "gcp", "label": "Google Cloud" },
-        { "id": "cicd", "label": "CI/CD & DevOps" }
+        {
+          "id": "gcp",
+          "label": "Google Cloud"
+        },
+        {
+          "id": "cicd",
+          "label": "CI/CD & DevOps"
+        }
       ],
       "also": "AWS, Docker, Kubernetes, SQL, NoSQL"
     },
     {
       "label": "Architecture & strategy",
       "skills": [
-        { "id": "enterprise-arch", "label": "Enterprise architecture" },
-        { "id": "api-strategy", "label": "API strategy" },
-        { "id": "data-strategy", "label": "Data strategy" },
-        { "id": "bpi", "label": "Business process improvement" }
+        {
+          "id": "enterprise-arch",
+          "label": "Enterprise architecture"
+        },
+        {
+          "id": "api-strategy",
+          "label": "API strategy"
+        },
+        {
+          "id": "data-strategy",
+          "label": "Data strategy"
+        },
+        {
+          "id": "bpi",
+          "label": "Business process improvement"
+        }
       ],
       "also": "Domain-driven design, stakeholder management"
     },
     {
       "label": "Domains",
       "skills": [
-        { "id": "public-sector", "label": "Public sector" },
-        { "id": "healthcare", "label": "Healthcare" },
-        { "id": "telecom", "label": "Telecom" },
-        { "id": "financial", "label": "Insurance & finance" },
-        { "id": "marketplace", "label": "Marketplaces & consumer" }
+        {
+          "id": "public-sector",
+          "label": "Public sector"
+        },
+        {
+          "id": "healthcare",
+          "label": "Healthcare"
+        },
+        {
+          "id": "telecom",
+          "label": "Telecom"
+        },
+        {
+          "id": "financial",
+          "label": "Insurance & finance"
+        },
+        {
+          "id": "marketplace",
+          "label": "Marketplaces & consumer"
+        }
       ]
     }
   ],
-
   "assets": [
     {
       "id": "michigan-demo",
@@ -118,14 +213,38 @@
       "title": "AI, RAG & MCP live demo",
       "blurb": "The working demo behind \"Understanding the Components of an Agent\", presented to state bodies including Michigan DHS.",
       "role": "salesforce",
-      "lenses": ["ai", "enterprise"],
-      "skills": ["mcp", "rag", "claude-code", "open-gsd", "public-sector"],
-      "links": [{ "label": "Open demo", "url": "https://finance-demo-whcsqy5uzq-uc.a.run.app/", "embed": true }],
+      "lenses": [
+        "ai",
+        "enterprise"
+      ],
+      "skills": [
+        "mcp",
+        "rag",
+        "claude-code",
+        "open-gsd",
+        "public-sector"
+      ],
+      "links": [
+        {
+          "label": "Open demo",
+          "url": "https://finance-demo-whcsqy5uzq-uc.a.run.app/",
+          "embed": true
+        }
+      ],
       "summary": "A live demonstration of how an agent is assembled from a model, retrieval and MCP tools, used in the session \"Understanding the Components of an Agent\".",
       "facts": [
-        { "k": "Audience", "v": "State bodies, including Michigan DHS" },
-        { "k": "Result", "v": "Repeat session for 70+ attendees" },
-        { "k": "Built with", "v": "Claude Code and Open GSD" }
+        {
+          "k": "Audience",
+          "v": "State bodies, including Michigan DHS"
+        },
+        {
+          "k": "Result",
+          "v": "Repeat session for 70+ attendees"
+        },
+        {
+          "k": "Built with",
+          "v": "Claude Code and Open GSD"
+        }
       ],
       "points": [
         "Shows AI, RAG and MCP working together in one running application.",
@@ -140,13 +259,31 @@
       "title": "Demystifying Agentic Systems with MuleSoft",
       "blurb": "Public Carahsoft \"Midweek with MuleSoft\" webinar on agentic AI for government audiences.",
       "role": "salesforce",
-      "lenses": ["ai", "enterprise"],
-      "skills": ["mcp", "mulesoft", "public-sector"],
-      "links": [{ "label": "View webinar", "url": "https://carahevents.carahsoft.com/Register/80121-midweek-with-mulesoft-demystifying-agentic-systems-with-mulesoft" }],
+      "lenses": [
+        "ai",
+        "enterprise"
+      ],
+      "skills": [
+        "mcp",
+        "mulesoft",
+        "public-sector"
+      ],
+      "links": [
+        {
+          "label": "View webinar",
+          "url": "https://carahevents.carahsoft.com/Register/80121-midweek-with-mulesoft-demystifying-agentic-systems-with-mulesoft"
+        }
+      ],
       "summary": "A public webinar on agentic AI, hosted by Carahsoft in the \"Midweek with MuleSoft\" series.",
       "facts": [
-        { "k": "Format", "v": "Public webinar" },
-        { "k": "Host", "v": "Carahsoft" }
+        {
+          "k": "Format",
+          "v": "Public webinar"
+        },
+        {
+          "k": "Host",
+          "v": "Carahsoft"
+        }
       ],
       "points": []
     },
@@ -158,14 +295,39 @@
       "title": "Medicaid Claims Integrity Control Review",
       "blurb": "Claude Desktop plugin showing AI on Salesforce Agentic Infrastructure for an onsite state presentation.",
       "role": "salesforce",
-      "lenses": ["ai", "enterprise"],
-      "skills": ["mcp", "claude-code", "open-gsd", "mulesoft", "healthcare", "public-sector"],
-      "links": [{ "label": "Read docs", "url": "https://minn-dhs-ai-infrastructure.web.app/#/", "embed": true }],
+      "lenses": [
+        "ai",
+        "enterprise"
+      ],
+      "skills": [
+        "mcp",
+        "claude-code",
+        "open-gsd",
+        "mulesoft",
+        "healthcare",
+        "public-sector"
+      ],
+      "links": [
+        {
+          "label": "Read docs",
+          "url": "https://minn-dhs-ai-infrastructure.web.app/#/",
+          "embed": true
+        }
+      ],
       "summary": "A Claude Desktop plugin that demonstrates AI working with Salesforce Agentic Infrastructure to review Medicaid claims integrity controls.",
       "facts": [
-        { "k": "Stack", "v": "MuleSoft, Informatica, Data360, Tableau" },
-        { "k": "Setting", "v": "Onsite presentation" },
-        { "k": "Built with", "v": "Claude Code and GSD" }
+        {
+          "k": "Stack",
+          "v": "MuleSoft, Informatica, Data360, Tableau"
+        },
+        {
+          "k": "Setting",
+          "v": "Onsite presentation"
+        },
+        {
+          "k": "Built with",
+          "v": "Claude Code and GSD"
+        }
       ],
       "points": []
     },
@@ -177,13 +339,25 @@
       "title": "chAI: Rust AI gateway",
       "blurb": "Configurable gateway controlling access to, and content from, multiple LLM providers.",
       "role": "chai",
-      "lenses": ["ai", "founder"],
-      "skills": ["rust", "llm-gateway"],
+      "lenses": [
+        "ai",
+        "founder"
+      ],
+      "skills": [
+        "rust",
+        "llm-gateway"
+      ],
       "links": [],
       "summary": "A configurable AI gateway written in Rust that controls access to and content from multiple LLM providers.",
       "facts": [
-        { "k": "Role", "v": "Co-Founder & Developer" },
-        { "k": "Language", "v": "Rust" }
+        {
+          "k": "Role",
+          "v": "Co-Founder & Developer"
+        },
+        {
+          "k": "Language",
+          "v": "Rust"
+        }
       ],
       "points": [
         "Multi-language policy extensibility model for third-party developers.",
@@ -198,14 +372,30 @@
       "title": "Agentic MuleSoft Studio",
       "blurb": "Anypoint Code Builder reimagined as an MCP Apps experience for Claude Desktop, Codex and Copilot.",
       "role": "salesforce",
-      "lenses": ["ai"],
-      "skills": ["mcp", "mulesoft", "claude-code", "open-gsd"],
+      "lenses": [
+        "ai"
+      ],
+      "skills": [
+        "mcp",
+        "mulesoft",
+        "claude-code",
+        "open-gsd"
+      ],
       "links": [],
       "summary": "MuleSoft Studio / Anypoint Code Builder reimagined as an agentic experience delivered through MCP Apps.",
       "facts": [
-        { "k": "Runs in", "v": "Claude Desktop, Codex, Copilot" },
-        { "k": "Purpose", "v": "Internal enablement" },
-        { "k": "Built with", "v": "Claude Code and Open GSD" }
+        {
+          "k": "Runs in",
+          "v": "Claude Desktop, Codex, Copilot"
+        },
+        {
+          "k": "Purpose",
+          "v": "Internal enablement"
+        },
+        {
+          "k": "Built with",
+          "v": "Claude Code and Open GSD"
+        }
       ],
       "points": []
     },
@@ -217,14 +407,37 @@
       "title": "WeaveLab",
       "blurb": "Gemini-assisted interactive platform for learning DataWeave.",
       "role": "salesforce",
-      "lenses": ["ai"],
-      "skills": ["gemini", "dataweave", "mulesoft", "claude-code", "open-gsd"],
-      "links": [{ "label": "Open WeaveLab", "url": "https://weavelab-web--weavelab-27299.us-central1.hosted.app/", "embed": true }],
+      "lenses": [
+        "ai"
+      ],
+      "skills": [
+        "gemini",
+        "dataweave",
+        "mulesoft",
+        "claude-code",
+        "open-gsd"
+      ],
+      "links": [
+        {
+          "label": "Open WeaveLab",
+          "url": "https://weavelab-web--weavelab-27299.us-central1.hosted.app/",
+          "embed": true
+        }
+      ],
       "summary": "An interactive DataWeave education platform with Gemini assistance, built to overcome the limits of the Playground and public documentation.",
       "facts": [
-        { "k": "Assistant", "v": "Gemini" },
-        { "k": "Purpose", "v": "Internal enablement" },
-        { "k": "Built with", "v": "Claude Code and Open GSD" }
+        {
+          "k": "Assistant",
+          "v": "Gemini"
+        },
+        {
+          "k": "Purpose",
+          "v": "Internal enablement"
+        },
+        {
+          "k": "Built with",
+          "v": "Claude Code and Open GSD"
+        }
       ],
       "points": []
     },
@@ -236,11 +449,27 @@
       "title": "Introduction to Claude Code & Open GSD",
       "blurb": "Enablement documentation for building with Claude Code and Open GSD.",
       "role": "salesforce",
-      "lenses": ["ai"],
-      "skills": ["claude-code", "open-gsd"],
-      "links": [{ "label": "Read docs", "url": "https://open-gsd-docs-33048.web.app/", "embed": true }],
+      "lenses": [
+        "ai"
+      ],
+      "skills": [
+        "claude-code",
+        "open-gsd"
+      ],
+      "links": [
+        {
+          "label": "Read docs",
+          "url": "https://open-gsd-docs-33048.web.app/",
+          "embed": true
+        }
+      ],
       "summary": "Internal enablement documentation introducing Claude Code and Open GSD.",
-      "facts": [{ "k": "Purpose", "v": "Internal enablement" }],
+      "facts": [
+        {
+          "k": "Purpose",
+          "v": "Internal enablement"
+        }
+      ],
       "points": []
     },
     {
@@ -251,13 +480,27 @@
       "title": "Pyr",
       "blurb": "Direct-to-consumer iOS app for AI-driven typological alignments across biblical texts.",
       "role": "summersolt",
-      "lenses": ["ai", "founder"],
-      "skills": ["swiftui", "rag", "gcp", "marketplace"],
+      "lenses": [
+        "ai",
+        "founder"
+      ],
+      "skills": [
+        "swiftui",
+        "rag",
+        "gcp",
+        "marketplace"
+      ],
       "links": [],
       "summary": "A direct-to-consumer iOS app that finds AI-driven typological alignments across biblical texts.",
       "facts": [
-        { "k": "Role", "v": "Developer, since Nov 2024" },
-        { "k": "Stack", "v": "SwiftUI, Google Cloud" }
+        {
+          "k": "Role",
+          "v": "Developer, since Nov 2024"
+        },
+        {
+          "k": "Stack",
+          "v": "SwiftUI, Google Cloud"
+        }
       ],
       "points": [
         "Multi-modal semantic search.",
@@ -265,7 +508,6 @@
       ]
     }
   ],
-
   "engagements": [
     {
       "id": "illinois-mdl",
@@ -274,14 +516,28 @@
       "client": "State of Illinois, Secretary of State",
       "blurb": "Planning and rollout of the mobile driver's license, backed by Mule APIs.",
       "role": "salesforce",
-      "lenses": ["enterprise"],
-      "skills": ["mulesoft", "public-sector", "api-strategy"],
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "mulesoft",
+        "public-sector",
+        "api-strategy"
+      ],
       "summary": "Oversaw planning and rollout of the State of Illinois Secretary of State Mobile Driver's License.",
       "facts": [
-        { "k": "Client", "v": "State of Illinois, Secretary of State" },
-        { "k": "Platform", "v": "Mule APIs" }
+        {
+          "k": "Client",
+          "v": "State of Illinois, Secretary of State"
+        },
+        {
+          "k": "Platform",
+          "v": "Mule APIs"
+        }
       ],
-      "points": ["Mule APIs back the license enrollment and maintenance processes."]
+      "points": [
+        "Mule APIs back the license enrollment and maintenance processes."
+      ]
     },
     {
       "id": "ohio-dodd",
@@ -290,15 +546,34 @@
       "client": "State of Ohio, Department of Developmental Disabilities",
       "blurb": "Replaced a brittle API architecture for Medicaid benefits questionnaires.",
       "role": "salesforce",
-      "lenses": ["enterprise"],
-      "skills": ["rest", "mulesoft", "public-sector", "healthcare", "enterprise-arch"],
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "rest",
+        "mulesoft",
+        "public-sector",
+        "healthcare",
+        "enterprise-arch"
+      ],
       "summary": "Designed the replacement of a brittle API architecture between the department, county boards and third-party vendors for Medicaid benefits questionnaires.",
       "facts": [
-        { "k": "Client", "v": "State of Ohio, Department of Developmental Disabilities" },
-        { "k": "Parties", "v": "County boards and third-party vendors" },
-        { "k": "Pattern", "v": "REST & HATEOAS" }
+        {
+          "k": "Client",
+          "v": "State of Ohio, Department of Developmental Disabilities"
+        },
+        {
+          "k": "Parties",
+          "v": "County boards and third-party vendors"
+        },
+        {
+          "k": "Pattern",
+          "v": "REST & HATEOAS"
+        }
       ],
-      "points": ["REST and HATEOAS principles keep clients resilient to continuous State-mandated form changes."]
+      "points": [
+        "REST and HATEOAS principles keep clients resilient to continuous State-mandated form changes."
+      ]
     },
     {
       "id": "indiana-api2",
@@ -307,12 +582,27 @@
       "client": "State of Indiana, Office of Technology and Management Performance Hub",
       "blurb": "Enterprise architecture approach for state service delivery, plus federated data management.",
       "role": "salesforce",
-      "lenses": ["enterprise", "ai"],
-      "skills": ["api-strategy", "enterprise-arch", "data-strategy", "mcp", "public-sector"],
+      "lenses": [
+        "enterprise",
+        "ai"
+      ],
+      "skills": [
+        "api-strategy",
+        "enterprise-arch",
+        "data-strategy",
+        "mcp",
+        "public-sector"
+      ],
       "summary": "Strategized with the State of Indiana on an API 2.0 Enterprise Architecture approach and a federated data management rollout.",
       "facts": [
-        { "k": "Clients", "v": "Indiana Office of Technology; Indiana Management Performance Hub" },
-        { "k": "Scope", "v": "All state agencies" }
+        {
+          "k": "Clients",
+          "v": "Indiana Office of Technology; Indiana Management Performance Hub"
+        },
+        {
+          "k": "Scope",
+          "v": "All state agencies"
+        }
       ],
       "points": [
         "API 2.0 Enterprise Architecture approach to improve State service delivery across all agencies.",
@@ -326,14 +616,26 @@
       "client": "State Education Departments",
       "blurb": "AI-driven reconciliation of claims with supporting documentation before payment.",
       "role": "salesforce",
-      "lenses": ["ai", "enterprise"],
-      "skills": ["mcp", "public-sector"],
+      "lenses": [
+        "ai",
+        "enterprise"
+      ],
+      "skills": [
+        "mcp",
+        "public-sector"
+      ],
       "summary": "Designed an AI-driven solution for State Education Departments' Excess Costs process.",
-      "facts": [{ "k": "Client", "v": "State Education Departments" }],
-      "points": ["Enables claim reconciliation with supporting documentation prior to payment."]
+      "facts": [
+        {
+          "k": "Client",
+          "v": "State Education Departments"
+        }
+      ],
+      "points": [
+        "Enables claim reconciliation with supporting documentation prior to payment."
+      ]
     }
   ],
-
   "roles": [
     {
       "id": "salesforce",
@@ -341,15 +643,70 @@
       "company": "Salesforce (MuleSoft)",
       "dates": "Aug 2025 – Present",
       "location": "",
-      "lenses": ["ai", "enterprise"],
-      "skills": ["mulesoft", "mcp", "claude-code", "open-gsd", "rest", "rag", "enterprise-arch", "api-strategy", "data-strategy", "public-sector", "healthcare", "dataweave", "gemini"],
-      "tags": ["mulesoft", "mcp", "claude-code", "open-gsd", "rest", "rag", "enterprise-arch", "public-sector"],
-      "spans": [{ "label": "Salesforce", "start": "2025-08", "end": null, "lane": 0 }],
-      "bullets": [
-        { "text": "Advises state governments on API strategy, data foundations and agentic AI, and builds the live demos and enablement assets that support that work.", "lenses": ["ai", "enterprise"] }
+      "lenses": [
+        "ai",
+        "enterprise"
       ],
-      "engagements": ["illinois-mdl", "ohio-dodd", "indiana-api2", "excess-costs"],
-      "assets": ["michigan-demo", "carahsoft-webinar", "medicaid-plugin", "mcp-apps", "weavelab", "open-gsd-docs"]
+      "skills": [
+        "mulesoft",
+        "mcp",
+        "claude-code",
+        "open-gsd",
+        "rest",
+        "rag",
+        "enterprise-arch",
+        "api-strategy",
+        "data-strategy",
+        "public-sector",
+        "healthcare",
+        "dataweave",
+        "gemini"
+      ],
+      "tags": [
+        "mulesoft",
+        "mcp",
+        "claude-code",
+        "open-gsd",
+        "rest",
+        "rag",
+        "enterprise-arch",
+        "public-sector"
+      ],
+      "spans": [
+        {
+          "label": "Salesforce",
+          "start": "2025-08",
+          "end": null,
+          "lane": 0
+        }
+      ],
+      "bullets": [
+        {
+          "text": "Advises state governments on API strategy, data foundations and agentic AI, and builds the live demos and enablement assets that support that work.",
+          "lenses": [
+            "ai",
+            "enterprise"
+          ]
+        }
+      ],
+      "engagements": [
+        "illinois-mdl",
+        "ohio-dodd",
+        "indiana-api2",
+        "excess-costs"
+      ],
+      "assets": [
+        "michigan-demo",
+        "carahsoft-webinar",
+        "medicaid-plugin",
+        "mcp-apps",
+        "weavelab",
+        "open-gsd-docs"
+      ],
+      "manners": [
+        "architecture",
+        "ai"
+      ]
     },
     {
       "id": "summersolt",
@@ -357,18 +714,69 @@
       "company": "Summersolt · including Pyr",
       "dates": "Oct 2022 – Present",
       "location": "Okemos, MI",
-      "lenses": ["founder", "ai"],
-      "skills": ["swiftui", "typescript", "flutter", "gcp", "rag", "marketplace"],
-      "tags": ["swiftui", "typescript", "flutter", "gcp", "rag", "marketplace"],
-      "spans": [{ "label": "Summersolt · Pyr", "start": "2022-10", "end": null, "lane": 1 }],
+      "lenses": [
+        "founder",
+        "ai"
+      ],
+      "skills": [
+        "swiftui",
+        "typescript",
+        "flutter",
+        "gcp",
+        "rag",
+        "marketplace"
+      ],
+      "tags": [
+        "swiftui",
+        "typescript",
+        "flutter",
+        "gcp",
+        "rag",
+        "marketplace"
+      ],
+      "spans": [
+        {
+          "label": "Summersolt · Pyr",
+          "start": "2022-10",
+          "end": null,
+          "lane": 1
+        }
+      ],
       "bullets": [
-        { "text": "Founded and architected a two-sided marketplace connecting parents with summer camp and extracurricular providers for discovery, comparison, reservation and payment.", "lenses": ["founder"] },
-        { "text": "Built the provider admin and storefront platform (**CampFire**) in **Next.js** on **Google Cloud**: drag-and-drop branded storefronts, dynamic pricing policy calculation and custom registration form authoring.", "lenses": ["founder"] },
-        { "text": "Built the cross-platform parent mobile app in **Flutter** on **Google Cloud**, and led strategic discussions around potential acquisition.", "lenses": ["founder"] },
-        { "text": "**Developer, Pyr** (Nov 2024 – Present): a direct-to-consumer iOS app in **SwiftUI** and **Google Cloud** with AI-driven typological alignments across biblical texts, multi-modal semantic search and multi-perspective RAG-constrained LLM synthesis.", "lenses": ["founder", "ai"] }
+        {
+          "text": "Founded and architected a two-sided marketplace connecting parents with summer camp and extracurricular providers for discovery, comparison, reservation and payment.",
+          "lenses": [
+            "founder"
+          ]
+        },
+        {
+          "text": "Built the provider admin and storefront platform (**CampFire**) in **Next.js** on **Google Cloud**: drag-and-drop branded storefronts, dynamic pricing policy calculation and custom registration form authoring.",
+          "lenses": [
+            "founder"
+          ]
+        },
+        {
+          "text": "Built the cross-platform parent mobile app in **Flutter** on **Google Cloud**, and led strategic discussions around potential acquisition.",
+          "lenses": [
+            "founder"
+          ]
+        },
+        {
+          "text": "**Developer, Pyr** (Nov 2024 – Present): a direct-to-consumer iOS app in **SwiftUI** and **Google Cloud** with AI-driven typological alignments across biblical texts, multi-modal semantic search and multi-perspective RAG-constrained LLM synthesis.",
+          "lenses": [
+            "founder",
+            "ai"
+          ]
+        }
       ],
       "engagements": [],
-      "assets": ["pyr"]
+      "assets": [
+        "pyr"
+      ],
+      "manners": [
+        "founder",
+        "ai"
+      ]
     },
     {
       "id": "chai",
@@ -376,16 +784,49 @@
       "company": "chAI",
       "dates": "Apr 2025 – Aug 2025",
       "location": "",
-      "lenses": ["ai", "founder"],
-      "skills": ["rust", "llm-gateway"],
-      "tags": ["rust", "llm-gateway"],
-      "spans": [{ "label": "chAI", "start": "2025-04", "end": "2025-08", "lane": 0 }],
+      "lenses": [
+        "ai",
+        "founder"
+      ],
+      "skills": [
+        "rust",
+        "llm-gateway"
+      ],
+      "tags": [
+        "rust",
+        "llm-gateway"
+      ],
+      "spans": [
+        {
+          "label": "chAI",
+          "start": "2025-04",
+          "end": "2025-08",
+          "lane": 0
+        }
+      ],
       "bullets": [
-        { "text": "Designed and developed a configurable **AI gateway in Rust** controlling access to and content from multiple LLM providers.", "lenses": ["ai", "founder"] },
-        { "text": "Architected a multi-language policy extensibility model so third-party developers can write deterministic and probabilistic policies that evaluate, accept or override upstream AI requests.", "lenses": ["ai"] }
+        {
+          "text": "Designed and developed a configurable **AI gateway in Rust** controlling access to and content from multiple LLM providers.",
+          "lenses": [
+            "ai",
+            "founder"
+          ]
+        },
+        {
+          "text": "Architected a multi-language policy extensibility model so third-party developers can write deterministic and probabilistic policies that evaluate, accept or override upstream AI requests.",
+          "lenses": [
+            "ai"
+          ]
+        }
       ],
       "engagements": [],
-      "assets": ["chai-gateway"]
+      "assets": [
+        "chai-gateway"
+      ],
+      "manners": [
+        "founder",
+        "ai"
+      ]
     },
     {
       "id": "stealth",
@@ -393,15 +834,42 @@
       "company": "Stealth clinical healthcare startup",
       "dates": "Jun 2024 – Nov 2024",
       "location": "",
-      "lenses": ["ai", "founder"],
-      "skills": ["swiftui", "healthcare", "marketplace"],
-      "tags": ["swiftui", "healthcare", "marketplace"],
-      "spans": [{ "label": "Stealth startup", "start": "2024-06", "end": "2024-11", "lane": 0 }],
+      "lenses": [
+        "ai",
+        "founder"
+      ],
+      "skills": [
+        "swiftui",
+        "healthcare",
+        "marketplace"
+      ],
+      "tags": [
+        "swiftui",
+        "healthcare",
+        "marketplace"
+      ],
+      "spans": [
+        {
+          "label": "Stealth startup",
+          "start": "2024-06",
+          "end": "2024-11",
+          "lane": 0
+        }
+      ],
       "bullets": [
-        { "text": "Designed and built a native **SwiftUI** prototype for a clinical healthcare marketplace startup.", "lenses": ["ai", "founder"] }
+        {
+          "text": "Designed and built a native **SwiftUI** prototype for a clinical healthcare marketplace startup.",
+          "lenses": [
+            "ai",
+            "founder"
+          ]
+        }
       ],
       "engagements": [],
-      "assets": []
+      "assets": [],
+      "manners": [
+        "engineering"
+      ]
     },
     {
       "id": "wellhive",
@@ -409,16 +877,46 @@
       "company": "WellHive",
       "dates": "Apr 2020 – Sep 2022",
       "location": "Michigan",
-      "lenses": ["enterprise"],
-      "skills": ["enterprise-arch", "healthcare", "bpi"],
-      "tags": ["enterprise-arch", "healthcare", "bpi"],
-      "spans": [{ "label": "WellHive", "start": "2020-04", "end": "2022-09", "lane": 0 }],
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "enterprise-arch",
+        "healthcare",
+        "bpi"
+      ],
+      "tags": [
+        "enterprise-arch",
+        "healthcare",
+        "bpi"
+      ],
+      "spans": [
+        {
+          "label": "WellHive",
+          "start": "2020-04",
+          "end": "2022-09",
+          "lane": 0
+        }
+      ],
       "bullets": [
-        { "text": "Led business process analysis and architectural improvement for the rollout of WellHive's appointment scheduling, care coordination, and insurance capture and collection systems.", "lenses": ["enterprise"] },
-        { "text": "Supported mission-critical healthcare workflows connecting US Veterans with VA and community care providers.", "lenses": ["enterprise"] }
+        {
+          "text": "Led business process analysis and architectural improvement for the rollout of WellHive's appointment scheduling, care coordination, and insurance capture and collection systems.",
+          "lenses": [
+            "enterprise"
+          ]
+        },
+        {
+          "text": "Supported mission-critical healthcare workflows connecting US Veterans with VA and community care providers.",
+          "lenses": [
+            "enterprise"
+          ]
+        }
       ],
       "engagements": [],
-      "assets": []
+      "assets": [],
+      "manners": [
+        "architecture"
+      ]
     },
     {
       "id": "mulesoft",
@@ -427,18 +925,64 @@
       "dates": "Feb 2012 – Apr 2020",
       "location": "East Lansing, MI · San Francisco · Buenos Aires",
       "note": "Client Architect (2018–2020) · Principal Solutions Consultant (2012–2018)",
-      "lenses": ["enterprise"],
-      "skills": ["mulesoft", "api-security", "microservices", "cicd", "api-strategy", "enterprise-arch", "dataweave"],
-      "tags": ["mulesoft", "api-security", "microservices", "api-strategy", "cicd"],
-      "spans": [{ "label": "MuleSoft", "start": "2012-02", "end": "2020-04", "lane": 0 }],
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "mulesoft",
+        "api-security",
+        "microservices",
+        "cicd",
+        "api-strategy",
+        "enterprise-arch",
+        "dataweave"
+      ],
+      "tags": [
+        "mulesoft",
+        "api-security",
+        "microservices",
+        "api-strategy",
+        "cicd"
+      ],
+      "spans": [
+        {
+          "label": "MuleSoft",
+          "start": "2012-02",
+          "end": "2020-04",
+          "lane": 0
+        }
+      ],
       "bullets": [
-        { "text": "Led the design and implementation of enterprise-wide API-driven integration solutions for scalability, security and alignment with business goals across global accounts.", "lenses": ["enterprise"] },
-        { "text": "Partnered with executive and IT stakeholders to define integration and API strategies, establish enterprise architecture governance, and enforce security standards (OAuth 2.0, federated identity, API policies).", "lenses": ["enterprise"] },
-        { "text": "Delivered technical workshops and executive presentations, and published MuleSoft whitepapers on microservices security and API best practices.", "lenses": ["enterprise"] },
-        { "text": "Guided customer adoption of DevOps and CI/CD practices to streamline software delivery.", "lenses": ["enterprise"] }
+        {
+          "text": "Led the design and implementation of enterprise-wide API-driven integration solutions for scalability, security and alignment with business goals across global accounts.",
+          "lenses": [
+            "enterprise"
+          ]
+        },
+        {
+          "text": "Partnered with executive and IT stakeholders to define integration and API strategies, establish enterprise architecture governance, and enforce security standards (OAuth 2.0, federated identity, API policies).",
+          "lenses": [
+            "enterprise"
+          ]
+        },
+        {
+          "text": "Delivered technical workshops and executive presentations, and published MuleSoft whitepapers on microservices security and API best practices.",
+          "lenses": [
+            "enterprise"
+          ]
+        },
+        {
+          "text": "Guided customer adoption of DevOps and CI/CD practices to streamline software delivery.",
+          "lenses": [
+            "enterprise"
+          ]
+        }
       ],
       "engagements": [],
-      "assets": []
+      "assets": [],
+      "manners": [
+        "architecture"
+      ]
     },
     {
       "id": "earlier",
@@ -446,28 +990,94 @@
       "company": "EMBL · Meteor · Zurich Insurance · Griffith College Dublin · Beaumont Hospital",
       "dates": "May 2000 – Feb 2012",
       "location": "Germany · Dublin, Ireland",
-      "lenses": ["enterprise"],
-      "skills": ["java", "soa", "telecom", "financial", "healthcare"],
-      "tags": ["java", "soa", "telecom", "financial", "healthcare"],
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "java",
+        "soa",
+        "telecom",
+        "financial",
+        "healthcare"
+      ],
+      "tags": [
+        "java",
+        "soa",
+        "telecom",
+        "financial",
+        "healthcare"
+      ],
       "spans": [
-        { "label": "Beaumont Hospital", "start": "2000-05", "end": "2007-01", "lane": 0 },
-        { "label": "Zurich", "start": "2007-01", "end": "2007-07", "lane": 0 },
-        { "label": "Meteor", "start": "2007-07", "end": "2009-03", "lane": 0 },
-        { "label": "EMBL", "start": "2009-03", "end": "2012-02", "lane": 0 },
-        { "label": "Griffith College", "start": "2005-02", "end": "2007-07", "lane": 1 }
+        {
+          "label": "Beaumont Hospital",
+          "start": "2000-05",
+          "end": "2007-01",
+          "lane": 0
+        },
+        {
+          "label": "Zurich",
+          "start": "2007-01",
+          "end": "2007-07",
+          "lane": 0
+        },
+        {
+          "label": "Meteor",
+          "start": "2007-07",
+          "end": "2009-03",
+          "lane": 0
+        },
+        {
+          "label": "EMBL",
+          "start": "2009-03",
+          "end": "2012-02",
+          "lane": 0
+        },
+        {
+          "label": "Griffith College",
+          "start": "2005-02",
+          "end": "2007-07",
+          "lane": 1
+        }
       ],
       "bullets": [
-        { "text": "**Senior Web Developer, EMBL** (2009–2012): developed the PhD and PostDoc Recruitment System alongside standalone and web-based institutional applications.", "lenses": ["enterprise"] },
-        { "text": "**SOA Architect, Meteor Mobile Communications** (2007–2009, Dublin): designed services, domain model messages and Oracle Service Bus implementations for the Billing Replacement & SOA Architecture program.", "lenses": ["enterprise"] },
-        { "text": "**Senior Oracle Service Bus Developer, Zurich Insurance** (2007): built ALSB message flows and WSDL Subversion deployment monitoring tooling.", "lenses": ["enterprise"] },
-        { "text": "**Lecturer of Computing Science, Griffith College Dublin** (2005–2007): taught Honours Degree modules in Java Programming, Object-Oriented Design and VB.NET.", "lenses": ["enterprise"] },
-        { "text": "**Senior Software Engineer, Beaumont Hospital** (2000–2007, Dublin): led engineering teams developing Nurse Rostering and Disease Management systems on JBoss and WebLogic (JSP/EJB).", "lenses": ["enterprise"] }
+        {
+          "text": "**Senior Web Developer, EMBL** (2009–2012): developed the PhD and PostDoc Recruitment System alongside standalone and web-based institutional applications.",
+          "lenses": [
+            "enterprise"
+          ]
+        },
+        {
+          "text": "**SOA Architect, Meteor Mobile Communications** (2007–2009, Dublin): designed services, domain model messages and Oracle Service Bus implementations for the Billing Replacement & SOA Architecture program.",
+          "lenses": [
+            "enterprise"
+          ]
+        },
+        {
+          "text": "**Senior Oracle Service Bus Developer, Zurich Insurance** (2007): built ALSB message flows and WSDL Subversion deployment monitoring tooling.",
+          "lenses": [
+            "enterprise"
+          ]
+        },
+        {
+          "text": "**Lecturer of Computing Science, Griffith College Dublin** (2005–2007): taught Honours Degree modules in Java Programming, Object-Oriented Design and VB.NET.",
+          "lenses": [
+            "enterprise"
+          ]
+        },
+        {
+          "text": "**Senior Software Engineer, Beaumont Hospital** (2000–2007, Dublin): led engineering teams developing Nurse Rostering and Disease Management systems on JBoss and WebLogic (JSP/EJB).",
+          "lenses": [
+            "enterprise"
+          ]
+        }
       ],
       "engagements": [],
-      "assets": []
+      "assets": [],
+      "manners": [
+        "engineering"
+      ]
     }
   ],
-
   "publications": [
     {
       "meta": "Essay · May 2023 · PDF",
@@ -475,8 +1085,14 @@
       "text": "Early architectural trade-offs and product decisions while building a two-sided marketplace from scratch.",
       "url": "articles/summersolt-architecture-part-1.pdf",
       "embed": true,
-      "lenses": ["founder", "enterprise"],
-      "skills": ["marketplace", "enterprise-arch"]
+      "lenses": [
+        "founder",
+        "enterprise"
+      ],
+      "skills": [
+        "marketplace",
+        "enterprise-arch"
+      ]
     },
     {
       "meta": "Essay · Jul 2023 · PDF",
@@ -484,83 +1100,342 @@
       "text": "How complex systems emerge from a clear arrangement of recognizable parts.",
       "url": "articles/summersolt-architecture-part-2.pdf",
       "embed": true,
-      "lenses": ["founder", "enterprise"],
-      "skills": ["marketplace", "enterprise-arch"]
+      "lenses": [
+        "founder",
+        "enterprise"
+      ],
+      "skills": [
+        "marketplace",
+        "enterprise-arch"
+      ]
     },
     {
       "meta": "MuleSoft blog · May 2019",
       "title": "Streaming in Mule 4",
       "text": "Part of the Mule 4 redesign series: repeatable streaming architecture for large payloads without memory exhaustion.",
       "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/streaming-in-mule-4/",
-      "lenses": ["enterprise"],
-      "skills": ["mulesoft", "enterprise-arch"]
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "mulesoft",
+        "enterprise-arch"
+      ]
     },
     {
       "meta": "MuleSoft blog · May 2019",
       "title": "Thread management and auto-tuning in Mule 4",
       "text": "Part of the Mule 4 redesign series: how the runtime classifies tasks and auto-tunes thread pools for throughput.",
       "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/thread-management-auto-tuning-mule-4/",
-      "lenses": ["enterprise"],
-      "skills": ["mulesoft", "enterprise-arch"]
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "mulesoft",
+        "enterprise-arch"
+      ]
     },
     {
       "meta": "MuleSoft blog · Mar 2019",
       "title": "Reactive programming in Mule 4",
       "text": "Part of the Mule 4 redesign series: non-blocking reactive execution and backpressure in the Mule 4 runtime.",
       "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/mule-4-reactive-programming/",
-      "lenses": ["enterprise"],
-      "skills": ["mulesoft", "enterprise-arch"]
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "mulesoft",
+        "enterprise-arch"
+      ]
     },
     {
       "meta": "MuleSoft blog · Feb 2019",
       "title": "Scale your APIs with Mule 4",
       "text": "Part of the Mule 4 redesign series: architectural foundations for scaling enterprise API programs on Mule 4.",
       "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/scale-api-programs-mule-4/",
-      "lenses": ["enterprise"],
-      "skills": ["mulesoft", "api-strategy", "enterprise-arch"]
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "mulesoft",
+        "api-strategy",
+        "enterprise-arch"
+      ]
     },
     {
       "meta": "MuleSoft whitepaper · May 2017",
       "title": "Principles of Microservice Security: How to Manage Digital Risk at Scale",
       "text": "Guidelines for addressing security across microservice design, implementation, deployment and management.",
       "url": "https://www.mulesoft.com/lp/whitepaper/api/digital-risk-management",
-      "lenses": ["enterprise"],
-      "skills": ["api-security", "microservices"]
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "api-security",
+        "microservices"
+      ]
     },
     {
       "meta": "MuleSoft whitepaper · May 2016",
       "title": "Best Practices for Microservices",
       "text": "Architectural patterns and governance practices for enterprise microservices adoption.",
       "url": "https://www.mulesoft.com/lp/whitepaper/api/microservices-best-practices",
-      "lenses": ["enterprise"],
-      "skills": ["microservices", "enterprise-arch"]
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "microservices",
+        "enterprise-arch"
+      ]
     },
     {
       "meta": "MuleSoft whitepaper · Jan 2016",
       "title": "Protect Your APIs",
       "text": "Enterprise API protection strategies, OAuth 2.0, federated identity and policy enforcement.",
       "url": "https://www.mulesoft.com/lp/whitepaper/api/protect-APIs",
-      "lenses": ["enterprise"],
-      "skills": ["api-security"]
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "api-security"
+      ]
     },
     {
       "meta": "MuleSoft technical series · 2013–2015",
       "title": "Getting Started with DataWeave, Securing Web APIs & SOA School",
       "text": "Technical guides covering DataWeave transformations, SOAP-to-REST modernization and enterprise security.",
       "url": "https://blogs.mulesoft.com/dev/getting-started-with-dataweave-part-1/",
-      "lenses": ["enterprise"],
-      "skills": ["dataweave", "api-security", "soa"]
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "dataweave",
+        "api-security",
+        "soa"
+      ]
     }
   ],
-
   "education": [
-    { "title": "BSc in Computer Science", "school": "Griffith College Dublin", "meta": "2001 – 2004 · Dublin, Ireland" },
-    { "title": "National Certificate in Computer Programming", "school": "Donahies School of Computing", "meta": "1988 – 1991 · C, Unix, Pascal, Assembly" }
+    {
+      "title": "BSc in Computer Science",
+      "school": "Griffith College Dublin",
+      "meta": "2001 – 2004 · Dublin, Ireland"
+    },
+    {
+      "title": "National Certificate in Computer Programming",
+      "school": "Donahies School of Computing",
+      "meta": "1988 – 1991 · C, Unix, Pascal, Assembly"
+    }
   ],
-
   "languages": [
-    { "name": "English", "level": "Native / bilingual" },
-    { "name": "Spanish", "level": "Native / bilingual" },
-    { "name": "German", "level": "Limited working (CEFR B2, Heidelberg Sprachschule)" }
+    {
+      "name": "English",
+      "level": "Native / bilingual"
+    },
+    {
+      "name": "Spanish",
+      "level": "Native / bilingual"
+    },
+    {
+      "name": "German",
+      "level": "Limited working (CEFR B2, Heidelberg Sprachschule)"
+    }
+  ],
+  "map": {
+    "projection": {
+      "type": "equirectangular",
+      "lon0": -135,
+      "lat0": 62,
+      "k": 6
+    },
+    "size": [
+      1008,
+      612
+    ],
+    "land": "M444 311L438 311L440 310L440 307L445 307ZM416 263L415 264L407 264L407 262L407 261L412 261ZM349 265L347 266L340 263L341 261L343 261L352 263L353 265ZM375 253L380 254L380 253L385 253L390 254L391 256L395 256L394 258L397 258L400 260L398 263L395 261L390 261L387 263L386 261L384 262L382 266L380 265L380 264L376 263L369 263L366 264L363 262L364 260L374 261L376 260L373 257L373 255L370 254L371 253ZM332 235L334 238L340 237L351 245L356 246L356 248L360 248L365 250L364 252L360 252L343 253L347 250L345 248L341 248L339 246L338 242L334 243L327 240L319 239L317 238L319 236L313 236L309 239L307 239L306 241L300 241L307 235L316 233L326 233ZM345 229L343 230L342 226L340 225L341 221L343 221L345 226ZM343 213L337 213L336 211L339 211L343 211ZM348 212L347 217L346 216L346 213L343 210ZM1017 158L1013 161L1014 162L1008 165L1005 164L1004 161ZM952 158L955 160L965 160L964 161L968 160L967 162L958 162L958 161L951 160ZM903 143L901 147L902 149L901 152L893 149L885 146L885 143L892 144ZM865 125L869 129L868 137L865 137L863 139L861 137L860 130L859 126L862 127ZM867 119L865 124L863 122L861 118L862 116L866 114ZM428 93L438 93L435 96L433 96L425 94L424 92L426 90ZM439 77L428 76L423 73L425 72L433 74L439 76ZM69 81L66 82L56 79L54 77L49 75L48 73L42 72L39 69L40 67L55 70L60 75L66 78ZM473 68L469 73L473 71L477 72L475 74L480 76L483 75L489 77L487 81L491 80L494 87L492 92L485 91L486 86L485 85L478 91L474 90L478 88L472 86L454 86L453 85L457 82L455 81L460 77L466 68L470 64L475 62L478 62ZM14 48L20 47L18 54L23 59L21 59L17 56L12 52L11 49L11 47ZM769 58L759 62L750 61L755 55L752 49L765 41L770 41L776 45L773 49L774 53ZM886 38L883 43L876 40L875 37L884 35ZM792 20L786 27L798 26L797 31L791 36L797 37L803 44L807 45L813 54L820 56L819 59L816 61L819 64L813 67L805 67L795 69L792 68L788 71L783 70L779 72L775 71L784 65L790 63L780 62L778 60L785 58L781 55L783 51L791 52L792 48L788 44L781 43L780 42L782 39L780 37L776 40L776 34L773 31L775 25L780 20ZM334 -1L332 2L329 2L328 -1L330 -2ZM-48 -42L-48 -14L-48 -25L-48 -18L1056 -18L1056 365L1056 190L1056 296L1056 255L1051 251L1049 250L1045 244L1044 237L1041 230L1035 226L1032 218L1021 204L1018 204L1020 195L1015 205L1014 206L1009 201L1005 193L1004 193L1015 215L1024 228L1023 229L1023 233L1031 240L1033 246L1032 247L1033 253L1035 260L1040 264L1046 276L1056 285L1056 382L1054 387L1052 387L1051 392L1048 398L1045 400L1042 407L1043 411L1047 413L1045 423L1050 433L1052 434L1053 437L1054 457L1055 460L1051 469L1047 472L1034 478L1019 491L1018 495L1021 500L1022 505L1023 505L1022 513L1024 514L1023 517L1005 526L1006 529L1008 529L1005 542L1003 545L998 548L990 559L984 565L975 571L965 574L965 576L961 575L958 576L952 575L945 575L934 579L930 581L928 581L925 579L923 579L921 576L920 577L920 572L918 568L919 567L919 562L908 543L904 539L901 535L896 515L896 505L890 497L886 486L881 480L880 472L881 467L885 453L892 444L892 440L892 436L887 427L889 423L886 414L883 410L884 409L881 402L866 385L863 379L867 366L866 365L869 354L866 350L864 349L861 345L861 343L855 346L852 345L850 347L845 346L840 338L836 334L826 334L816 336L798 344L793 342L782 341L775 342L765 346L762 346L756 343L741 331L735 328L732 325L731 319L726 313L723 311L721 307L716 303L713 303L710 299L709 293L710 290L707 286L704 284L707 282L711 275L711 272L712 269L713 263L712 254L712 251L708 246L708 241L712 236L712 234L714 230L719 225L721 218L723 214L727 212L731 206L734 204L740 203L753 192L751 185L754 177L758 173L769 167L774 157L779 157L782 160L788 160L797 161L803 158L809 157L813 154L819 152L839 151L842 152L848 149L854 149L856 151L867 148L871 149L871 152L876 149L877 151L874 154L874 156L876 158L875 163L871 166L872 169L875 169L877 172L879 173L886 175L894 176L901 178L904 184L918 187L925 190L930 186L929 181L931 179L935 176L939 175L947 176L949 179L960 181L961 183L969 182L983 187L991 183L996 183L1000 183L1002 186L1003 184L1013 186L1017 183L1020 175L1026 164L1025 160L1027 157L1025 154L1027 152L1023 153L1018 151L1014 155L1005 155L1000 152L994 152L992 154L988 155L982 152L976 152L972 146L968 143L971 138L967 135L974 129L983 129L985 125L997 125L1004 122L1011 120L1021 120L1040 126L1047 125L1052 126L1056 123L1055 114L1052 113L1042 106L1035 104L1030 101L1034 100L1039 95L1036 92L1045 90L1045 88L1035 90L1031 92L1025 92L1020 94L1020 98L1023 100L1029 99L1028 101L1021 102L1013 106L1010 105L1011 102L1005 100L1012 97L1010 96L1000 94L1000 92L994 93L988 100L988 102L985 103L983 103L981 110L978 112L976 117L979 122L984 124L983 126L976 126L968 131L966 127L960 126L952 128L956 131L953 132L950 132L947 129L946 130L947 134L950 137L948 138L954 143L954 146L949 144L950 148L947 148L949 153L945 154L940 151L937 142L931 136L930 133L926 130L926 128L927 122L923 118L906 111L901 107L902 106L900 104L899 102L896 101L894 103L892 101L892 99L894 98L889 98L884 100L884 104L886 107L891 110L894 115L901 120L906 120L907 122L905 123L915 127L921 131L920 133L916 130L911 129L909 133L913 135L912 139L910 139L907 144L904 145L905 139L907 138L902 132L900 131L898 128L894 127L892 125L887 124L883 122L873 114L871 108L863 106L849 113L837 112L829 114L828 121L823 125L815 126L814 128L811 131L808 136L811 140L807 142L806 146L801 147L797 152L784 152L778 156L775 156L771 150L765 149L763 151L760 150L757 151L758 146L757 142L754 142L753 140L753 136L756 133L757 127L756 121L756 116L754 114L762 110L784 112L799 111L802 108L803 96L792 87L783 84L782 80L790 79L800 80L798 73L804 76L818 71L820 66L833 62L838 53L846 51L851 51L853 50L858 50L859 51L863 48L861 42L859 39L859 33L861 29L867 29L873 26L873 29L872 31L872 32L875 33L874 36L872 35L868 39L870 44L876 46L876 48L885 45L895 49L916 43L922 44L922 45L928 45L929 43L938 41L936 36L937 31L939 28L945 25L950 30L955 30L957 22L954 22L951 20L950 17L965 14L978 15L985 12L978 9L968 9L947 13L944 10L938 8L939 2L936 -4L939 -7L945 -11L962 -19L962 -21L953 -24L943 -22L937 -18L938 -14L917 -4L913 4L917 8L923 12L917 18L911 20L909 30L905 35L898 35L895 40L888 40L886 34L876 19L872 15L860 22L852 24L844 20L842 14L840 0L845 -4L861 -9L873 -15L899 -35L925 -47L938 -48L998 -48L990 -48L997 -45L1003 -47L1013 -44L1029 -42L1052 -36L1056 -33L1056 -29L1050 -26L1040 -24L1014 -29L1009 -28L1019 -23L1020 -14L1032 -11L1033 -14L1029 -17L1033 -19L1048 -15L1053 -17L1049 -21L1056 -27L1056 -24L1056 -48L1056 -25L1056 -48L1056 -40L1056 -48L1056 -44ZM267 -45L267 -39L275 -44L282 -40L280 -35L286 -31L292 -36L297 -41L297 -47L314 -46L322 -43L323 -40L318 -37L322 -34L322 -31L310 -26L302 -26L295 -27L286 -17L279 -13L271 -12L266 -10L265 -6L258 -5L251 0L245 7L242 11L242 18L251 19L256 29L265 28L276 31L286 36L300 40L316 41L315 46L317 52L322 59L331 65L335 63L338 57L335 47L331 44L341 41L347 37L351 33L350 29L346 24L339 19L346 13L343 7L341 -2L346 -3L362 -1L367 -3L380 3L382 5L392 6L392 11L394 18L400 19L404 23L413 19L419 13L423 10L442 30L439 34L453 41L462 42L466 44L468 49L473 50L475 52L476 59L467 63L457 66L450 71L440 72L427 70L412 71L407 75L399 78L383 91L388 90L398 82L411 77L420 77L425 80L419 84L423 95L431 98L441 97L447 90L447 94L451 96L444 100L425 106L418 111L413 110L413 105L423 100L407 101L408 103L389 110L386 114L385 118L387 121L390 121L389 119L391 120L390 122L373 125L368 126L377 125L378 126L370 128L366 128L366 127L364 129L366 129L365 134L361 138L360 137L357 135L359 139L360 142L354 149L356 144L353 142L352 137L351 140L352 144L348 143L352 144L352 150L354 151L356 159L352 163L346 165L342 168L339 169L336 171L335 173L328 177L322 183L321 188L322 192L327 201L327 204L330 211L329 217L328 221L326 222L323 221L322 218L320 217L313 205L314 201L312 197L308 192L305 191L299 194L292 190L275 190L272 191L275 196L274 197L271 196L269 197L265 197L260 194L255 195L251 193L247 194L242 195L236 200L230 202L226 208L226 215L227 217L224 226L223 237L227 248L231 253L232 256L235 259L241 261L243 263L258 260L265 256L268 246L279 243L288 243L289 244L289 247L286 250L284 254L285 255L283 262L280 261L281 262L280 273L276 277L281 278L283 277L289 277L294 276L300 276L310 280L311 282L310 284L311 286L309 291L309 297L308 298L307 305L310 310L317 317L317 318L320 318L321 319L331 316L333 314L339 315L346 320L349 320L353 316L356 315L357 308L361 305L364 305L365 304L370 305L379 297L383 299L382 303L378 303L380 306L380 309L378 313L380 318L382 317L384 313L382 311L382 306L389 304L388 301L390 299L393 303L397 303L401 307L401 309L413 308L416 311L421 312L424 310L424 308L439 308L434 309L436 312L440 313L445 316L446 321L449 320L455 324L459 328L459 331L462 331L467 336L474 337L475 336L480 336L486 337L493 340L499 345L500 347L502 347L507 361L510 362L510 366L506 371L508 372L518 373L518 379L523 375L541 381L543 385L543 388L549 386L561 389L570 389L579 394L587 401L591 403L596 403L599 405L602 416L599 426L588 438L584 445L579 450L578 450L576 455L577 466L574 479L572 482L571 490L565 497L564 504L559 506L558 510L552 510L542 512L538 515L531 517L524 521L519 527L518 532L519 535L517 544L512 547L506 558L496 565L494 571L487 578L480 582L476 581L473 581L467 579L463 579L459 575L459 579L467 584L466 588L470 590L469 593L464 601L455 604L443 606L436 605L437 609L436 613L437 616L434 618L427 619L422 617L419 618L420 624L424 626L427 624L429 627L424 629L419 633L417 642L411 642L406 645L405 650L410 654L416 655L414 660L356 660L365 654L356 652L362 647L364 637L371 639L374 626L370 625L368 632L364 631L368 612L371 608L368 595L371 595L381 567L380 558L382 553L381 545L385 538L389 500L389 491L388 482L382 479L381 476L369 470L354 460L351 455L352 453L331 415L322 409L324 406L322 400L323 396L328 392L331 388L330 385L328 388L324 385L325 384L324 378L326 377L330 370L329 367L337 364L336 362L338 361L338 358L339 356L342 356L347 349L345 347L346 344L345 339L346 337L345 332L341 327L339 324L341 322L335 318L333 318L331 320L327 323L330 327L325 329L324 325L323 326L321 326L320 323L313 322L313 324L309 321L308 320L308 318L302 314L300 311L301 313L299 315L296 312L295 311L296 307L294 307L296 305L284 295L285 294L286 294L285 292L283 292L283 293L279 293L266 289L263 288L257 285L250 278L242 275L231 278L205 269L198 265L189 262L186 260L180 256L177 252L176 249L178 249L177 247L178 246L178 243L174 235L160 221L154 219L153 217L154 213L148 209L146 205L143 204L137 198L131 187L131 185L127 183L125 183L121 181L120 184L122 191L130 199L131 202L132 201L133 205L140 212L146 223L146 226L149 226L154 232L153 233L150 235L148 231L137 224L136 216L129 211L128 212L123 209L120 206L123 206L125 203L125 201L120 196L117 195L110 182L106 174L102 170L100 170L99 168L86 164L86 161L80 155L75 147L75 145L68 138L67 133L64 130L65 125L65 120L63 115L65 110L67 99L66 91L62 83L63 82L71 84L74 89L76 88L73 78L56 69L45 67L42 62L43 58L35 55L34 51L27 46L27 43L18 39L17 34L9 29L6 23L-10 23L-17 21L-29 15L-45 11L-48 12L-48 7L-48 17L-48 4L-48 46L-48 -48L-25 -45L-15 -42L-9 -41L4 -46L12 -45L21 -48L31 -48L35 -47L40 -48L45 -48L55 -45L63 -48L64 -44L72 -45L74 -47L81 -47L104 -42L119 -41L127 -38L118 -35L129 -34L150 -36L157 -32L163 -35L157 -38L161 -40L173 -41L184 -36L191 -37L201 -34L219 -35L219 -38L224 -39L233 -37L233 -32L237 -37L242 -36L245 -42L238 -46L231 -48L261 -48L256 -46ZM291 -48L403 -48L408 -43L397 -40L411 -36L421 -35L429 -30L439 -29L437 -25L426 -18L419 -21L410 -26L402 -26L401 -22L418 -14L422 -8L420 -4L397 -10L412 -2L413 0L397 -2L384 -5L377 -8L379 -10L361 -16L361 -14L344 -13L339 -15L343 -20L366 -21L364 -23L366 -26L374 -32L370 -36L361 -39L349 -41L353 -43L346 -47L336 -48L322 -46L300 -48L269 -48ZM647 -48L737 -48L652 -48L676 -48L644 -39L619 -37L613 -34L605 -28L592 -24L571 -21L566 -17L566 -13L563 -9L553 -4L555 1L550 11L541 12L532 7L520 7L515 4L511 -2L500 -10L497 -14L496 -19L488 -25L490 -29L486 -31L492 -38L501 -40L504 -43L505 -48L489 -44L482 -46L481 -48L502 -48L370 -48Z"
+  },
+  "manners": [
+    {
+      "id": "craft",
+      "label": "Craft / Carpentry"
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering & Academia"
+    },
+    {
+      "id": "architecture",
+      "label": "Enterprise Architecture"
+    },
+    {
+      "id": "founder",
+      "label": "Founder & CTO"
+    },
+    {
+      "id": "ai",
+      "label": "AI Systems Builder"
+    }
+  ],
+  "stops": [
+    {
+      "id": "dublin",
+      "city": "Dublin",
+      "country": "Ireland",
+      "lat": 53.35,
+      "lon": -6.26,
+      "label": "w",
+      "manners": [
+        "engineering"
+      ],
+      "years": [
+        {
+          "start": 1988,
+          "end": 1990,
+          "label": "Programming foundations"
+        },
+        {
+          "start": 2000,
+          "end": 2009,
+          "label": "Computer science degree, engineering, architecture and teaching"
+        }
+      ],
+      "roleIds": [
+        "earlier"
+      ],
+      "note": "Where the programming started, and the first eight years of engineering, SOA architecture and lecturing.",
+      "highlights": [
+        "National Certificate in Computer Programming, Donahies (1988–1991)",
+        "BSc in Computer Science, Griffith College Dublin (2001–2004)",
+        "Beaumont Hospital · Griffith College · Zurich Insurance · Meteor"
+      ]
+    },
+    {
+      "id": "seville",
+      "city": "Seville",
+      "country": "Spain",
+      "lat": 37.39,
+      "lon": -5.99,
+      "label": "w",
+      "manners": [
+        "craft"
+      ],
+      "lenses": [],
+      "years": [
+        {
+          "start": 1990,
+          "end": 2000,
+          "label": "Carpentry"
+        }
+      ],
+      "roleIds": [],
+      "note": "A chapter of craft and hands-on making, outside software.",
+      "highlights": []
+    },
+    {
+      "id": "heidelberg",
+      "city": "Heidelberg",
+      "country": "Germany",
+      "lat": 49.41,
+      "lon": 8.69,
+      "label": "e",
+      "manners": [
+        "engineering"
+      ],
+      "years": [
+        {
+          "start": 2009,
+          "end": 2012,
+          "label": "Scientific and enterprise engineering at EMBL"
+        }
+      ],
+      "roleIds": [
+        "earlier"
+      ],
+      "note": "Engineering for a research institute: recruitment and institutional systems at EMBL.",
+      "highlights": [
+        "Senior Web Developer, EMBL",
+        "German to CEFR B2, Heidelberg Sprachschule"
+      ]
+    },
+    {
+      "id": "buenos-aires",
+      "city": "Buenos Aires",
+      "country": "Argentina",
+      "lat": -34.6,
+      "lon": -58.38,
+      "label": "e",
+      "manners": [
+        "architecture"
+      ],
+      "years": [
+        {
+          "start": 2012,
+          "end": 2015,
+          "label": "MuleSoft engineering and client architecture"
+        }
+      ],
+      "roleIds": [
+        "mulesoft"
+      ],
+      "note": "Joined MuleSoft: integration engineering and solutions consulting for global accounts.",
+      "highlights": [
+        "Principal Solutions Consultant, MuleSoft"
+      ]
+    },
+    {
+      "id": "san-francisco",
+      "city": "San Francisco",
+      "country": "California, USA",
+      "lat": 37.77,
+      "lon": -122.42,
+      "label": "s",
+      "manners": [
+        "architecture"
+      ],
+      "years": [
+        {
+          "start": 2015,
+          "end": 2017,
+          "label": "MuleSoft solutions consulting and client architecture"
+        }
+      ],
+      "roleIds": [
+        "mulesoft"
+      ],
+      "note": "API strategy, security and architecture governance with executive and IT stakeholders.",
+      "highlights": [
+        "Principal Solutions Consultant, then Client Architect, MuleSoft"
+      ]
+    },
+    {
+      "id": "michigan",
+      "city": "Okemos · East Lansing",
+      "country": "Michigan, USA",
+      "lat": 42.72,
+      "lon": -84.43,
+      "label": "n",
+      "manners": [
+        "architecture",
+        "founder",
+        "ai"
+      ],
+      "years": [
+        {
+          "start": 2017,
+          "end": null,
+          "label": "Client architecture, healthcare, founding and public-sector AI"
+        }
+      ],
+      "roleIds": [
+        "mulesoft",
+        "wellhive",
+        "summersolt",
+        "stealth",
+        "chai",
+        "salesforce"
+      ],
+      "note": "Home base today: public-sector AI and architecture at Salesforce (MuleSoft), alongside Summersolt and Pyr.",
+      "highlights": []
+    }
   ]
 }

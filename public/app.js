@@ -1,5 +1,5 @@
 /* Nial Darbey CV — vanilla JS, no build step.
-   State is two values: the audience lens and one traced skill.
+   State: the audience lens, plus up to three traces (skill, manner of work, stop/year).
    Everything else on the page is derived from them in apply(). */
 (function () {
   "use strict";
@@ -8,7 +8,7 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var state = { lens: "all", skill: null };
+  var state = { lens: "all", skill: null, manner: null, stop: null, year: null };
   var data = null;
   var skillLabel = {};   // id -> label
   var byId = {};         // asset / engagement / role id -> record
@@ -126,22 +126,137 @@
     });
   }
 
-  /* ---------- render: career strip ---------- */
-  var T0 = 2000;
-  function renderStrip() {
-    var now = new Date();
-    var nowY = now.getFullYear() + now.getMonth() / 12;
-    var T1 = Math.ceil(nowY + 0.25);
-    var pct = function (y) { return ((y - T0) / (T1 - T0)) * 100; };
+  /* ---------- render: Time · Manner · Place plate ---------- */
+  var GLYPH = {
+    craft: "M5 .8 9.6 9H.4Z",
+    engineering: "M1.3 1.3h7.4v7.4H1.3z",
+    architecture: "M5 .3 9.7 5 5 9.7.3 5Z",
+    founder: "M5 .8a4.2 4.2 0 1 0 0 8.4A4.2 4.2 0 0 0 5 .8Z",
+    ai: "M5 0l1.4 3.6L10 5 6.4 6.4 5 10 3.6 6.4 0 5l3.6-1.4Z"
+  };
+  function glyph(id) {
+    return '<svg class="glyph" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="' + (GLYPH[id] || GLYPH.founder) + '"/></svg>';
+  }
+  var T0, T1;              // timeline domain: first stop year .. today (fractional year)
+  var visits = [];         // every stay at a stop, in time order: { stop, start, end, ... }
+  var stopById = {}, mannerLabel = {};
+  function pct(y) { return ((y - T0) / (T1 - T0)) * 100; }
+  function yearsLong(v) {
+    return v.display || ((v.approxStart ? "c. " : "") + v.start + " – " + (v.end ? (v.approxEnd ? "c. " : "") + v.end : "today"));
+  }
+  function yearsShort(v) { return v.display || (v.start + "–" + (v.end ? String(v.end).slice(2) : "now")); }
+  function coord(s) {
+    return Math.abs(s.lat).toFixed(2) + "°" + (s.lat >= 0 ? "N" : "S") + "  " + Math.abs(s.lon).toFixed(2) + "°" + (s.lon >= 0 ? "E" : "W");
+  }
+  function stopAt(y) {
+    var f = null;
+    visits.forEach(function (v) { if (y >= v.start && y < (v.end || 9999)) f = v.stop; });
+    return f;
+  }
 
+  function renderMannerLegend() {
+    $("manner-legend").innerHTML = data.manners.map(function (m) {
+      return '<button type="button" class="manner-chip" data-manner="' + esc(m.id) + '" aria-pressed="false">' + glyph(m.id) + esc(m.label) + "</button>";
+    }).join("");
+  }
+
+  /* Plate carrée: x = (lon - lon0) * k, y = (lat0 - lat) * k. The land path in
+     data.map.land is already in these units; only stops and graticule are projected here. */
+  function renderMap() {
+    var M = data.map, P = M.projection, W = M.size[0], H = M.size[1];
+    var X = function (lon) { return (lon - P.lon0) * P.k; };
+    var Y = function (lat) { return (P.lat0 - lat) * P.k; };
+    var grat = "", labels = "", lon, lat;
+    for (lon = Math.ceil(P.lon0 / 20) * 20; X(lon) < W; lon += 20) {
+      if (X(lon) <= 0) continue;
+      grat += '<path d="M' + X(lon) + " 0V" + H + '"/>';
+      labels += '<text x="' + (X(lon) + 5) + '" y="' + (H - 8) + '">' + Math.abs(lon) + "°" + (lon < 0 ? "W" : lon > 0 ? "E" : "") + "</text>";
+    }
+    for (lat = Math.floor(P.lat0 / 20) * 20; Y(lat) < H; lat -= 20) {
+      if (Y(lat) <= 0) continue;
+      grat += '<path d="M0 ' + Y(lat) + "H" + W + '"/>';
+      labels += '<text x="6" y="' + (Y(lat) - 5) + '">' + Math.abs(lat) + "°" + (lat > 0 ? "N" : lat < 0 ? "S" : "") + "</text>";
+    }
+    /* One arc per move between consecutive stays, bowed to the left of travel. */
+    var legs = "";
+    for (var i = 0; i < visits.length - 1; i++) {
+      var a = visits[i].stop, b = visits[i + 1].stop;
+      var ax = X(a.lon), ay = Y(a.lat), bx = X(b.lon), by = Y(b.lat);
+      var cx = (ax + bx) / 2 - (by - ay) * 0.22, cy = (ay + by) / 2 + (bx - ax) * 0.22;
+      legs += '<path class="leg" data-arrive="' + visits[i + 1].start + '" d="M' + ax.toFixed(1) + " " + ay.toFixed(1) +
+        "Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + bx.toFixed(1) + " " + by.toFixed(1) + '"/>';
+    }
+    var pins = data.stops.map(function (s, n) {
+      return '<button type="button" class="pin' + (has(s.manners, "craft") ? " is-craft" : "") + '" data-stop="' + esc(s.id) + '" aria-pressed="false"' +
+        ' style="left:' + (X(s.lon) / W * 100).toFixed(2) + "%;top:" + (Y(s.lat) / H * 100).toFixed(2) + '%"' +
+        ' aria-label="Stop ' + (n + 1) + ": " + esc(s.city) + ", " + esc(s.country) + '">' + (n + 1) +
+        '<span class="pin-label pin-label-' + esc(s.label || "e") + '" aria-hidden="true">' + esc(s.city) + "</span></button>";
+    }).join("");
+    $("map").innerHTML =
+      '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true" focusable="false">' +
+      '<g class="grat">' + grat + '</g><path class="land" d="' + M.land + '"/>' +
+      '<g class="grat-labels">' + labels + '</g><g class="legs">' + legs + "</g></svg>" + pins;
+
+    $("stop-list").innerHTML = data.stops.map(function (s, n) {
+      return '<li><button type="button" class="stop-row" data-stop="' + esc(s.id) + '" aria-pressed="false">' +
+        '<span class="stop-n">' + (n + 1) + "</span>" +
+        '<span class="stop-name">' + esc(s.city) + "<small>" + esc(s.country) + "</small></span>" +
+        '<span class="stop-meta"><span class="stop-glyphs">' + s.manners.map(glyph).join("") + "</span>" + esc(s.years.map(yearsShort).join(", ")) + "</span>" +
+        "</button></li>";
+    }).join("");
+  }
+
+  var detailFor;
+  function renderDetail(id) {
+    if (id === detailFor) return;
+    detailFor = id;
+    var s = stopById[id], box = $("stop-detail");
+    if (!s) {
+      box.innerHTML = '<p class="stop-hint">Pick a stop on the map, drag the year marker, or choose a manner of work.</p>';
+      return;
+    }
+    box.innerHTML =
+      '<p class="stop-coord">' + coord(s) + "</p>" +
+      "<h3>" + esc(s.city) + ", " + esc(s.country) + "</h3>" +
+      '<ul class="stop-visits">' + s.years.map(function (v) { return "<li><b>" + esc(yearsLong(v)) + "</b>" + esc(v.label) + "</li>"; }).join("") + "</ul>" +
+      '<div class="stop-tags">' + s.manners.map(function (m) { return '<span class="manner-tag">' + glyph(m) + esc(mannerLabel[m]) + "</span>"; }).join("") + "</div>" +
+      '<p class="stop-note">' + esc(s.note) + "</p>" +
+      (s.highlights && s.highlights.length ? '<ul class="stop-high">' + s.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>" : "") +
+      (s.roleIds.length ? '<div class="stop-roles">' + s.roleIds.map(function (rid) {
+        return '<button type="button" class="stop-role" data-goto-role="' + esc(rid) + '">' + esc(byId[rid].company.split(" · ")[0]) + ' <span aria-hidden="true">↓</span></button>';
+      }).join("") + "</div>" : "");
+  }
+
+  function renderStrip() {
     var lanes = el("div", "strip-lanes");
     var axis = el("div", "strip-axis");
-    for (var y = T0; y <= T1; y += 5) {
+    for (var y = Math.ceil(T0 / 5) * 5; y < T1; y += 5) {
       var g = el("i", "strip-gridline"); g.style.left = pct(y) + "%"; lanes.appendChild(g);
       var t = el("span", "", String(y)); t.style.left = pct(y) + "%"; axis.appendChild(t);
     }
     var today = el("span", "", "today"); today.style.left = "100%"; axis.appendChild(today);
 
+    /* Place lane: one bar per stay */
+    data.stops.forEach(function (s, n) {
+      s.years.forEach(function (v) {
+        var w = pct(v.end || T1) - pct(v.start);
+        var bar = el("button", "bar bar-place" + (w < 7 ? " is-tiny" : "") +
+          (has(s.manners, "craft") ? " is-craft" : "") +
+          (v.approx || v.approxStart ? " is-approx-start" : "") + (v.approx || v.approxEnd ? " is-approx-end" : "") +
+          (v.end ? "" : " is-open-ended"),
+          "<b>" + (n + 1) + "</b><span>" + esc(s.city) + "</span>");
+        bar.type = "button";
+        bar.dataset.lane = "p";
+        bar.dataset.stop = s.id;
+        bar.style.left = pct(v.start) + "%";
+        bar.style.width = w + "%";
+        bar.title = s.city + " · " + yearsLong(v);
+        bar.setAttribute("aria-label", "Stop " + (n + 1) + ", " + s.city + ", " + yearsLong(v) + ": " + v.label);
+        lanes.appendChild(bar);
+      });
+    });
+
+    /* Role lanes */
     data.roles.forEach(function (r) {
       r.spans.forEach(function (s) {
         var a = ym(s.start), b = s.end ? ym(s.end) : T1;
@@ -159,7 +274,20 @@
         traceables.push({ el: bar, rec: r, type: "bar" });
       });
     });
-    $("strip").append(lanes, axis);
+
+    var head = el("i", "playhead"); head.id = "playhead"; head.hidden = true; lanes.appendChild(head);
+
+    /* Year scrubber: a native range input, so keyboard and touch work for free. */
+    var maxY = Math.floor(T1);
+    var scrub = el("div", "scrub",
+      '<input type="range" id="scrub" min="' + T0 + '" max="' + maxY + '" step="1" value="' + maxY + '" aria-label="Year" ' +
+      'style="width:calc(' + pct(maxY) + '% + 14px)" />');
+    scrub.firstChild.addEventListener("input", function (e) { setYear(+e.target.value); });
+
+    var gutter = el("div", "strip-gutter", "<span>Place</span><span>Roles</span><span></span><span>Year</span>");
+    var main = el("div", "strip-main");
+    main.append(lanes, scrub, axis);
+    $("strip").append(gutter, main);
   }
 
   function goToRole(id) {
@@ -350,6 +478,28 @@
     apply();
   }
 
+  function setManner(id) {
+    state.manner = state.manner === id ? null : id;
+    apply();
+  }
+  /* Selecting a stop parks the year marker at the start of its latest stay. */
+  function setStop(id) {
+    if (state.stop === id) { state.stop = null; state.year = null; }
+    else { state.stop = id; var ys = stopById[id].years; state.year = ys[ys.length - 1].start; }
+    apply();
+  }
+  /* Scrubbing picks whichever stop covers that year (none in a gap). */
+  function setYear(y) {
+    state.year = y;
+    var s = stopAt(y);
+    state.stop = s ? s.id : null;
+    apply();
+  }
+  function clearTrace() {
+    state.skill = state.manner = state.stop = state.year = null;
+    apply();
+  }
+
   function syncChips() {
     document.querySelectorAll(".chip[data-skill]").forEach(function (c) {
       c.setAttribute("aria-pressed", String(c.dataset.skill === state.skill));
@@ -376,9 +526,39 @@
     });
   }
 
+  /* How one record fares against the active skill, manner and stop.
+     ok  = no active filter rules it out;  hit = ok and at least one filter applies to it. */
+  function verdict(rec) {
+    var checks = [];
+    if (state.skill) checks.push(has(rec._skills || rec.skills, state.skill));
+    if (state.manner) {
+      var owner = rec.manners ? rec : byId[rec.role];
+      if (owner && owner.manners) checks.push(has(owner.manners, state.manner));
+    }
+    var st = stopById[state.stop];
+    if (st && st.roleIds.length) {
+      var rid = rec.spans ? rec.id : rec.role;
+      if (rid) checks.push(has(st.roleIds, rid));
+    }
+    var ok = checks.indexOf(false) === -1;
+    return { ok: ok, hit: ok && checks.length > 0 };
+  }
+  function stopVerdict(s) {
+    var roles = s.roleIds.map(function (id) { return byId[id]; });
+    var lOK = state.lens === "all" || (s.lenses ? has(s.lenses, state.lens) : roles.some(lensOK));
+    var checks = [];
+    if (state.skill) checks.push(roles.some(function (r) { return has(r._skills, state.skill); }));
+    if (state.manner) checks.push(has(s.manners, state.manner));
+    if (state.stop) checks.push(state.stop === s.id);
+    var ok = checks.indexOf(false) === -1;
+    return { dim: !(lOK && ok), hit: ok && checks.length > 0 };
+  }
+
   function apply() {
     var lens = data.lenses.filter(function (l) { return l.id === state.lens; })[0] || data.lenses[0];
     state.lens = lens.id;
+    var st = stopById[state.stop];
+    var tracing = !!(state.skill || state.manner || (st && st.roleIds.length));
 
     /* Lens tabs + hero copy */
     Array.prototype.forEach.call($("lens-tabs").children, function (b) {
@@ -389,18 +569,17 @@
     $("lens-headline").textContent = lens.headline;
     $("lens-summary").textContent = lens.summary;
 
-    /* Trace every item */
+    /* Trace every role, card, bar, engagement and publication */
     var hits = { role: 0, project: 0 };
     traceables.forEach(function (t) {
-      var lOK = lensOK(t.rec), sOK = skillOK(t.rec);
-      var hit = !!state.skill && sOK;
+      var lOK = lensOK(t.rec), v = verdict(t.rec);
       var forcedOpen = t.type === "role" && manualRoles[t.rec.id] === true;
-      t.el.classList.toggle("is-dim", !(lOK && sOK) && !forcedOpen);
-      t.el.classList.toggle("is-hit", hit);
-      if (hit && hits[t.type] != null) hits[t.type]++;
+      t.el.classList.toggle("is-dim", !(lOK && v.ok) && !forcedOpen);
+      t.el.classList.toggle("is-hit", v.hit);
+      if (v.hit && hits[t.type] != null) hits[t.type]++;
 
       if (t.type === "role") {
-        var open = t.rec.id in manualRoles ? manualRoles[t.rec.id] : (state.skill ? sOK : lOK);
+        var open = t.rec.id in manualRoles ? manualRoles[t.rec.id] : (tracing ? v.ok : lOK);
         t.el.classList.toggle("is-collapsed", !open);
         t.el.querySelector(".role-head").setAttribute("aria-expanded", String(open));
         t.el.querySelectorAll(".bullets li[data-lenses]").forEach(function (li) {
@@ -408,6 +587,28 @@
         });
       }
     });
+
+    /* Plate: pins, stop rows, place bars, manner chips, arcs, playhead */
+    document.querySelectorAll("#plate [data-stop]").forEach(function (n) {
+      var sv = stopVerdict(stopById[n.dataset.stop]);
+      n.classList.toggle("is-dim", sv.dim);
+      n.classList.toggle("is-hit", sv.hit);
+      if (n.hasAttribute("aria-pressed")) n.setAttribute("aria-pressed", String(n.dataset.stop === state.stop));
+    });
+    document.querySelectorAll(".manner-chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", String(c.dataset.manner === state.manner));
+    });
+    document.querySelectorAll("#map .leg").forEach(function (p) {
+      p.classList.toggle("is-travelled", state.year != null && +p.dataset.arrive <= state.year);
+    });
+    var head = $("playhead");
+    head.hidden = state.year == null;
+    if (state.year != null) { head.style.left = pct(state.year) + "%"; head.dataset.year = state.year; }
+    $("scrub").value = state.year != null ? state.year : $("scrub").max;
+    $("scrub").setAttribute("aria-valuetext", state.year != null ? state.year + (st ? ", " + st.city : "") : "today");
+    renderDetail(state.stop);
+    var row = document.querySelector('.stop-row[aria-pressed="true"]'), list = $("stop-list");
+    if (row && list.scrollWidth > list.clientWidth) list.scrollTo({ left: row.parentNode.offsetLeft - 16, behavior: reduceMotion ? "auto" : "smooth" });
 
     /* Skill chips: pressed state, and which ones this lens features */
     syncChips();
@@ -425,24 +626,63 @@
 
     /* Status line */
     var status = $("filter-status");
-    if (state.skill) {
+    var parts = [];
+    if (state.skill) parts.push(skillLabel[state.skill]);
+    if (state.manner) parts.push(mannerLabel[state.manner]);
+    if (st) parts.push(st.city);
+    if (parts.length) {
       var plural = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
-      status.innerHTML = "<span>Tracing <b>" + esc(skillLabel[state.skill]) + "</b>: " +
-        plural(hits.role, "role") + ", " + plural(hits.project, "project") + "</span>" +
-        '<button type="button" class="clear-btn" id="clear-skill">Clear</button>';
-      $("clear-skill").addEventListener("click", function () { setSkill(state.skill); });
+      status.innerHTML = "<span>Tracing <b>" + esc(parts.join(" · ")) + "</b>: " +
+        (tracing ? plural(hits.role, "role") + ", " + plural(hits.project, "project") : "a chapter outside the role list") + "</span>" +
+        '<button type="button" class="clear-btn" id="clear-trace">Clear</button>';
+      $("clear-trace").addEventListener("click", clearTrace);
     } else {
       status.textContent = "";
     }
 
-    /* Shareable URL: ?lens=ai&skill=rust */
+    /* Shareable URL: ?lens=ai&skill=rust&manner=founder&stop=michigan */
     try {
       var q = new URLSearchParams();
       if (state.lens !== "all") q.set("lens", state.lens);
       if (state.skill) q.set("skill", state.skill);
+      if (state.manner) q.set("manner", state.manner);
+      if (state.stop) q.set("stop", state.stop);
       var qs = q.toString();
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     } catch (e) { /* sandboxed previews may refuse; the page works without it */ }
+  }
+
+  /* Hover / focus preview: light up the matching pin, bars and role rows without changing state. */
+  var peekKey = "";
+  function peek(stopIds, roleIds) {
+    var key = stopIds.join() + "|" + roleIds.join();
+    if (key === peekKey) return;
+    peekKey = key;
+    document.querySelectorAll("#plate [data-stop]").forEach(function (n) { n.classList.toggle("is-peek", has(stopIds, n.dataset.stop)); });
+    document.querySelectorAll("#strip [data-role], #roles .role").forEach(function (n) {
+      n.classList.toggle("is-peek", has(roleIds, n.dataset.role || n.id.slice(5)));
+    });
+    renderDetail(stopIds.length === 1 ? stopIds[0] : state.stop);
+  }
+  function wirePeek() {
+    var over = function (e) {
+      if (e.target.closest("#stop-detail")) return;
+      var s = e.target.closest("[data-stop]");
+      if (s) { var sp = stopById[s.dataset.stop]; return peek([sp.id], sp.roleIds); }
+      var r = e.target.closest("[data-role], .role");
+      if (r) {
+        var rid = r.dataset.role || r.id.slice(5);
+        return peek(data.stops.filter(function (x) { return has(x.roleIds, rid); }).map(function (x) { return x.id; }), [rid]);
+      }
+      peek([], []);
+    };
+    var out = function () { peek([], []); };
+    [$("plate"), $("roles")].forEach(function (n) {
+      n.addEventListener("mouseover", over);
+      n.addEventListener("mouseleave", out);
+      n.addEventListener("focusin", over);
+      n.addEventListener("focusout", function (e) { if (!n.contains(e.relatedTarget)) out(); });
+    });
   }
 
   /* ---------- global delegated clicks ---------- */
@@ -453,12 +693,16 @@
       openViewer(embedLink.href, embedLink.dataset.embedTitle || embedLink.textContent.trim());
       return;
     }
-    var t = e.target.closest("[data-skill], [data-open], [data-goto-role]");
+    var t = e.target.closest("[data-skill], [data-open], [data-goto-role], [data-stop], [data-manner]");
     if (!t) return;
     if (t.dataset.skill) {
       var inSheet = sheet.contains(t);
       setSkill(t.dataset.skill);
       if (inSheet) { sheet.close(); $("career").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }
+    } else if (t.dataset.stop) {
+      setStop(t.dataset.stop);
+    } else if (t.dataset.manner) {
+      setManner(t.dataset.manner);
     } else if (t.dataset.open) {
       openSheet(t.dataset.open);
     } else if (t.dataset.gotoRole) {
@@ -518,22 +762,36 @@
       data.skillGroups.forEach(function (g) { g.skills.forEach(function (s) { skillLabel[s.id] = s.label; }); });
       data.assets.concat(data.engagements, data.roles).forEach(function (r) { byId[r.id] = r; });
       data.roles.forEach(function (r) { r._skills = allSkills(r); });
+      data.manners.forEach(function (m) { mannerLabel[m.id] = m.label; });
+      data.stops.forEach(function (s) {
+        stopById[s.id] = s;
+        s.years.forEach(function (v) { visits.push(Object.assign({ stop: s }, v)); });
+      });
+      visits.sort(function (a, b) { return a.start - b.start; });
+      var now = new Date();
+      T0 = visits[0].start;
+      T1 = now.getFullYear() + now.getMonth() / 12 + now.getDate() / 365;
 
       try {
         var q = new URLSearchParams(location.search);
         if (q.get("lens")) state.lens = q.get("lens");
         if (skillLabel[q.get("skill")]) state.skill = q.get("skill");
+        if (mannerLabel[q.get("manner")]) state.manner = q.get("manner");
+        if (stopById[q.get("stop")]) { state.stop = q.get("stop"); var ys = stopById[state.stop].years; state.year = ys[ys.length - 1].start; }
       } catch (e) {}
 
       renderFacts();
       renderLensTabs();
       renderShowcase();
+      renderMannerLegend();
+      renderMap();
       renderStrip();
       renderSkills();
       renderRoles();
       renderPubs();
       renderEdu();
       apply();
+      wirePeek();
       navSpy();
     })
     .catch(function () {

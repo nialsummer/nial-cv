@@ -99,10 +99,24 @@
       <div class="wrap">
         <header class="section-head">
           <h2>Career</h2>
-          <p>Select a skill or domain to trace it through the roles and work.</p>
+          <p>Select a place, a year, a manner or a skill to trace it through the roles and work.</p>
         </header>
 
-        <div class="strip" id="strip" aria-label="Career timeline, 2000 to today"></div>
+        <!-- TIME · MANNER · PLACE plate: map + stop panel on a navy sheet, timeline beneath -->
+        <div class="plate" id="plate">
+          <div class="plate-head">
+            <p class="eyebrow plate-title">Time · Manner · Place</p>
+            <div class="manner-legend" id="manner-legend" role="group" aria-label="Filter by manner of work"></div>
+          </div>
+          <div class="plate-top">
+            <div class="map" id="map"></div>
+            <aside class="stops-panel" aria-label="Stops">
+              <ol class="stop-list" id="stop-list"></ol>
+              <div class="stop-detail" id="stop-detail" aria-live="polite"></div>
+            </aside>
+          </div>
+          <div class="strip" id="strip" aria-label="Career timeline by place and role"></div>
+        </div>
 
         <div class="career-grid">
           <aside class="skills" id="skills" aria-label="Skills and domains"></aside>
