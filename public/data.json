@@ -160,7 +160,7 @@
       "role": "salesforce",
       "lenses": ["ai", "enterprise"],
       "skills": ["mcp", "claude-code", "open-gsd", "mulesoft", "healthcare", "public-sector"],
-      "links": [{ "label": "Read docs", "url": "https://minn-dhs-ai-infrastructure.web.app/#/" }],
+      "links": [{ "label": "Read docs", "url": "https://minn-dhs-ai-infrastructure.web.app/#/", "embed": true }],
       "summary": "A Claude Desktop plugin that demonstrates AI working with Salesforce Agentic Infrastructure to review Medicaid claims integrity controls.",
       "facts": [
         { "k": "Stack", "v": "MuleSoft, Informatica, Data360, Tableau" },
