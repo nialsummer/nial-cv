@@ -1131,6 +1131,64 @@
       "manners": [
         "engineering"
       ]
+    },
+    {
+      "id": "carpentry",
+      "title": "Carpentry Workshop",
+      "company": "Seville",
+      "dates": "1990 – 2000",
+      "location": "Seville, Spain",
+      "lenses": [],
+      "skills": [],
+      "tags": [],
+      "spans": [
+        {
+          "label": "Carpentry",
+          "start": "1990-01",
+          "end": "2000-01",
+          "lane": 0
+        }
+      ],
+      "bullets": [
+        {
+          "text": "Working in a carpentry workshop — a decade of hands-on craft and making outside software.",
+          "lenses": []
+        }
+      ],
+      "engagements": [],
+      "assets": [],
+      "manners": [
+        "craft"
+      ]
+    },
+    {
+      "id": "programming-foundations",
+      "title": "Studying Computer Programming",
+      "company": "Donahies School of Computing",
+      "dates": "1988 – 1990",
+      "location": "Dublin, Ireland",
+      "lenses": [],
+      "skills": [],
+      "tags": [],
+      "spans": [
+        {
+          "label": "Programming",
+          "start": "1988-09",
+          "end": "1990-06",
+          "lane": 0
+        }
+      ],
+      "bullets": [
+        {
+          "text": "Studying computer programming (C, Unix, Pascal and Assembly).",
+          "lenses": []
+        }
+      ],
+      "engagements": [],
+      "assets": [],
+      "manners": [
+        "engineering"
+      ]
     }
   ],
   "publications": [
@@ -1421,14 +1479,16 @@
       "years": [
         {
           "start": 1988,
-          "end": 1991,
-          "label": "Programming foundations"
+          "end": 1990,
+          "label": "Studying computer programming"
         }
       ],
-      "roleIds": [],
+      "roleIds": [
+        "programming-foundations"
+      ],
       "note": "Where programming started: C, Unix, Pascal and Assembly at Donahies School of Computing.",
       "highlights": [
-        "National Certificate in Computer Programming, Donahies (1988–1991)"
+        "National Certificate in Computer Programming, Donahies (1988–1990)"
       ]
     },
     {
@@ -1444,13 +1504,15 @@
       "lenses": [],
       "years": [
         {
-          "start": 1991,
+          "start": 1990,
           "end": 2000,
-          "label": "Carpentry"
+          "label": "Working in a carpentry workshop"
         }
       ],
-      "roleIds": [],
-      "note": "A chapter of craft and hands-on making, outside software.",
+      "roleIds": [
+        "carpentry"
+      ],
+      "note": "Working in a carpentry workshop — a chapter of craft and hands-on making, outside software.",
       "highlights": []
     },
     {
