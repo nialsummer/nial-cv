@@ -1002,6 +1002,13 @@
       ],
       "bullets": [
         {
+          "text": "Designed the MuleSoft conference demo (multi-API backend and iOS app) that established API-led connectivity as the company's sales and services blueprint.",
+          "lenses": [
+            "enterprise",
+            "founder"
+          ]
+        },
+        {
           "text": "Led the design and implementation of enterprise-wide API-driven integration solutions for scalability, security and alignment with business goals across global accounts.",
           "lenses": [
             "enterprise"
