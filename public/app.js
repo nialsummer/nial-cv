@@ -117,9 +117,6 @@
           '<p class="card-blurb">' + esc(a.blurb) + "</p>" +
           '<div class="card-foot">' +
             '<button type="button" class="link-btn" data-open="' + esc(a.id) + '" aria-haspopup="dialog">Details</button>' +
-            (hasGallery
-              ? '<button type="button" class="link-btn" data-gallery="' + esc(a.id) + '" data-gallery-idx="0" aria-haspopup="dialog">Screenshots (' + a.gallery.length + ")</button>"
-              : "") +
             (primary
               ? '<a href="' + esc(primary.url) + '"' +
                 (primary.embed
