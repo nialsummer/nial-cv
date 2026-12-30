@@ -423,9 +423,19 @@
       '<h2 id="sheet-title">' + esc(r.title) + "</h2>" +
       '<p class="sheet-summary">' + esc(r.summary) + "</p>" +
       (r.gallery && r.gallery.length
-        ? '<div><p class="sub-label">Screenshots</p><div class="sheet-gallery">' + r.gallery.map(function (g, idx) {
-            return '<button type="button" class="sheet-thumb" data-gallery="' + esc(r.id) + '" data-gallery-idx="' + idx + '" aria-label="View screenshot: ' + esc(g.caption || r.title) + '"><img src="' + esc(g.src) + '" alt="' + esc(g.caption || r.title) + '" loading="lazy" /></button>';
-          }).join("") + "</div></div>"
+        ? (function () {
+            var groups = [], byG = {};
+            r.gallery.forEach(function (g, idx) {
+              var label = g.group || "Screenshots";
+              if (!byG[label]) { byG[label] = []; groups.push({ label: label, items: byG[label] }); }
+              byG[label].push({ g: g, idx: idx });
+            });
+            return groups.map(function (grp) {
+              return '<div><p class="sub-label">' + esc(grp.label) + '</p><div class="sheet-gallery">' + grp.items.map(function (it) {
+                return '<button type="button" class="sheet-thumb" data-gallery="' + esc(r.id) + '" data-gallery-idx="' + it.idx + '" aria-label="View screenshot: ' + esc(it.g.caption || r.title) + '"><img src="' + esc(it.g.src) + '" alt="' + esc(it.g.caption || r.title) + '" loading="lazy" /></button>';
+              }).join("") + "</div></div>";
+            }).join("");
+          })()
         : "") +
       (r.facts && r.facts.length ? '<dl class="sheet-facts">' + r.facts.map(function (f) {
         return "<div><dt>" + esc(f.k) + "</dt><dd>" + esc(f.v) + "</dd></div>";
