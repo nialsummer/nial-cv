@@ -1135,10 +1135,10 @@
   ],
   "publications": [
     {
-      "meta": "Essay · May 2023 · PDF",
-      "title": "Startup Decisions at Summersolt (Architecture of Summersolt, Part 1)",
-      "text": "Early architectural trade-offs and product decisions while building a two-sided marketplace from scratch.",
-      "url": "articles/summersolt-architecture-part-1.pdf",
+      "meta": "Essay · Jul 2023 · PDF",
+      "title": "Complexity and Design at Summersolt (Architecture of Summersolt, Part 2)",
+      "text": "How complex systems emerge from a clear arrangement of recognizable parts.",
+      "url": "articles/summersolt-architecture-part-2.pdf",
       "embed": true,
       "lenses": [
         "founder",
@@ -1150,10 +1150,10 @@
       ]
     },
     {
-      "meta": "Essay · Jul 2023 · PDF",
-      "title": "Complexity and Design at Summersolt (Architecture of Summersolt, Part 2)",
-      "text": "How complex systems emerge from a clear arrangement of recognizable parts.",
-      "url": "articles/summersolt-architecture-part-2.pdf",
+      "meta": "Essay · May 2023 · PDF",
+      "title": "Startup Decisions at Summersolt (Architecture of Summersolt, Part 1)",
+      "text": "Early architectural trade-offs and product decisions while building a two-sided marketplace from scratch.",
+      "url": "articles/summersolt-architecture-part-1.pdf",
       "embed": true,
       "lenses": [
         "founder",
