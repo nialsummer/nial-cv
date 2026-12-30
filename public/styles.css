@@ -213,6 +213,25 @@ strong { font-weight: 600; color: var(--ink); }
 }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: var(--s-7); align-items: end; }
 .hero-main { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.hero-id { display: flex; align-items: flex-end; gap: var(--s-5); }
+.hero-id-text { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.hero-portrait {
+  margin: 0; flex: none;
+  padding: 4px;
+  border: 1px solid var(--sheet-line);
+  border-radius: var(--r-md);
+  background: rgba(8, 14, 30, .55);
+  box-shadow: 0 10px 26px rgba(4, 8, 20, .35);
+}
+.hero-portrait img {
+  display: block;
+  width: clamp(78px, 9vw, 108px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: calc(var(--r-md) - 3px);
+}
 .hero .eyebrow { color: var(--sheet-accent); }
 .hero h1 {
   font-family: var(--font-display); font-weight: 800; font-stretch: 118%;
