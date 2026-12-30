@@ -113,15 +113,16 @@
           '<p class="card-blurb">' + esc(a.blurb) + "</p>" +
           '<div class="card-foot">' +
             '<button type="button" class="link-btn" data-open="' + esc(a.id) + '" aria-haspopup="dialog">Details</button>' +
+            (hasGallery
+              ? '<button type="button" class="link-btn" data-gallery="' + esc(a.id) + '" data-gallery-idx="0" aria-haspopup="dialog">Screenshots (' + a.gallery.length + ")</button>"
+              : "") +
             (primary
               ? '<a href="' + esc(primary.url) + '"' +
                 (primary.embed
                   ? ' data-embed="true" data-embed-title="' + esc(a.title) + '"'
                   : ' target="_blank" rel="noopener noreferrer"') +
                 '>' + esc(primary.label) + (primary.embed ? '' : ' <span aria-hidden="true">↗</span>') + '</a>'
-              : (hasGallery
-                  ? '<button type="button" class="link-btn" data-gallery="' + esc(a.id) + '" data-gallery-idx="0" aria-haspopup="dialog">Screenshots (' + a.gallery.length + ")</button>"
-                  : '<span class="muted">No public link</span>')) +
+              : (!hasGallery ? '<span class="muted">No public link</span>' : "")) +
           "</div>" +
         "</div>";
       li.querySelector("[data-open]").setAttribute("aria-label", "Details: " + a.title);

@@ -558,6 +558,14 @@
         "Drag-and-drop branded provider storefronts, dynamic pricing policy calculation and custom registration form authoring.",
         "Cross-platform Flutter parent app for map-based discovery, comparison, reservation and payment.",
         "Guided by Domain-Driven Design, Clean Architecture and User Story Mapping (documented in the Architecture of Summersolt essays)."
+      ],
+      "gallery": [
+        { "src": "images/summersolt/summersolt-discover.webp", "caption": "Camps near you — Map discovery" },
+        { "src": "images/summersolt/summersolt-wishlist-map.webp", "caption": "Prepare your wish list — Radius map" },
+        { "src": "images/summersolt/summersolt-wishlist-cal.webp", "caption": "Prepare your wish list — Calendar & list view" },
+        { "src": "images/summersolt/summersolt-activities.webp", "caption": "Camp sessions — Activity filters" },
+        { "src": "images/summersolt/summersolt-plan.webp", "caption": "Make your plan — Weekly comparison per child" },
+        { "src": "images/summersolt/summersolt-reserve.webp", "caption": "Reserve your places — Summary & registration" }
       ]
     }
   ],
