@@ -252,42 +252,6 @@
       ]
     },
     {
-      "id": "carahsoft-webinar",
-      "art": "talk",
-      "kind": "Webinar",
-      "status": "Public",
-      "title": "Demystifying Agentic Systems with MuleSoft",
-      "blurb": "Public Carahsoft \"Midweek with MuleSoft\" webinar on agentic AI for government audiences.",
-      "role": "salesforce",
-      "lenses": [
-        "ai",
-        "enterprise"
-      ],
-      "skills": [
-        "mcp",
-        "mulesoft",
-        "public-sector"
-      ],
-      "links": [
-        {
-          "label": "View webinar",
-          "url": "https://carahevents.carahsoft.com/Register/80121-midweek-with-mulesoft-demystifying-agentic-systems-with-mulesoft"
-        }
-      ],
-      "summary": "A public webinar on agentic AI, hosted by Carahsoft in the \"Midweek with MuleSoft\" series.",
-      "facts": [
-        {
-          "k": "Format",
-          "v": "Public webinar"
-        },
-        {
-          "k": "Host",
-          "v": "Carahsoft"
-        }
-      ],
-      "points": []
-    },
-    {
       "id": "medicaid-plugin",
       "art": "plugin",
       "kind": "Claude Desktop plugin",
@@ -760,6 +724,13 @@
             "ai",
             "enterprise"
           ]
+        },
+        {
+          "text": "Presented the public Carahsoft \"Midweek with MuleSoft\" webinar, [Demystifying Agentic Systems with MuleSoft](https://carahevents.carahsoft.com/Register/80121-midweek-with-mulesoft-demystifying-agentic-systems-with-mulesoft), on agentic AI for government audiences.",
+          "lenses": [
+            "ai",
+            "enterprise"
+          ]
         }
       ],
       "engagements": [
@@ -770,7 +741,6 @@
       ],
       "assets": [
         "michigan-demo",
-        "carahsoft-webinar",
         "medicaid-plugin",
         "mcp-apps",
         "weavelab",
