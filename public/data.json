@@ -536,12 +536,21 @@
         "Guided by Domain-Driven Design, Clean Architecture and User Story Mapping (documented in the Architecture of Summersolt essays)."
       ],
       "gallery": [
-        { "src": "images/summersolt/summersolt-discover.webp", "caption": "Camps near you — Map discovery" },
-        { "src": "images/summersolt/summersolt-wishlist-map.webp", "caption": "Prepare your wish list — Radius map" },
-        { "src": "images/summersolt/summersolt-wishlist-cal.webp", "caption": "Prepare your wish list — Calendar & list view" },
-        { "src": "images/summersolt/summersolt-activities.webp", "caption": "Camp sessions — Activity filters" },
-        { "src": "images/summersolt/summersolt-plan.webp", "caption": "Make your plan — Weekly comparison per child" },
-        { "src": "images/summersolt/summersolt-reserve.webp", "caption": "Reserve your places — Summary & registration" }
+        { "src": "images/summersolt/summersolt-discover.webp", "caption": "Parent App — Camps near you (map discovery)" },
+        { "src": "images/summersolt/summersolt-wishlist-map.webp", "caption": "Parent App — Wish list radius map" },
+        { "src": "images/summersolt/summersolt-wishlist-cal.webp", "caption": "Parent App — Wish list calendar & list view" },
+        { "src": "images/summersolt/summersolt-activities.webp", "caption": "Parent App — Activity filters" },
+        { "src": "images/summersolt/summersolt-plan.webp", "caption": "Parent App — Weekly comparison per child" },
+        { "src": "images/summersolt/summersolt-reserve.webp", "caption": "Parent App — Summary & reservation" },
+        { "src": "images/summersolt/campfire-01-storefront.webp", "caption": "CampFire Admin — Drag-and-drop branded storefront builder" },
+        { "src": "images/summersolt/campfire-02-camps.webp", "caption": "CampFire Admin — Camp locations" },
+        { "src": "images/summersolt/campfire-03-counselors.webp", "caption": "CampFire Admin — Counselors & team" },
+        { "src": "images/summersolt/campfire-04-programs.webp", "caption": "CampFire Admin — Program catalog" },
+        { "src": "images/summersolt/campfire-05-sessions.webp", "caption": "CampFire Admin — Sessions, capacity & publishing" },
+        { "src": "images/summersolt/campfire-06-registrations.webp", "caption": "CampFire Admin — Multi-channel registrations & revenue" },
+        { "src": "images/summersolt/campfire-07-pricing.webp", "caption": "CampFire Admin — Dynamic pricing policy rules & simulator" },
+        { "src": "images/summersolt/campfire-08-documents.webp", "caption": "CampFire Admin — Custom digital registration form builder" },
+        { "src": "images/summersolt/campfire-09-photos.webp", "caption": "CampFire Admin — Session photo sharing" }
       ]
     }
   ],
