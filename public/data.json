@@ -1158,6 +1158,20 @@
       ]
     },
     {
+      "meta": "MuleSoft blog · Jun 2019",
+      "title": "Scalability features in Mule 4 SDK",
+      "text": "Part 5 of the Mule 4 redesign series: how the Mule 4 SDK makes custom modules first-class, non-blocking, scalable citizens of the runtime.",
+      "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/scalability-features-mule-4-sdk/",
+      "embed": true,
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "mulesoft",
+        "enterprise-arch"
+      ]
+    },
+    {
       "meta": "MuleSoft blog · May 2019",
       "title": "Streaming in Mule 4",
       "text": "Part of the Mule 4 redesign series: repeatable streaming architecture for large payloads without memory exhaustion.",
@@ -1215,6 +1229,34 @@
       ]
     },
     {
+      "meta": "MuleSoft blog · Oct 2018",
+      "title": "Designing for change with APIs: User provisioning automation at MuleSoft",
+      "text": "Mule at MuleSoft: how API-led connectivity automated employee onboarding and user provisioning across cloud applications.",
+      "url": "https://blogs.mulesoft.com/dev-guides/api-design/designing-change-apis-user-provisioning-automation-mulesoft/",
+      "embed": true,
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "mulesoft",
+        "api-strategy",
+        "enterprise-arch"
+      ]
+    },
+    {
+      "meta": "MuleSoft guide · API Security",
+      "title": "Guide to API security",
+      "text": "Policies, threat models and practices for protecting enterprise APIs and building APIs to security standards.",
+      "url": "https://www.mulesoft.com/api/security/what-is-api-security",
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "api-security",
+        "enterprise-arch"
+      ]
+    },
+    {
       "meta": "MuleSoft whitepaper · May 2017",
       "title": "Principles of Microservice Security: How to Manage Digital Risk at Scale",
       "text": "Guidelines for addressing security across microservice design, implementation, deployment and management.",
@@ -1225,6 +1267,35 @@
       "skills": [
         "api-security",
         "microservices"
+      ]
+    },
+    {
+      "meta": "MuleSoft blog · Nov 2016",
+      "title": "API security: Platform capabilities and API-led Connectivity example",
+      "text": "Part 3 of the API security series: Anypoint Platform security capabilities applied to an end-to-end API-led architecture.",
+      "url": "https://blogs.mulesoft.com/api-integration/security/api-security-platform-capabilities-and-api-led-connectivity-example/",
+      "embed": true,
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "api-security",
+        "mulesoft",
+        "api-strategy"
+      ]
+    },
+    {
+      "meta": "MuleSoft blog · Sep 2016",
+      "title": "API security: Keeping data private but accessible",
+      "text": "Part 2 of the API security series: confidentiality, integrity and availability practices across enterprise APIs.",
+      "url": "https://blogs.mulesoft.com/dev-guides/api-security-keeping-data-private-but-accessible/",
+      "embed": true,
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "api-security",
+        "enterprise-arch"
       ]
     },
     {
