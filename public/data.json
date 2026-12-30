@@ -369,7 +369,7 @@
       "art": "ide",
       "kind": "MCP Apps",
       "status": "Internal",
-      "title": "Agentic MuleSoft Studio",
+      "title": "Agentic Mule Flow Studio",
       "blurb": "Anypoint Code Builder reimagined as an MCP Apps experience for Claude Desktop, Codex and Copilot.",
       "role": "salesforce",
       "lenses": [
