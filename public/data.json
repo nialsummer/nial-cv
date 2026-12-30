@@ -395,7 +395,7 @@
       "links": [
         {
           "label": "Open WeaveLab",
-          "url": "https://weavelab-web--weavelab-27299.us-central1.hosted.app/",
+          "url": "https://weavelab-web--weavelab-27299.us-central1.hosted.app/?guest=123388",
           "embed": true
         }
       ],
