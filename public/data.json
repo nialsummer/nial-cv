@@ -470,18 +470,20 @@
 
   "publications": [
     {
-      "meta": "Medium · Summersolt",
+      "meta": "Essay · May 2023 · PDF",
       "title": "Startup Decisions at Summersolt (Architecture of Summersolt, Part 1)",
       "text": "Early architectural trade-offs and product decisions while building a two-sided marketplace from scratch.",
-      "url": "https://medium.com/@nial_53348/architecture-of-summersolt-548a32a1c4aa",
+      "url": "articles/summersolt-architecture-part-1.pdf",
+      "embed": true,
       "lenses": ["founder", "enterprise"],
       "skills": ["marketplace", "enterprise-arch"]
     },
     {
-      "meta": "Medium · Summersolt",
+      "meta": "Essay · Jul 2023 · PDF",
       "title": "Complexity and Design at Summersolt (Architecture of Summersolt, Part 2)",
       "text": "How complex systems emerge from a clear arrangement of recognizable parts.",
-      "url": "https://medium.com/@nial_53348/part-2-of-summersolts-architecture-a-complex-arrangement-of-recognizable-parts-da0fab98cc7e",
+      "url": "articles/summersolt-architecture-part-2.pdf",
+      "embed": true,
       "lenses": ["founder", "enterprise"],
       "skills": ["marketplace", "enterprise-arch"]
     },

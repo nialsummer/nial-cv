@@ -256,7 +256,11 @@
     data.publications.forEach(function (p) {
       var li = el("li", "pub",
         '<p class="eyebrow pub-meta">' + esc(p.meta) + "</p><div><h3>" +
-        (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + ' <span aria-hidden="true">↗</span></a>' : esc(p.title)) +
+        (p.url
+          ? (p.embed
+              ? '<a href="' + esc(p.url) + '" data-embed="true" data-embed-title="' + esc(p.title) + '">' + esc(p.title) + ' <span aria-hidden="true">↗</span></a>'
+              : '<a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + ' <span aria-hidden="true">↗</span></a>')
+          : esc(p.title)) +
         "</h3><p>" + esc(p.text) + "</p></div>");
       list.appendChild(li);
       traceables.push({ el: li, rec: p, type: "pub" });
@@ -311,7 +315,10 @@
   function openViewer(url, title) {
     if (sheet.open) sheet.close();
     $("viewer-title").textContent = title || "Preview";
-    try { $("viewer-url").textContent = new URL(url).host; } catch (e) { $("viewer-url").textContent = url; }
+    try {
+      var u = new URL(url, location.href);
+      $("viewer-url").textContent = u.origin === location.origin ? u.pathname.split("/").pop() : u.host;
+    } catch (e) { $("viewer-url").textContent = url; }
     $("viewer-external").href = url;
     viewerStage.classList.remove("is-loaded");
     viewerFrame.src = url;
