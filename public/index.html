@@ -193,6 +193,32 @@
     </div>
   </dialog>
 
+  <!-- SCREENSHOT GALLERY LIGHTBOX: displays app screenshots in-page -->
+  <dialog class="gallery-modal" id="gallery-modal" aria-labelledby="gallery-title">
+    <div class="gallery-inner">
+      <header class="viewer-head">
+        <div class="viewer-meta">
+          <h2 id="gallery-title">Screenshots</h2>
+          <span class="viewer-url" id="gallery-counter"></span>
+        </div>
+        <div class="viewer-actions">
+          <button type="button" class="icon-btn viewer-close-btn" id="gallery-close" aria-label="Close screenshots">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+      </header>
+      <div class="gallery-stage">
+        <button type="button" class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Previous screenshot">‹</button>
+        <figure class="gallery-figure">
+          <img id="gallery-img" src="" alt="" />
+          <figcaption id="gallery-caption"></figcaption>
+        </figure>
+        <button type="button" class="gallery-nav gallery-next" id="gallery-next" aria-label="Next screenshot">›</button>
+      </div>
+      <div class="gallery-thumbs" id="gallery-thumbs" role="tablist" aria-label="Choose screenshot"></div>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <noscript>

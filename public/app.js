@@ -53,6 +53,7 @@
     ide: '<rect x="8" y="6" width="224" height="68" rx="4"/><path d="M8 20h224M70 20v54"/><path d="M20 32h38M20 42h28M20 52h34M20 62h24"/><rect x="86" y="32" width="40" height="18" rx="3"/><path d="M126 41h24"/><rect class="hot" x="150" y="32" width="40" height="18" rx="3"/><path d="M190 41h14l8 8v13"/><circle cx="212" cy="64" r="3"/><circle cx="17" cy="13" r="1.5"/><circle cx="25" cy="13" r="1.5"/>',
     lab: '<rect x="8" y="8" width="96" height="64" rx="3"/><path d="M20 22h40M28 32h52M28 42h36M20 52h30M28 62h44"/><path d="M104 40h32"/><path class="hot" d="M120 32l4 8-4 8-4-8z"/><rect x="136" y="8" width="96" height="64" rx="3"/><path d="M148 22h12M166 22h54M148 34h12M166 34h40M148 46h12M166 46h48M148 58h12M166 58h30"/>',
     docs: '<rect x="8" y="6" width="224" height="68" rx="4"/><path d="M68 6v68"/><path d="M20 20h36M20 31h28M20 42h32M20 53h24"/><path class="hot" d="M84 22h70"/><path d="M84 36h136M84 46h124M84 56h130M84 66h80"/>',
+    market: '<rect x="8" y="10" width="66" height="60" rx="4"/><path d="M8 24h66M20 36h42M20 48h30M20 58h36"/><rect class="hot" x="102" y="22" width="36" height="36" rx="18"/><path d="M114 40h12M120 34v12"/><path d="M74 40h28M138 40h30" stroke-dasharray="3 3"/><rect x="168" y="8" width="44" height="64" rx="7"/><path d="M184 15h12M176 28h28M176 38h20M176 48h28M176 58h18"/>',
     ios: '<rect x="92" y="2" width="56" height="76" rx="9"/><path d="M112 9h16"/><rect class="hot" x="101" y="18" width="38" height="10" rx="5"/><path d="M101 38h38M101 47h30M101 56h38M101 65h22"/><rect x="14" y="16" width="52" height="48" rx="3"/><path d="M24 28h32M24 38h24M24 48h30"/><rect x="174" y="16" width="52" height="48" rx="3"/><path d="M184 28h32M184 38h24M184 48h30"/><path d="M66 40h26M148 40h26" stroke-dasharray="3 4"/>'
   };
   function art(key) {
@@ -100,9 +101,15 @@
       li.id = "work-" + a.id;
       var primary = a.links && a.links[0];
       var live = /live/i.test(a.status);
+      var hasGallery = a.gallery && a.gallery.length;
+      var cardVisual = hasGallery
+        ? '<div class="card-gallery-preview">' + a.gallery.slice(0, 3).map(function (g) {
+            return '<img src="' + esc(g.src) + '" alt="' + esc(g.caption || a.title) + '" loading="lazy" />';
+          }).join("") + "</div>"
+        : (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" />' : art(a.art));
       li.innerHTML =
         '<div class="card-art">' +
-          (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" />' : art(a.art)) +
+          cardVisual +
           '<span class="card-status" data-live="' + live + '">' + esc(a.status) + "</span>" +
         "</div>" +
         '<div class="card-body">' +
@@ -117,7 +124,9 @@
                   ? ' data-embed="true" data-embed-title="' + esc(a.title) + '"'
                   : ' target="_blank" rel="noopener noreferrer"') +
                 '>' + esc(primary.label) + (primary.embed ? '' : ' <span aria-hidden="true">↗</span>') + '</a>'
-              : '<span class="muted">No public link</span>') +
+              : (hasGallery
+                  ? '<button type="button" class="link-btn" data-gallery="' + esc(a.id) + '" data-gallery-idx="0" aria-haspopup="dialog">Screenshots (' + a.gallery.length + ")</button>"
+                  : '<span class="muted">No public link</span>')) +
           "</div>" +
         "</div>";
       li.querySelector("[data-open]").setAttribute("aria-label", "Details: " + a.title);
@@ -413,6 +422,11 @@
     $("sheet-body").innerHTML =
       '<h2 id="sheet-title">' + esc(r.title) + "</h2>" +
       '<p class="sheet-summary">' + esc(r.summary) + "</p>" +
+      (r.gallery && r.gallery.length
+        ? '<div><p class="sub-label">Screenshots</p><div class="sheet-gallery">' + r.gallery.map(function (g, idx) {
+            return '<button type="button" class="sheet-thumb" data-gallery="' + esc(r.id) + '" data-gallery-idx="' + idx + '" aria-label="View screenshot: ' + esc(g.caption || r.title) + '"><img src="' + esc(g.src) + '" alt="' + esc(g.caption || r.title) + '" loading="lazy" /></button>';
+          }).join("") + "</div></div>"
+        : "") +
       (r.facts && r.facts.length ? '<dl class="sheet-facts">' + r.facts.map(function (f) {
         return "<div><dt>" + esc(f.k) + "</dt><dd>" + esc(f.v) + "</dd></div>";
       }).join("") + "</dl>" : "") +
@@ -464,6 +478,46 @@
   });
   $("viewer-close").addEventListener("click", closeViewer);
   viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
+
+  /* ---------- screenshot gallery lightbox ---------- */
+  var gModal = $("gallery-modal");
+  var gItems = [], gIdx = 0;
+  function showGalleryItem(idx) {
+    if (!gItems.length) return;
+    gIdx = (idx + gItems.length) % gItems.length;
+    var item = gItems[gIdx];
+    $("gallery-img").src = item.src;
+    $("gallery-img").alt = item.caption || "";
+    $("gallery-caption").textContent = item.caption || "";
+    $("gallery-counter").textContent = (gIdx + 1) + " / " + gItems.length;
+    $("gallery-thumbs").querySelectorAll(".gallery-thumb").forEach(function (b, i) {
+      b.setAttribute("aria-selected", String(i === gIdx));
+    });
+  }
+  function openGallery(assetId, idx) {
+    var rec = byId[assetId];
+    if (!rec || !rec.gallery || !rec.gallery.length) return;
+    if (sheet.open) sheet.close();
+    gItems = rec.gallery;
+    $("gallery-title").textContent = rec.title + " — Screenshots";
+    $("gallery-thumbs").innerHTML = gItems.map(function (g, i) {
+      return '<button type="button" class="gallery-thumb" role="tab" aria-selected="false" data-gthumb="' + i + '" aria-label="' + esc(g.caption || ("Screenshot " + (i + 1))) + '"><img src="' + esc(g.src) + '" alt="" /></button>';
+    }).join("");
+    showGalleryItem(Number(idx) || 0);
+    if (!gModal.open) gModal.showModal();
+  }
+  $("gallery-close").addEventListener("click", function () { gModal.close(); });
+  $("gallery-prev").addEventListener("click", function () { showGalleryItem(gIdx - 1); });
+  $("gallery-next").addEventListener("click", function () { showGalleryItem(gIdx + 1); });
+  $("gallery-thumbs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-gthumb]");
+    if (b) showGalleryItem(Number(b.dataset.gthumb));
+  });
+  gModal.addEventListener("click", function (e) { if (e.target === gModal) gModal.close(); });
+  gModal.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); showGalleryItem(gIdx - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); showGalleryItem(gIdx + 1); }
+  });
 
   /* ---------- state ---------- */
   function setLens(id) {
@@ -691,6 +745,11 @@
     if (embedLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault();
       openViewer(embedLink.href, embedLink.dataset.embedTitle || embedLink.textContent.trim());
+      return;
+    }
+    var gBtn = e.target.closest("[data-gallery]");
+    if (gBtn) {
+      openGallery(gBtn.dataset.gallery, gBtn.dataset.galleryIdx || 0);
       return;
     }
     var t = e.target.closest("[data-skill], [data-open], [data-goto-role], [data-stop], [data-manner]");
