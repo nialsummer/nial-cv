@@ -509,12 +509,7 @@
         "marketplace",
         "enterprise-arch"
       ],
-      "links": [
-        {
-          "label": "Visit site",
-          "url": "https://www.summersolt.com/"
-        }
-      ],
+      "links": [],
       "summary": "Founded and architected a two-sided marketplace for discovering, comparing, reserving and paying for summer camps and extracurricular activities, paired with the CampFire provider storefront platform.",
       "facts": [
         {
