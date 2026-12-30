@@ -1162,6 +1162,7 @@
       "title": "Streaming in Mule 4",
       "text": "Part of the Mule 4 redesign series: repeatable streaming architecture for large payloads without memory exhaustion.",
       "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/streaming-in-mule-4/",
+      "embed": true,
       "lenses": [
         "enterprise"
       ],
@@ -1175,6 +1176,7 @@
       "title": "Thread management and auto-tuning in Mule 4",
       "text": "Part of the Mule 4 redesign series: how the runtime classifies tasks and auto-tunes thread pools for throughput.",
       "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/thread-management-auto-tuning-mule-4/",
+      "embed": true,
       "lenses": [
         "enterprise"
       ],
@@ -1188,6 +1190,7 @@
       "title": "Reactive programming in Mule 4",
       "text": "Part of the Mule 4 redesign series: non-blocking reactive execution and backpressure in the Mule 4 runtime.",
       "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/mule-4-reactive-programming/",
+      "embed": true,
       "lenses": [
         "enterprise"
       ],
@@ -1201,6 +1204,7 @@
       "title": "Scale your APIs with Mule 4",
       "text": "Part of the Mule 4 redesign series: architectural foundations for scaling enterprise API programs on Mule 4.",
       "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/scale-api-programs-mule-4/",
+      "embed": true,
       "lenses": [
         "enterprise"
       ],
@@ -1253,6 +1257,7 @@
       "title": "Getting Started with DataWeave, Securing Web APIs & SOA School",
       "text": "Technical guides covering DataWeave transformations, SOAP-to-REST modernization and enterprise security.",
       "url": "https://blogs.mulesoft.com/dev/getting-started-with-dataweave-part-1/",
+      "embed": true,
       "lenses": [
         "enterprise"
       ],
