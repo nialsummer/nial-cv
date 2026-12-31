@@ -727,6 +727,11 @@
       "id": "ohio-dodd",
       "kind": "Engagement",
       "title": "Hypermedia API Strategy",
+      "pdf": {
+        "url": "articles/ohio-dodd-hypermedia.pdf",
+        "thumb": "images/ohio-dodd-hypermedia-thumb.webp",
+        "label": "Ohio DODD Hypermedia Architecture"
+      },
       "client": "State of Ohio, Department of Developmental Disabilities",
       "blurb": "Replaced a brittle API architecture for Medicaid benefits questionnaires.",
       "role": "salesforce",
