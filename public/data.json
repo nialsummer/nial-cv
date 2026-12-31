@@ -292,6 +292,11 @@
       "kind": "Claude Desktop plugin",
       "status": "Customer facing",
       "title": "Medicaid Claims Integrity Control Review",
+      "pdf": {
+        "url": "articles/medicaid-claims-dhs.pdf",
+        "thumb": "images/medicaid-claims-dhs-thumb.webp",
+        "label": "Medicaid Claims Architecture (DHS)"
+      },
       "blurb": "Claude Desktop plugin that demonstrated AI on Salesforce Agentic Infrastructure for an onsite state presentation.",
       "role": "salesforce",
       "lenses": [
@@ -413,6 +418,11 @@
       "kind": "Web app",
       "status": "Internal",
       "title": "WeaveLab",
+      "pdf": {
+        "url": "articles/weavelab-architecture.pdf",
+        "thumb": "images/weavelab-architecture-thumb.webp",
+        "label": "WeaveLab Architecture"
+      },
       "blurb": "Gemini-assisted interactive platform for learning DataWeave.",
       "role": "salesforce",
       "lenses": [
