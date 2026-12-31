@@ -465,6 +465,11 @@
       "kind": "iOS app",
       "status": "Customer facing",
       "title": "Pyr",
+      "pdf": {
+        "url": "articles/pyr-architecture.pdf",
+        "thumb": "images/pyr-architecture-thumb.webp",
+        "label": "Pyr System Architecture"
+      },
       "blurb": "Direct-to-consumer iOS app for AI-driven typological alignments across biblical texts.",
       "role": "summersolt",
       "lenses": [
