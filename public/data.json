@@ -1389,16 +1389,70 @@
       ]
     },
     {
-      "meta": "MuleSoft technical series · 2013–2015",
-      "title": "Getting Started with DataWeave, Securing Web APIs & SOA School",
-      "text": "Technical guides covering DataWeave transformations, SOAP-to-REST modernization and enterprise security.",
-      "url": "https://blogs.mulesoft.com/dev/getting-started-with-dataweave-part-1/",
+      "meta": "MuleSoft blog · Sep 2015",
+      "title": "Getting Started with DataWeave: Part 4",
+      "text": "Part 4 of the DataWeave tutorial series: advanced transformations, functions and real-world mapping patterns.",
+      "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/getting-started-with-dataweave-part-4/",
       "embed": true,
       "lenses": [
         "enterprise"
       ],
       "skills": [
         "dataweave",
+        "mulesoft"
+      ]
+    },
+    {
+      "meta": "MuleSoft blog · Sep 2015",
+      "title": "Getting Started with DataWeave: Part 3",
+      "text": "Part 3 of the DataWeave tutorial series: working with nested structures, filtering and data shaping.",
+      "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/getting-started-with-dataweave-part-3/",
+      "embed": true,
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "dataweave",
+        "mulesoft"
+      ]
+    },
+    {
+      "meta": "MuleSoft blog · Sep 2015",
+      "title": "Getting Started with DataWeave: Part 2",
+      "text": "Part 2 of the DataWeave tutorial series: selectors, operators and multi-format payload transformations.",
+      "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/getting-started-with-dataweave-part-2/",
+      "embed": true,
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "dataweave",
+        "mulesoft"
+      ]
+    },
+    {
+      "meta": "MuleSoft blog · Sep 2015",
+      "title": "Getting Started with DataWeave: Part 1",
+      "text": "Part 1 of the DataWeave tutorial series: introducing MuleSoft's functional transformation language.",
+      "url": "https://blogs.mulesoft.com/dev-guides/how-to-tutorials/getting-started-with-dataweave-part-1/",
+      "embed": true,
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "dataweave",
+        "mulesoft"
+      ]
+    },
+    {
+      "meta": "MuleSoft technical series · 2013–2015",
+      "title": "Securing Web APIs & SOA School",
+      "text": "Technical guides covering SOAP-to-REST modernization and enterprise API security.",
+      "url": "",
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
         "api-security",
         "soa"
       ]
