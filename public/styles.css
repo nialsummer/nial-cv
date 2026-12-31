@@ -211,7 +211,8 @@ strong { font-weight: 600; color: var(--ink); }
   color: var(--sheet-ink);
   padding-block: clamp(40px, 7vw, 84px) clamp(36px, 5vw, 64px);
 }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: var(--s-7); align-items: end; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); column-gap: var(--s-7); row-gap: var(--s-4); align-items: start; }
+.hero-eyebrow { grid-column: 1 / -1; }
 .hero-main { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
 .hero-side { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
 .hero-portrait {
