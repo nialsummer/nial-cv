@@ -371,7 +371,9 @@
         { "src": "images/mfs/mfs-06-mcp-try.webp", "caption": "Interactive MCP Try console — live JSON-RPC request runner" },
         { "src": "images/mfs/mfs-07-xml-source.webp", "caption": "Live XML flow slice, global configs & property inspector" },
         { "src": "images/mfs/mfs-08-dataweave.webp?v=2", "caption": "Embedded DataWeave 2.0 Playground with live execution" },
-        { "src": "images/mfs/mfs-09-var-lineage.webp", "caption": "Variable lineage tracing (Set / Used highlighted across flow)" }
+        { "src": "images/mfs/mfs-09-var-lineage.webp", "caption": "Variable lineage tracing (Set / Used highlighted across flow)" },
+        { "src": "images/mfs/mfs-10-flow-search.webp", "caption": "Quick-search flow navigator across MCP server flows" },
+        { "src": "images/mfs/mfs-11-processor-picker.webp", "caption": "Inline radial processor palette and searchable routing picker" }
       ]
     },
     {
