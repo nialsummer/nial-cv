@@ -1344,6 +1344,22 @@
       ]
     },
     {
+      "meta": "Route Fifty · Oct 2019 · PDF",
+      "title": "What airports can teach us about API security",
+      "text": "How airport concourse constraints, federated identity checkpoints, and continuous monitoring translate to minimalist API design and ML-based API security.",
+      "url": "articles/what-airports-can-teach-us-about-api-security.pdf",
+      "embed": true,
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "api-security",
+        "api-strategy",
+        "public-sector",
+        "mulesoft"
+      ]
+    },
+    {
       "meta": "MuleSoft blog · Jun 2019",
       "title": "Scalability features in Mule 4 SDK",
       "text": "Part 5 of the Mule 4 redesign series: how the Mule 4 SDK makes custom modules first-class, non-blocking, scalable citizens of the runtime.",

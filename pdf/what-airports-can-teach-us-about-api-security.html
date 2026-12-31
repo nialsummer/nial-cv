@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>What airports can teach us about API security — Nial Darbey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+@page {
+  size: letter;
+  margin: 0.72in 0.78in 0.78in 0.78in;
+  @bottom-left {
+    content: "Nial Darbey · Route Fifty (Oct 2019)";
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 7.5pt;
+    color: #5B677B;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 7.5pt;
+    color: #5B677B;
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  color: #0D1626;
+  background: #FFFFFF;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.62;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.doc-header {
+  border-bottom: 3px solid #0C1730;
+  padding-bottom: 14pt;
+  margin-bottom: 18pt;
+}
+.kicker {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 8.5pt;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #A65200;
+  margin: 0 0 6pt 0;
+}
+h1 {
+  font-family: "Archivo", sans-serif;
+  font-size: 23pt;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0C1730;
+  margin: 0 0 6pt 0;
+}
+.subtitle {
+  font-size: 11.5pt;
+  line-height: 1.45;
+  color: #36435A;
+  margin: 0 0 10pt 0;
+}
+.byline {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 8.5pt;
+  color: #5B677B;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6pt 14pt;
+}
+.byline a { color: #1B45C4; text-decoration: none; }
+h2 {
+  font-family: "Archivo", sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0C1730;
+  margin: 18pt 0 7pt 0;
+  padding-top: 4pt;
+  border-top: 1px solid #E3E8EC;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 10pt 0;
+  color: #1F2A3E;
+  orphans: 3;
+  widows: 3;
+}
+p strong { color: #0C1730; }
+.callout {
+  margin: 12pt 0 12pt 0;
+  padding: 10pt 14pt;
+  border-left: 3px solid #1B45C4;
+  background: #F4F7FB;
+  color: #1F2A3E;
+}
+.callout p:last-child { margin-bottom: 0; }
+.doc-footer {
+  margin-top: 22pt;
+  padding-top: 10pt;
+  border-top: 1px solid #D3DADC;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 8pt;
+  color: #5B677B;
+}
+.doc-footer a { color: #1B45C4; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <p class="kicker">Essay &middot; Route Fifty &middot; Cybersecurity</p>
+    <h1>What airports can teach us about API security</h1>
+    <p class="subtitle">Similar to how airport security depends on concourse design constraints, access control mechanisms and constant monitoring, agencies can minimize API attack surfaces through restrictive design and machine-learning based monitoring.</p>
+    <div class="byline">
+      <span>By Nial Darbey</span>
+      <span>October 14, 2019</span>
+      <span>Originally published in <a href="https://www.route-fifty.com/cybersecurity/2019/10/what-airports-can-teach-us-about-api-security/297840/">Route Fifty</a></span>
+    </div>
+  </header>
+
+  <main>
+    <p>Frequent travel through airports across the United States has influenced my views on security best practices for application programming interfaces. U.S. airport security has evolved into a federated model of collaboration between state authorities, airlines and the Transportation Security Administration incorporating terminal concourse design constraints, a multiplicity of access control mechanisms and constant monitoring.</p>
+
+    <p>At each airport, the TSA grants me access to the concourse after validating my state-issued driver&rsquo;s license and airline-issued boarding pass and after my belongings and I have been screened by sniffer dogs and scanning machines. Inside, the concourse is restricted by design to the minimum set of amenities, and I am also monitored by TSA officials for high-risk behavior at my gate and throughout the duration of my flight by federal air marshals.</p>
+
+    <p>The airport model can teach us a lot about modern API security strategy. For example, APIs can make access control decisions by challenging the API consumer to present multiple trustworthy identity and access tokens. Like the concourse design constraints, each API can be designed to do the minimum necessary to satisfy the requirements of the business channel through which the user is engaging. And every API call can be constantly monitored to identify unusual behavior.</p>
+
+    <h2>The API security challenge</h2>
+
+    <p>Confidentiality, integrity and availability collectively form the goal of IT security strategy. The aim is to hide private information from unauthorized users, prevent its unauthorized manipulation and ensure access to it when needed by authorized users. These objectives were easier met when application architectures were monolithic and users could be given application-specific roles based on their organizational group memberships. Every component within the application was designed with an inherent understanding of all the user roles and their access permissions.</p>
+
+    <p>However, composite applications today are pieced together through APIs that are consumed by user interfaces commonly referred to as apps. The APIs are typically reused for multiple purposes, so they are not bound to any one application. This makes access control more difficult because multi-use APIs cannot &ldquo;know&rdquo; beforehand who all the app users are, which apps and other APIs will consume them nor which app-specific roles should restrict their execution.</p>
+
+    <p>Furthermore, apps increasingly consist of multiple APIs distributed across sometimes open networks, leaving them isolated from the very context of their consumption. This distributed landscape changes the fundamental nature of application security, allowing potential attackers to bypass the consuming apps in their attempt to invoke the APIs. The only solution is for each API to shoulder the weight of security as if each were its own application.</p>
+
+    <h2>Risk mitigation through minimalist API design</h2>
+
+    <p>The most fundamental API security question is &ldquo;What does this API do?&rdquo; Not everything an API does is appropriate for consumption by any particular app. Apps consume APIs to realize the functionalities that they offer. One click of a button on an app can trigger a chain of API calls to satisfy a user request. Though multiple APIs are needed to fulfill a request, they should all be abstracted under a single experience API that acts as a gateway to all the others. This experience API should be &ldquo;minimalist&rdquo; &mdash; designed to do only what is needed by the app and nothing more.</p>
+
+    <p>The multiple APIs needed to satisfy app requests can be divided into two categories:</p>
+
+    <div class="callout">
+      <p><strong>Process APIs</strong> cater to business process automation through which agencies deliver services to stakeholders and answer queries about the status of previously requested services.</p>
+      <p><strong>System APIs</strong> answer queries for information like what services are available. They are also responsible for the data persistence necessary for business process automation, but they are agnostic to any particular business process, making them reusable across multiple processes and business channels. Process APIs realize their work through orchestration and choreography of the system APIs and are reusable across multiple business channels.</p>
+    </div>
+
+    <p>In addition to the experience APIs, minimalist API design can apply to the process and system APIs too. Each API should be discrete in its responsibility. A process API should kick off only one business process. A system API should cater to only one type of information. This discreteness of responsibility also facilitates reuse because it makes building blocks of the system and process APIs. Thus they can be composed and recomposed for multiple different apps. The building block aspect also allows architects to deliberately exclude unnecessary system or process APIs from experience API compositions because their capabilities are deemed inappropriate to the business channel for which the app was built.</p>
+
+    <h2>Risk mitigation through multiple access control and monitoring mechanisms</h2>
+
+    <p>Minimalist API design simplifies runtime concerns around access control and monitoring, given the attack surface of each API is reduced to the minimum necessary from a business perspective. Nevertheless, each API should still check incoming calls and decide whether or not to honor the call.</p>
+
+    <p>API security is ultimately about guaranteeing that API calls are driven by authenticated users, using authenticated apps &mdash; and that information about the users can determine their authorization. Employing the assurance practices of the National Institute of Standards and Technology&rsquo;s Digital Identity Guidelines will give appropriate levels of confidence based on the risk associated with each API.</p>
+
+    <p>The NIST Federation and Assertions publication provides clarity on how APIs distributed across an application network can make authorization decisions. In a federated system of trust that the application network requires, assertions about authenticated users, apps and APIs can be issued by a centralized identity provider and validated by each API for access control. This is similar to the way state-issued REAL IDs and airline-issued boarding passes can be validated for access control throughout the network of TSA checkpoints across the country.</p>
+
+    <p>In addition, monitoring mechanisms can mitigate the risk of access control mechanisms failing to address stolen keys. For example, user behavior anomaly detection by machine learning analysis of many invocations can indicate whether API access control has been compromised, much like TSA person-of-interest monitoring. This correlates to suspect API activity being easily discovered by machine learning analysis of many invocations. For example, in 2018, 30 million users had personal information exposed after Facebook API access tokens were stolen. That breach was discovered when an unusual spike of activity was observed by monitoring of API calls.</p>
+
+    <h2>Conclusion</h2>
+
+    <p>According to Gartner, API abuses will be the most-frequent attack vector resulting in data breaches by 2022, some of which will inevitably impact government organizations. As Rohit Chopra, commissioner for the Federal Trade Commission, told the New York Times: &ldquo;Breaches don&rsquo;t just violate our privacy. They create enormous risks for our economy and national security.&rdquo;</p>
+
+    <p>API security conversations often emphasize using single access control mechanisms like OAuth. However, multiple mechanisms should be employed, much like securing a door with multiple locks. Access control is only half the story. Organizations should minimize API attack surfaces through restrictive design and ensure the quick discovery of API breaches through machine-learning based monitoring.</p>
+
+    <footer class="doc-footer">
+      Source: <a href="https://www.route-fifty.com/cybersecurity/2019/10/what-airports-can-teach-us-about-api-security/297840/">route-fifty.com/cybersecurity/2019/10/what-airports-can-teach-us-about-api-security/297840/</a>
+    </footer>
+  </main>
+</body>
+</html>
