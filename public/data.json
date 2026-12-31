@@ -654,6 +654,11 @@
       "kind": "AI gateway",
       "status": "Customer facing",
       "title": "chAI: Rust AI gateway",
+      "pdf": {
+        "url": "articles/chai-architecture.pdf",
+        "thumb": "images/chai-architecture-thumb.webp",
+        "label": "chAI Architecture (UML)"
+      },
       "blurb": "Configurable gateway built in Rust to control access to, and content from, multiple LLM providers.",
       "role": "chai",
       "lenses": [
