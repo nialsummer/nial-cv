@@ -666,7 +666,7 @@
     {
       "id": "illinois-mdl",
       "kind": "Engagement",
-      "title": "Illinois Mobile Driver's License",
+      "title": "Mobile Driver's License",
       "client": "State of Illinois, Secretary of State",
       "blurb": "Planning and rollout of the mobile driver's license, backed by Mule APIs.",
       "role": "salesforce",
@@ -696,7 +696,7 @@
     {
       "id": "ohio-dodd",
       "kind": "Engagement",
-      "title": "Ohio DODD HATEOAS APIs",
+      "title": "Hypermedia API Strategy",
       "client": "State of Ohio, Department of Developmental Disabilities",
       "blurb": "Replaced a brittle API architecture for Medicaid benefits questionnaires.",
       "role": "salesforce",
@@ -732,7 +732,7 @@
     {
       "id": "indiana-api2",
       "kind": "Engagement",
-      "title": "Indiana API 2.0 & agentic data strategy",
+      "title": "Agentic Data Strategy",
       "client": "State of Indiana, Office of Technology and Management Performance Hub",
       "blurb": "Enterprise architecture approach for state service delivery, plus federated data management.",
       "role": "salesforce",
@@ -766,7 +766,7 @@
     {
       "id": "excess-costs",
       "kind": "Engagement",
-      "title": "Excess Costs claim reconciliation",
+      "title": "AI-driven Claims Justification",
       "client": "State Education Departments",
       "blurb": "AI-driven reconciliation of claims with supporting documentation before payment.",
       "role": "salesforce",
