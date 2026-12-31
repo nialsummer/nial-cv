@@ -546,13 +546,18 @@
 
   /* ---------- screenshot gallery lightbox ---------- */
   var gModal = $("gallery-modal");
+  var gImg = $("gallery-img");
   var gItems = [], gIdx = 0;
+  function setGalleryExpanded(on) {
+    gModal.classList.toggle("is-expanded", on);
+    gImg.title = on ? "Click to collapse" : "Click to expand";
+  }
   function showGalleryItem(idx) {
     if (!gItems.length) return;
     gIdx = (idx + gItems.length) % gItems.length;
     var item = gItems[gIdx];
-    $("gallery-img").src = item.src;
-    $("gallery-img").alt = item.caption || "";
+    gImg.src = item.src;
+    gImg.alt = item.caption || "";
     $("gallery-caption").textContent = item.caption || "";
     $("gallery-counter").textContent = (gIdx + 1) + " / " + gItems.length;
     $("gallery-thumbs").querySelectorAll(".gallery-thumb").forEach(function (b, i) {
@@ -564,6 +569,7 @@
     if (!rec || !rec.gallery || !rec.gallery.length) return;
     if (sheet.open) sheet.close();
     gItems = rec.gallery;
+    setGalleryExpanded(false);
     $("gallery-title").textContent = rec.title + " — Screenshots";
     $("gallery-thumbs").innerHTML = gItems.map(function (g, i) {
       return '<button type="button" class="gallery-thumb" role="tab" aria-selected="false" data-gthumb="' + i + '" aria-label="' + esc(g.caption || ("Screenshot " + (i + 1))) + '"><img src="' + esc(g.src) + '" alt="" /></button>';
@@ -571,6 +577,21 @@
     showGalleryItem(Number(idx) || 0);
     if (!gModal.open) gModal.showModal();
   }
+  gImg.addEventListener("click", function () {
+    setGalleryExpanded(!gModal.classList.contains("is-expanded"));
+  });
+  gModal.querySelector(".gallery-stage").addEventListener("click", function (e) {
+    if (gModal.classList.contains("is-expanded") && (e.target === this || e.target.classList.contains("gallery-figure"))) {
+      setGalleryExpanded(false);
+    }
+  });
+  gModal.addEventListener("close", function () { setGalleryExpanded(false); });
+  gModal.addEventListener("cancel", function (e) {
+    if (gModal.classList.contains("is-expanded")) {
+      e.preventDefault();
+      setGalleryExpanded(false);
+    }
+  });
   $("gallery-close").addEventListener("click", function () { gModal.close(); });
   $("gallery-prev").addEventListener("click", function () { showGalleryItem(gIdx - 1); });
   $("gallery-next").addEventListener("click", function () { showGalleryItem(gIdx + 1); });
