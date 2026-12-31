@@ -485,6 +485,17 @@
     $("sheet-body").innerHTML =
       '<h2 id="sheet-title">' + esc(r.title) + "</h2>" +
       '<p class="sheet-summary">' + esc(r.summary) + "</p>" +
+      (function () {
+        var pdfs = r.pdfs ? r.pdfs : (r.pdf ? [r.pdf] : []);
+        if (!pdfs.length) return "";
+        return '<div><p class="sub-label">Document</p><div class="sheet-pdfs">' + pdfs.map(function (p) {
+          var label = p.label || r.title;
+          return '<button type="button" class="sheet-pdf" data-pdf-url="' + esc(p.url) + '" data-pdf-title="' + esc(label) + '" data-pdf-sheet="' + esc(r.id) + '" aria-label="Expand PDF: ' + esc(label) + '">' +
+            '<span class="sheet-pdf-frame"><img src="' + esc(p.thumb) + '" alt="' + esc(label) + '" loading="lazy" /></span>' +
+            '<span class="sheet-pdf-meta"><span class="sheet-pdf-badge">PDF</span><span class="sheet-pdf-label">' + esc(label) + '</span><span class="sheet-pdf-hint">Click to expand</span></span>' +
+          "</button>";
+        }).join("") + "</div></div>";
+      })() +
       (r.gallery && r.gallery.length
         ? (function () {
             var groups = [], byG = {};
@@ -527,8 +538,12 @@
   var viewer = $("viewer");
   var viewerFrame = $("viewer-frame");
   var viewerStage = $("viewer-stage");
-  function openViewer(url, title) {
+  var viewerReturnSheet = null;
+  function openViewer(url, title, opts) {
+    opts = opts || {};
+    viewerReturnSheet = opts.returnSheet || null;
     if (sheet.open) sheet.close();
+    viewer.classList.toggle("is-expanded", !!opts.expanded);
     $("viewer-title").textContent = title || "Preview";
     try {
       var u = new URL(url, location.href);
@@ -551,6 +566,13 @@
   viewer.addEventListener("close", function () {
     viewerFrame.src = "about:blank";
     viewerStage.classList.remove("is-loaded");
+    viewer.classList.remove("is-expanded");
+    var ret = viewerReturnSheet;
+    viewerReturnSheet = null;
+    if (ret) openSheet(ret);
+  });
+  viewer.querySelector(".viewer-head").addEventListener("click", function (e) {
+    if (viewer.classList.contains("is-expanded") && !e.target.closest("a, button")) closeViewer();
   });
   $("viewer-close").addEventListener("click", closeViewer);
   viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
@@ -874,6 +896,14 @@
     if (embedLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault();
       openViewer(embedLink.href, embedLink.dataset.embedTitle || embedLink.textContent.trim());
+      return;
+    }
+    var pdfBtn = e.target.closest("[data-pdf-url]");
+    if (pdfBtn) {
+      openViewer(pdfBtn.dataset.pdfUrl, pdfBtn.dataset.pdfTitle, {
+        expanded: true,
+        returnSheet: pdfBtn.dataset.pdfSheet || null
+      });
       return;
     }
     var gBtn = e.target.closest("[data-gallery]");
