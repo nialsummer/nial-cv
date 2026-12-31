@@ -692,6 +692,11 @@
       "id": "illinois-mdl",
       "kind": "Engagement",
       "title": "Mobile Driver's License",
+      "pdf": {
+        "url": "articles/illinois-sos-mdl.pdf",
+        "thumb": "images/illinois-sos-mdl-thumb.webp",
+        "label": "Illinois SOS Mobile Driver's License"
+      },
       "client": "State of Illinois, Secretary of State",
       "blurb": "Planning and rollout of the mobile driver's license, backed by Mule APIs.",
       "role": "salesforce",
