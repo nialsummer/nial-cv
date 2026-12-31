@@ -8,7 +8,7 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var state = { lens: "all", skill: null, manner: null, stop: null, year: null };
+  var state = { lens: "all", skill: null, manner: null, stop: null, year: null, role: null };
   var data = null;
   var skillLabel = {};   // id -> label
   var byId = {};         // asset / engagement / role id -> record
@@ -335,21 +335,30 @@
 
   function goToRole(id) {
     var li = $("role-" + id), box = $("roles");
+    var next = state.role === id ? null : id;
     state.manner = state.stop = state.year = state.skill = null;
+    state.role = next;
     manualRoles = {};
-    manualRoles[id] = true;
+    if (next) manualRoles[next] = true;
     apply();
+    if (!next) {
+      scrollRolesTop();
+      return;
+    }
     var beh = reduceMotion ? "auto" : "smooth";
+    clearTimeout(scrollSettleTimer);
     requestAnimationFrame(function () {
       scrollRoleInPane(li, true);
+      if (!reduceMotion) {
+        scrollSettleTimer = setTimeout(function () {
+          scrollRoleInPane(li, true);
+        }, 340);
+      }
     });
     var rect = box.getBoundingClientRect();
     if (rect.top > window.innerHeight * 0.7 || rect.bottom < 120) {
       box.scrollIntoView({ behavior: beh, block: "nearest" });
     }
-    li.classList.remove("is-flash");
-    void li.offsetWidth;
-    li.classList.add("is-flash");
     li.querySelector(".role-head").focus({ preventScroll: true });
   }
 
@@ -590,7 +599,7 @@
   function setSkill(id) {
     var next = state.skill === id ? null : id;
     state.skill = next;
-    state.manner = state.stop = state.year = null;
+    state.manner = state.stop = state.year = state.role = null;
     manualRoles = {};
     apply();
     if (next) scrollFirstHitRole(true);
@@ -600,7 +609,7 @@
   function setManner(id) {
     var next = state.manner === id ? null : id;
     state.manner = next;
-    state.skill = state.stop = state.year = null;
+    state.skill = state.stop = state.year = state.role = null;
     manualRoles = {};
     apply();
     if (next) scrollFirstHitRole(true);
@@ -609,7 +618,7 @@
   /* Selecting a stop parks the year marker at the start of its latest stay. */
   function setStop(id) {
     var next = state.stop === id ? null : id;
-    state.manner = state.skill = null;
+    state.manner = state.skill = state.role = null;
     manualRoles = {};
     if (!next) { state.stop = null; state.year = null; }
     else { state.stop = next; var ys = stopById[next].years; state.year = ys[ys.length - 1].start; }
@@ -619,7 +628,7 @@
   }
   /* Scrubbing picks whichever stop covers that year (none in a gap). */
   function setYear(y) {
-    state.manner = state.skill = null;
+    state.manner = state.skill = state.role = null;
     manualRoles = {};
     state.year = y;
     var s = stopAt(y);
@@ -628,7 +637,7 @@
     if (state.stop) scrollFirstHitRole(false);
   }
   function clearTrace() {
-    state.skill = state.manner = state.stop = state.year = null;
+    state.skill = state.manner = state.stop = state.year = state.role = null;
     apply();
     scrollRolesTop();
   }
@@ -708,6 +717,11 @@
       var forcedOpen = t.type === "role" && manualRoles[t.rec.id] === true;
       t.el.classList.toggle("is-dim", !(lOK && v.ok) && !forcedOpen);
       t.el.classList.toggle("is-hit", v.hit);
+      if (t.type === "role" || t.type === "bar") {
+        var isSel = state.role === t.rec.id;
+        t.el.classList.toggle("is-selected", isSel);
+        if (t.type === "bar") t.el.setAttribute("aria-pressed", String(isSel));
+      }
       if (v.hit && hits[t.type] != null) hits[t.type]++;
 
       if (t.type === "role") {
@@ -766,6 +780,11 @@
       var plural = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
       status.innerHTML = "<span>Tracing <b>" + esc(parts.join(" · ")) + "</b>: " +
         (tracing ? plural(hits.role, "role") + ", " + plural(hits.project, "project") : "a chapter outside the role list") + "</span>" +
+        '<button type="button" class="clear-btn" id="clear-trace">Clear</button>';
+      $("clear-trace").addEventListener("click", clearTrace);
+    } else if (state.role && byId[state.role]) {
+      var sr = byId[state.role];
+      status.innerHTML = "<span>Selected <b>" + esc(sr.company || sr.title) + "</b></span>" +
         '<button type="button" class="clear-btn" id="clear-trace">Clear</button>';
       $("clear-trace").addEventListener("click", clearTrace);
     } else {
