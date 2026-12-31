@@ -308,6 +308,28 @@
     $("strip").append(gutter, main);
   }
 
+  var scrollSettleTimer;
+  function scrollRoleInPane(li, smooth) {
+    if (!li) return;
+    var box = $("roles");
+    var top = box.scrollTop + (li.getBoundingClientRect().top - box.getBoundingClientRect().top);
+    box.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduceMotion ? "smooth" : "auto" });
+  }
+  function scrollFirstHitRole(smooth) {
+    clearTimeout(scrollSettleTimer);
+    requestAnimationFrame(function () {
+      var hit = $("roles").querySelector(".role.is-hit");
+      if (!hit) return;
+      scrollRoleInPane(hit, smooth);
+      if (smooth && !reduceMotion) {
+        scrollSettleTimer = setTimeout(function () {
+          var latest = $("roles").querySelector(".role.is-hit");
+          if (latest) scrollRoleInPane(latest, true);
+        }, 340);
+      }
+    });
+  }
+
   function goToRole(id) {
     var li = $("role-" + id), box = $("roles");
     state.manner = state.stop = state.year = state.skill = null;
@@ -315,7 +337,9 @@
     manualRoles[id] = true;
     apply();
     var beh = reduceMotion ? "auto" : "smooth";
-    box.scrollTo({ top: Math.max(0, li.offsetTop - box.offsetTop), behavior: beh });
+    requestAnimationFrame(function () {
+      scrollRoleInPane(li, true);
+    });
     var rect = box.getBoundingClientRect();
     if (rect.top > window.innerHeight * 0.7 || rect.bottom < 120) {
       box.scrollIntoView({ behavior: beh, block: "nearest" });
@@ -562,6 +586,7 @@
     state.manner = state.stop = state.year = null;
     manualRoles = {};
     apply();
+    if (next) scrollFirstHitRole(true);
   }
 
   function setManner(id) {
@@ -570,6 +595,7 @@
     state.skill = state.stop = state.year = null;
     manualRoles = {};
     apply();
+    if (next) scrollFirstHitRole(true);
   }
   /* Selecting a stop parks the year marker at the start of its latest stay. */
   function setStop(id) {
@@ -579,6 +605,7 @@
     if (!next) { state.stop = null; state.year = null; }
     else { state.stop = next; var ys = stopById[next].years; state.year = ys[ys.length - 1].start; }
     apply();
+    if (next) scrollFirstHitRole(true);
   }
   /* Scrubbing picks whichever stop covers that year (none in a gap). */
   function setYear(y) {
@@ -588,6 +615,7 @@
     var s = stopAt(y);
     state.stop = s ? s.id : null;
     apply();
+    if (state.stop) scrollFirstHitRole(false);
   }
   function clearTrace() {
     state.skill = state.manner = state.stop = state.year = null;
