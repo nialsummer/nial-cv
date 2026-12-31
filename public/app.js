@@ -309,12 +309,17 @@
   }
 
   function goToRole(id) {
-    var li = $("role-" + id);
+    var li = $("role-" + id), box = $("roles");
     state.manner = state.stop = state.year = state.skill = null;
     manualRoles = {};
     manualRoles[id] = true;
     apply();
-    li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    var beh = reduceMotion ? "auto" : "smooth";
+    box.scrollTo({ top: Math.max(0, li.offsetTop - box.offsetTop), behavior: beh });
+    var rect = box.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.7 || rect.bottom < 120) {
+      box.scrollIntoView({ behavior: beh, block: "nearest" });
+    }
     li.classList.remove("is-flash");
     void li.offsetWidth;
     li.classList.add("is-flash");
