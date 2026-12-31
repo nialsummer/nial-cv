@@ -206,49 +206,84 @@
   ],
   "assets": [
     {
-      "id": "michigan-demo",
-      "art": "rag",
-      "kind": "Live demo",
-      "status": "Live",
-      "title": "AI, RAG & MCP live demo",
-      "blurb": "The working demo behind \"Understanding the Components of an Agent\", presented to state bodies including Michigan DHS.",
+      "id": "mcp-apps",
+      "art": "ide",
+      "kind": "MCP Apps",
+      "status": "Internal",
+      "title": "Agentic Mule Flow Studio",
+      "blurb": "Anypoint Code Builder reimagined as an MCP Apps experience for Claude Desktop, Codex and Copilot.",
       "role": "salesforce",
       "lenses": [
-        "ai",
-        "enterprise"
+        "ai"
       ],
       "skills": [
         "mcp",
-        "rag",
+        "mulesoft",
         "claude-code",
-        "open-gsd",
-        "public-sector"
+        "open-gsd"
       ],
-      "links": [
-        {
-          "label": "Open demo",
-          "url": "https://finance-demo-whcsqy5uzq-uc.a.run.app/",
-          "embed": true
-        }
-      ],
-      "summary": "A live demonstration of how an agent was assembled from a model, retrieval and MCP tools, used in the session \"Understanding the Components of an Agent\".",
+      "links": [],
+      "summary": "MuleSoft Studio / Anypoint Code Builder reimagined as an agentic experience delivered through MCP Apps.",
       "facts": [
         {
-          "k": "Audience",
-          "v": "State bodies, including Michigan DHS"
+          "k": "Runs in",
+          "v": "Claude Desktop, Codex, Copilot"
         },
         {
-          "k": "Result",
-          "v": "Repeat session for 70+ attendees"
+          "k": "Purpose",
+          "v": "Internal enablement"
         },
         {
           "k": "Built with",
           "v": "Claude Code and Open GSD"
         }
       ],
-      "points": [
-        "Showed AI, RAG and MCP working together in one running application.",
-        "Led to ongoing Data Foundations and Agentic Infrastructure consultancy."
+      "points": [],
+      "gallery": [
+        {
+          "src": "images/mfs/mfs-01-open-app.webp",
+          "caption": "Launching Mule Flow Studio via /open-app in Claude Desktop"
+        },
+        {
+          "src": "images/mfs/mfs-02-inline-flow.webp",
+          "caption": "Inline MCP App — flow diagram rendered inside the conversation"
+        },
+        {
+          "src": "images/mfs/mfs-03-inline-mcp.webp",
+          "caption": "Inline MCP App — Tools, Resources & Prompts inspector"
+        },
+        {
+          "src": "images/mfs/mfs-04-mcp-overview.webp",
+          "caption": "Full-window view — MCP server tools, resources & session gate"
+        },
+        {
+          "src": "images/mfs/mfs-05-flow-trace.webp",
+          "caption": "Inbound & outbound pathway tracing across Mule flows"
+        },
+        {
+          "src": "images/mfs/mfs-06-mcp-try.webp",
+          "caption": "Interactive MCP Try console — live JSON-RPC request runner"
+        },
+        {
+          "src": "images/mfs/mfs-07-xml-source.webp",
+          "caption": "Live XML flow slice, global configs & property inspector"
+        },
+        {
+          "src": "images/mfs/mfs-08-dataweave.webp?v=2",
+          "caption": "Embedded DataWeave 2.0 Playground with live execution"
+        },
+        {
+          "src": "images/mfs/mfs-09-var-lineage.webp",
+          "caption": "Variable lineage tracing (Set / Used highlighted across flow)"
+        },
+        {
+          "src": "images/mfs/mfs-10-flow-search.webp",
+          "caption": "Quick-search flow navigator across MCP server flows"
+        },
+        {
+          "src": "images/mfs/mfs-11-processor-picker.webp",
+          "caption": "Inline radial processor palette and searchable routing picker"
+        }
       ]
     },
     {
@@ -296,85 +331,81 @@
       "points": []
     },
     {
-      "id": "chai-gateway",
-      "art": "gateway",
-      "kind": "AI gateway",
-      "status": "Co-founded",
-      "title": "chAI: Rust AI gateway",
-      "blurb": "Configurable gateway built in Rust to control access to, and content from, multiple LLM providers.",
-      "role": "chai",
-      "lenses": [
-        "ai",
-        "founder"
-      ],
-      "skills": [
-        "rust",
-        "llm-gateway"
-      ],
-      "links": [],
-      "summary": "A configurable AI gateway written in Rust that controlled access to and content from multiple LLM providers.",
-      "facts": [
-        {
-          "k": "Role",
-          "v": "Co-Founder & Developer"
-        },
-        {
-          "k": "Language",
-          "v": "Rust"
-        }
-      ],
-      "points": [
-        "Multi-language policy extensibility model for third-party developers.",
-        "Deterministic and probabilistic policies evaluated, accepted or overrode upstream AI requests."
-      ]
-    },
-    {
-      "id": "mcp-apps",
-      "art": "ide",
-      "kind": "MCP Apps",
-      "status": "Internal",
-      "title": "Agentic Mule Flow Studio",
-      "blurb": "Anypoint Code Builder reimagined as an MCP Apps experience for Claude Desktop, Codex and Copilot.",
+      "id": "michigan-demo",
+      "art": "rag",
+      "kind": "Live demo",
+      "status": "Live",
+      "title": "AI, RAG & MCP live demo",
+      "blurb": "The working demo behind \"Understanding the Components of an Agent\", presented to state bodies including Michigan DHS.",
       "role": "salesforce",
       "lenses": [
-        "ai"
+        "ai",
+        "enterprise"
       ],
       "skills": [
         "mcp",
-        "mulesoft",
+        "rag",
         "claude-code",
-        "open-gsd"
+        "open-gsd",
+        "public-sector"
       ],
-      "links": [],
-      "summary": "MuleSoft Studio / Anypoint Code Builder reimagined as an agentic experience delivered through MCP Apps.",
+      "links": [
+        {
+          "label": "Open demo",
+          "url": "https://finance-demo-whcsqy5uzq-uc.a.run.app/",
+          "embed": true
+        }
+      ],
+      "summary": "A live demonstration of how an agent was assembled from a model, retrieval and MCP tools, used in the session \"Understanding the Components of an Agent\".",
       "facts": [
         {
-          "k": "Runs in",
-          "v": "Claude Desktop, Codex, Copilot"
+          "k": "Audience",
+          "v": "State bodies, including Michigan DHS"
         },
         {
-          "k": "Purpose",
-          "v": "Internal enablement"
+          "k": "Result",
+          "v": "Repeat session for 70+ attendees"
         },
         {
           "k": "Built with",
           "v": "Claude Code and Open GSD"
         }
       ],
-      "points": [],
-      "gallery": [
-        { "src": "images/mfs/mfs-01-open-app.webp", "caption": "Launching Mule Flow Studio via /open-app in Claude Desktop" },
-        { "src": "images/mfs/mfs-02-inline-flow.webp", "caption": "Inline MCP App — flow diagram rendered inside the conversation" },
-        { "src": "images/mfs/mfs-03-inline-mcp.webp", "caption": "Inline MCP App — Tools, Resources & Prompts inspector" },
-        { "src": "images/mfs/mfs-04-mcp-overview.webp", "caption": "Full-window view — MCP server tools, resources & session gate" },
-        { "src": "images/mfs/mfs-05-flow-trace.webp", "caption": "Inbound & outbound pathway tracing across Mule flows" },
-        { "src": "images/mfs/mfs-06-mcp-try.webp", "caption": "Interactive MCP Try console — live JSON-RPC request runner" },
-        { "src": "images/mfs/mfs-07-xml-source.webp", "caption": "Live XML flow slice, global configs & property inspector" },
-        { "src": "images/mfs/mfs-08-dataweave.webp?v=2", "caption": "Embedded DataWeave 2.0 Playground with live execution" },
-        { "src": "images/mfs/mfs-09-var-lineage.webp", "caption": "Variable lineage tracing (Set / Used highlighted across flow)" },
-        { "src": "images/mfs/mfs-10-flow-search.webp", "caption": "Quick-search flow navigator across MCP server flows" },
-        { "src": "images/mfs/mfs-11-processor-picker.webp", "caption": "Inline radial processor palette and searchable routing picker" }
+      "points": [
+        "Showed AI, RAG and MCP working together in one running application.",
+        "Led to ongoing Data Foundations and Agentic Infrastructure consultancy."
       ]
+    },
+    {
+      "id": "open-gsd-docs",
+      "art": "docs",
+      "kind": "Documentation",
+      "status": "Live",
+      "title": "Introduction to Claude Code & Open GSD",
+      "blurb": "Enablement documentation for building with Claude Code and Open GSD.",
+      "role": "salesforce",
+      "lenses": [
+        "ai"
+      ],
+      "skills": [
+        "claude-code",
+        "open-gsd"
+      ],
+      "links": [
+        {
+          "label": "Read docs",
+          "url": "https://open-gsd-docs-33048.web.app/",
+          "embed": true
+        }
+      ],
+      "summary": "Internal enablement documentation introducing Claude Code and Open GSD.",
+      "facts": [
+        {
+          "k": "Purpose",
+          "v": "Internal enablement"
+        }
+      ],
+      "points": []
     },
     {
       "id": "weavelab",
@@ -419,37 +450,6 @@
       "points": []
     },
     {
-      "id": "open-gsd-docs",
-      "art": "docs",
-      "kind": "Documentation",
-      "status": "Live",
-      "title": "Introduction to Claude Code & Open GSD",
-      "blurb": "Enablement documentation for building with Claude Code and Open GSD.",
-      "role": "salesforce",
-      "lenses": [
-        "ai"
-      ],
-      "skills": [
-        "claude-code",
-        "open-gsd"
-      ],
-      "links": [
-        {
-          "label": "Read docs",
-          "url": "https://open-gsd-docs-33048.web.app/",
-          "embed": true
-        }
-      ],
-      "summary": "Internal enablement documentation introducing Claude Code and Open GSD.",
-      "facts": [
-        {
-          "k": "Purpose",
-          "v": "Internal enablement"
-        }
-      ],
-      "points": []
-    },
-    {
       "id": "pyr",
       "art": "ios",
       "kind": "iOS app",
@@ -484,12 +484,30 @@
         "Multi-perspective, RAG-constrained LLM synthesis."
       ],
       "gallery": [
-        { "src": "images/pyr/pyr-bible.webp", "caption": "Holy Bible — Old & New Testament" },
-        { "src": "images/pyr/pyr-gospels.webp", "caption": "New Testament — Gospels" },
-        { "src": "images/pyr/pyr-john-ch1.webp", "caption": "John Chapter 1 — Context, typological alignments & commentary" },
-        { "src": "images/pyr/pyr-prayer.webp", "caption": "Prayer — Rosary (Joyful Mysteries)" },
-        { "src": "images/pyr/pyr-fathers.webp", "caption": "Church Fathers — Apostolic" },
-        { "src": "images/pyr/pyr-doctors.webp", "caption": "Doctors of the Church — Scholastic" }
+        {
+          "src": "images/pyr/pyr-bible.webp",
+          "caption": "Holy Bible — Old & New Testament"
+        },
+        {
+          "src": "images/pyr/pyr-gospels.webp",
+          "caption": "New Testament — Gospels"
+        },
+        {
+          "src": "images/pyr/pyr-john-ch1.webp",
+          "caption": "John Chapter 1 — Context, typological alignments & commentary"
+        },
+        {
+          "src": "images/pyr/pyr-prayer.webp",
+          "caption": "Prayer — Rosary (Joyful Mysteries)"
+        },
+        {
+          "src": "images/pyr/pyr-fathers.webp",
+          "caption": "Church Fathers — Apostolic"
+        },
+        {
+          "src": "images/pyr/pyr-doctors.webp",
+          "caption": "Doctors of the Church — Scholastic"
+        }
       ]
     },
     {
@@ -533,21 +551,114 @@
         "Guided by Domain-Driven Design, Clean Architecture and User Story Mapping (documented in the Architecture of Summersolt essays)."
       ],
       "gallery": [
-        { "group": "Summersolt Parent App", "src": "images/summersolt/summersolt-discover.webp", "caption": "Parent App — Camps near you (map discovery)" },
-        { "group": "Summersolt Parent App", "src": "images/summersolt/summersolt-wishlist-map.webp", "caption": "Parent App — Wish list radius map" },
-        { "group": "Summersolt Parent App", "src": "images/summersolt/summersolt-wishlist-cal.webp", "caption": "Parent App — Wish list calendar & list view" },
-        { "group": "Summersolt Parent App", "src": "images/summersolt/summersolt-activities.webp", "caption": "Parent App — Activity filters" },
-        { "group": "Summersolt Parent App", "src": "images/summersolt/summersolt-plan.webp", "caption": "Parent App — Weekly comparison per child" },
-        { "group": "Summersolt Parent App", "src": "images/summersolt/summersolt-reserve.webp", "caption": "Parent App — Summary & reservation" },
-        { "group": "CampFire — Provider Admin", "src": "images/summersolt/campfire-01-storefront.webp", "caption": "CampFire — Drag-and-drop branded storefront builder" },
-        { "group": "CampFire — Provider Admin", "src": "images/summersolt/campfire-02-camps.webp", "caption": "CampFire — Camp locations" },
-        { "group": "CampFire — Provider Admin", "src": "images/summersolt/campfire-03-counselors.webp", "caption": "CampFire — Counselors & team" },
-        { "group": "CampFire — Provider Admin", "src": "images/summersolt/campfire-04-programs.webp", "caption": "CampFire — Program catalog" },
-        { "group": "CampFire — Provider Admin", "src": "images/summersolt/campfire-05-sessions.webp", "caption": "CampFire — Sessions, capacity & publishing" },
-        { "group": "CampFire — Provider Admin", "src": "images/summersolt/campfire-06-registrations.webp", "caption": "CampFire — Multi-channel registrations & revenue" },
-        { "group": "CampFire — Provider Admin", "src": "images/summersolt/campfire-07-pricing.webp", "caption": "CampFire — Dynamic pricing policy rules & simulator" },
-        { "group": "CampFire — Provider Admin", "src": "images/summersolt/campfire-08-documents.webp", "caption": "CampFire — Custom digital registration form builder" },
-        { "group": "CampFire — Provider Admin", "src": "images/summersolt/campfire-09-photos.webp", "caption": "CampFire — Session photo sharing" }
+        {
+          "group": "Summersolt Parent App",
+          "src": "images/summersolt/summersolt-discover.webp",
+          "caption": "Parent App — Camps near you (map discovery)"
+        },
+        {
+          "group": "Summersolt Parent App",
+          "src": "images/summersolt/summersolt-wishlist-map.webp",
+          "caption": "Parent App — Wish list radius map"
+        },
+        {
+          "group": "Summersolt Parent App",
+          "src": "images/summersolt/summersolt-wishlist-cal.webp",
+          "caption": "Parent App — Wish list calendar & list view"
+        },
+        {
+          "group": "Summersolt Parent App",
+          "src": "images/summersolt/summersolt-activities.webp",
+          "caption": "Parent App — Activity filters"
+        },
+        {
+          "group": "Summersolt Parent App",
+          "src": "images/summersolt/summersolt-plan.webp",
+          "caption": "Parent App — Weekly comparison per child"
+        },
+        {
+          "group": "Summersolt Parent App",
+          "src": "images/summersolt/summersolt-reserve.webp",
+          "caption": "Parent App — Summary & reservation"
+        },
+        {
+          "group": "CampFire — Provider Admin",
+          "src": "images/summersolt/campfire-01-storefront.webp",
+          "caption": "CampFire — Drag-and-drop branded storefront builder"
+        },
+        {
+          "group": "CampFire — Provider Admin",
+          "src": "images/summersolt/campfire-02-camps.webp",
+          "caption": "CampFire — Camp locations"
+        },
+        {
+          "group": "CampFire — Provider Admin",
+          "src": "images/summersolt/campfire-03-counselors.webp",
+          "caption": "CampFire — Counselors & team"
+        },
+        {
+          "group": "CampFire — Provider Admin",
+          "src": "images/summersolt/campfire-04-programs.webp",
+          "caption": "CampFire — Program catalog"
+        },
+        {
+          "group": "CampFire — Provider Admin",
+          "src": "images/summersolt/campfire-05-sessions.webp",
+          "caption": "CampFire — Sessions, capacity & publishing"
+        },
+        {
+          "group": "CampFire — Provider Admin",
+          "src": "images/summersolt/campfire-06-registrations.webp",
+          "caption": "CampFire — Multi-channel registrations & revenue"
+        },
+        {
+          "group": "CampFire — Provider Admin",
+          "src": "images/summersolt/campfire-07-pricing.webp",
+          "caption": "CampFire — Dynamic pricing policy rules & simulator"
+        },
+        {
+          "group": "CampFire — Provider Admin",
+          "src": "images/summersolt/campfire-08-documents.webp",
+          "caption": "CampFire — Custom digital registration form builder"
+        },
+        {
+          "group": "CampFire — Provider Admin",
+          "src": "images/summersolt/campfire-09-photos.webp",
+          "caption": "CampFire — Session photo sharing"
+        }
+      ]
+    },
+    {
+      "id": "chai-gateway",
+      "art": "gateway",
+      "kind": "AI gateway",
+      "status": "Co-founded",
+      "title": "chAI: Rust AI gateway",
+      "blurb": "Configurable gateway built in Rust to control access to, and content from, multiple LLM providers.",
+      "role": "chai",
+      "lenses": [
+        "ai",
+        "founder"
+      ],
+      "skills": [
+        "rust",
+        "llm-gateway"
+      ],
+      "links": [],
+      "summary": "A configurable AI gateway written in Rust that controlled access to and content from multiple LLM providers.",
+      "facts": [
+        {
+          "k": "Role",
+          "v": "Co-Founder & Developer"
+        },
+        {
+          "k": "Language",
+          "v": "Rust"
+        }
+      ],
+      "points": [
+        "Multi-language policy extensibility model for third-party developers.",
+        "Deterministic and probabilistic policies evaluated, accepted or overrode upstream AI requests."
       ]
     }
   ],
