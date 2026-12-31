@@ -467,7 +467,8 @@
   }
   function renderEdu() {
     $("edu").innerHTML = data.education.map(function (e) {
-      return '<div class="edu-item"><h3>' + esc(e.title) + '</h3><p class="edu-school">' + esc(e.school) + '</p><p class="edu-meta">' + esc(e.meta) + "</p></div>";
+      return '<div class="edu-item"><h3>' + esc(e.title) + '</h3><p class="edu-school">' + esc(e.school) + '</p><p class="edu-meta">' + esc(e.meta) + "</p>" +
+        (e.award ? '<p class="edu-award">' + esc(e.award) + "</p>" : "") + "</div>";
     }).join("") +
       '<div class="edu-item"><h3>Languages</h3><ul class="langs">' +
       data.languages.map(function (l) { return "<li><strong>" + esc(l.name) + "</strong> · " + esc(l.level) + "</li>"; }).join("") +
