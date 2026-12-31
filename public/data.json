@@ -765,6 +765,11 @@
       "id": "indiana-api2",
       "kind": "Engagement",
       "title": "Agentic Data Strategy",
+      "pdf": {
+        "url": "articles/agentic-data-strategy.pdf",
+        "thumb": "images/agentic-data-strategy-thumb.webp",
+        "label": "Agentic Data Strategy Architecture"
+      },
       "client": "State of Indiana, Office of Technology and Management Performance Hub",
       "blurb": "Enterprise architecture approach for state service delivery, plus federated data management.",
       "role": "salesforce",
