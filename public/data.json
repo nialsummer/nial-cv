@@ -1295,6 +1295,14 @@
         {
           "text": "Studied computer programming (C, Unix, Pascal and Assembly).",
           "lenses": []
+        },
+        {
+          "text": "Built a library management system in Pascal.",
+          "lenses": []
+        },
+        {
+          "text": "Built an IDE in C (subsequently used to continue development of the IDE itself).",
+          "lenses": []
         }
       ],
       "engagements": [],
@@ -1642,7 +1650,8 @@
       ],
       "note": "Where programming started: C, Unix, Pascal and Assembly at Donahies School of Computing.",
       "highlights": [
-        "National Certificate in Computer Programming, Donahies (1988–1990)"
+        "National Certificate in Computer Programming, Donahies (1988–1990)",
+        "Built a library management system in Pascal and a self-hosted IDE in C"
       ]
     },
     {
