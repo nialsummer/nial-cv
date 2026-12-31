@@ -486,7 +486,7 @@ strong { font-weight: 600; color: var(--ink); }
 .strip-axis span:last-child { transform: translateX(-100%); }
 
 /* ---------- Career grid: skills rail + roles ---------- */
-.career-grid { --career-pane-h: clamp(520px, 72vh, 860px); display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: var(--s-7); align-items: start; }
+.career-grid { --career-pane-h: clamp(416px, 58vh, 688px); display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: var(--s-7); align-items: start; }
 .skills {
   height: var(--career-pane-h); overflow-y: auto; overscroll-behavior: contain;
   display: flex; flex-direction: column; gap: var(--s-4);
