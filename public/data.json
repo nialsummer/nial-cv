@@ -1443,19 +1443,6 @@
         "dataweave",
         "mulesoft"
       ]
-    },
-    {
-      "meta": "MuleSoft technical series · 2013–2015",
-      "title": "Securing Web APIs & SOA School",
-      "text": "Technical guides covering SOAP-to-REST modernization and enterprise API security.",
-      "url": "",
-      "lenses": [
-        "enterprise"
-      ],
-      "skills": [
-        "api-security",
-        "soa"
-      ]
     }
   ],
   "education": [
