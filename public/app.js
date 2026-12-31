@@ -246,24 +246,51 @@
     var today = el("span", "", "today"); today.style.left = "100%"; axis.appendChild(today);
 
     /* Place lane: one bar per stay */
+    var cityAbbr = {
+      "Dublin": "DUB",
+      "Seville": "SEV",
+      "Heidelberg": "HD",
+      "Buenos Aires": "BA",
+      "San Francisco": "SF",
+      "Okemos": "OKM"
+    };
+    var placeBars = [];
     data.stops.forEach(function (s, n) {
       s.years.forEach(function (v) {
         var w = pct(v.end || T1) - pct(v.start);
-        var bar = el("button", "bar bar-place" + (w < 7 ? " is-tiny" : "") +
+        var abbr = s.abbr || cityAbbr[s.city] || s.city.slice(0, 3).toUpperCase();
+        var bar = el("button", "bar bar-place" +
           (has(s.manners, "craft") ? " is-craft" : "") +
           (v.approx || v.approxStart ? " is-approx-start" : "") + (v.approx || v.approxEnd ? " is-approx-end" : "") +
           (v.end ? "" : " is-open-ended"),
-          "<b>" + (n + 1) + "</b><span>" + esc(s.city) + "</span>");
+          esc(s.city));
         bar.type = "button";
         bar.dataset.lane = "p";
         bar.dataset.stop = s.id;
+        bar.dataset.full = s.city;
+        bar.dataset.abbr = abbr;
         bar.style.left = pct(v.start) + "%";
         bar.style.width = w + "%";
         bar.title = s.city + " · " + yearsLong(v);
-        bar.setAttribute("aria-label", "Stop " + (n + 1) + ", " + s.city + ", " + yearsLong(v) + ": " + v.label);
+        bar.setAttribute("aria-label", s.city + ", " + yearsLong(v) + ": " + v.label);
         lanes.appendChild(bar);
+        placeBars.push(bar);
       });
     });
+
+    function fitPlaceBars() {
+      placeBars.forEach(function (bar) {
+        bar.classList.remove("is-abbr");
+        bar.textContent = bar.dataset.full;
+        if (bar.scrollWidth > bar.clientWidth + 1) {
+          bar.textContent = bar.dataset.abbr;
+          bar.classList.add("is-abbr");
+        }
+      });
+    }
+    window.addEventListener("resize", fitPlaceBars, { passive: true });
+    requestAnimationFrame(fitPlaceBars);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlaceBars);
 
     /* Role lanes */
     data.roles.forEach(function (r) {

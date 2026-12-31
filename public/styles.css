@@ -464,15 +464,12 @@ strong { font-weight: 600; color: var(--ink); }
 .bar.is-hit { background: var(--signal-fill); border-color: var(--signal-fill); color: var(--signal-ink); }
 .bar.is-tiny.is-hit { color: transparent; }
 .bar-place { gap: 6px; background: var(--surface-2); border-color: var(--ink-2); color: var(--ink); }
-.bar-place b { font-weight: 500; opacity: .6; }
-.bar-place.is-tiny { padding: 0; justify-content: center; color: var(--ink); }
-.bar-place.is-tiny span { display: none; }
-.bar-place.is-tiny:hover { color: var(--paper); }
+.bar-place.is-abbr { padding: 0 4px; justify-content: center; letter-spacing: .03em; }
 .bar-place:hover, .bar-place:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .bar-place.is-craft { background-image: repeating-linear-gradient(135deg, transparent 0 4px, var(--line-strong) 4px 5px); }
 .bar-place.is-approx-start { border-left-style: dashed; }
 .bar-place.is-approx-end { border-right-style: dashed; }
-.bar-place.is-hit, .bar-place.is-tiny.is-hit { background: var(--signal-fill); border-color: var(--signal-fill); color: var(--signal-ink); }
+.bar-place.is-hit { background: var(--signal-fill); border-color: var(--signal-fill); color: var(--signal-ink); }
 .playhead { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--signal-fill); z-index: 3; pointer-events: none; transition: left var(--t-med) var(--ease-out); }
 .playhead::after {
   content: attr(data-year); position: absolute; bottom: 100%; left: 50%; translate: -50% 0;
