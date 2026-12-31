@@ -221,7 +221,7 @@
     detailFor = id;
     var s = stopById[id], box = $("stop-detail");
     if (!s) {
-      box.innerHTML = '<p class="stop-hint">Pick a stop on the map, drag the year marker, or choose a manner of work.</p>';
+      box.innerHTML = '<p class="stop-hint">Pick a stop on the map, drag the year marker, or choose a role.</p>';
       return;
     }
     box.innerHTML =
@@ -301,6 +301,8 @@
 
   function goToRole(id) {
     var li = $("role-" + id);
+    state.manner = state.stop = state.year = state.skill = null;
+    manualRoles = {};
     manualRoles[id] = true;
     apply();
     li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -541,22 +543,33 @@
     setTimeout(function () { apply(); document.body.classList.remove("is-swapping"); }, reduceMotion ? 0 : 160);
   }
   function setSkill(id) {
-    state.skill = state.skill === id ? null : id;
+    var next = state.skill === id ? null : id;
+    state.skill = next;
+    state.manner = state.stop = state.year = null;
+    manualRoles = {};
     apply();
   }
 
   function setManner(id) {
-    state.manner = state.manner === id ? null : id;
+    var next = state.manner === id ? null : id;
+    state.manner = next;
+    state.skill = state.stop = state.year = null;
+    manualRoles = {};
     apply();
   }
   /* Selecting a stop parks the year marker at the start of its latest stay. */
   function setStop(id) {
-    if (state.stop === id) { state.stop = null; state.year = null; }
-    else { state.stop = id; var ys = stopById[id].years; state.year = ys[ys.length - 1].start; }
+    var next = state.stop === id ? null : id;
+    state.manner = state.skill = null;
+    manualRoles = {};
+    if (!next) { state.stop = null; state.year = null; }
+    else { state.stop = next; var ys = stopById[next].years; state.year = ys[ys.length - 1].start; }
     apply();
   }
   /* Scrubbing picks whichever stop covers that year (none in a gap). */
   function setYear(y) {
+    state.manner = state.skill = null;
+    manualRoles = {};
     state.year = y;
     var s = stopAt(y);
     state.stop = s ? s.id : null;
