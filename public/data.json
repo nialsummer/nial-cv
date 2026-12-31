@@ -370,7 +370,7 @@
         { "src": "images/mfs/mfs-05-flow-trace.webp", "caption": "Inbound & outbound pathway tracing across Mule flows" },
         { "src": "images/mfs/mfs-06-mcp-try.webp", "caption": "Interactive MCP Try console — live JSON-RPC request runner" },
         { "src": "images/mfs/mfs-07-xml-source.webp", "caption": "Live XML flow slice, global configs & property inspector" },
-        { "src": "images/mfs/mfs-08-dataweave.webp", "caption": "Embedded DataWeave 2.0 Playground with live execution" },
+        { "src": "images/mfs/mfs-08-dataweave.webp?v=2", "caption": "Embedded DataWeave 2.0 Playground with live execution" },
         { "src": "images/mfs/mfs-09-var-lineage.webp", "caption": "Variable lineage tracing (Set / Used highlighted across flow)" }
       ]
     },
