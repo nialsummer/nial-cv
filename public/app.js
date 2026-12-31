@@ -928,6 +928,11 @@
         if (mannerLabel[q.get("manner")]) state.manner = q.get("manner");
         if (stopById[q.get("stop")]) { state.stop = q.get("stop"); var ys = stopById[state.stop].years; state.year = ys[ys.length - 1].start; }
       } catch (e) {}
+      if (!state.stop && !state.manner && !state.skill && stopById.michigan) {
+        state.stop = "michigan";
+        var mys = stopById.michigan.years;
+        state.year = mys[mys.length - 1].start;
+      }
 
       renderFacts();
       renderLensTabs();
