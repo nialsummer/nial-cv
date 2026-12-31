@@ -813,17 +813,34 @@
   });
 
   function navSpy() {
-    if (!("IntersectionObserver" in window)) return;
-    var links = {};
-    document.querySelectorAll(".nav a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
-        if (links[en.target.id]) links[en.target.id].setAttribute("aria-current", "true");
-      });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    Object.keys(links).forEach(function (k) { var s = $(k); if (s) io.observe(s); });
+    var links = {}, keys = [];
+    document.querySelectorAll(".nav a").forEach(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      links[id] = a;
+      keys.push(id);
+      a.addEventListener("click", function () { setActive(id); });
+    });
+    function setActive(id) {
+      keys.forEach(function (k) { links[k].removeAttribute("aria-current"); });
+      if (links[id]) links[id].setAttribute("aria-current", "true");
+    }
+    var lastId = keys[keys.length - 1];
+    function atBottom() {
+      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (atBottom()) { setActive(lastId); return; }
+        entries.forEach(function (en) {
+          if (en.isIntersecting) setActive(en.target.id);
+        });
+      }, { rootMargin: "-30% 0px -60% 0px" });
+      keys.forEach(function (k) { var s = $(k); if (s) io.observe(s); });
+    }
+    window.addEventListener("scroll", function () {
+      if (atBottom()) setActive(lastId);
+    }, { passive: true });
+    if (location.hash && links[location.hash.slice(1)]) setActive(location.hash.slice(1));
   }
 
   /* ---------- boot ---------- */
