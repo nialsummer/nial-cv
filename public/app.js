@@ -8,7 +8,7 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var state = { lens: "all", skill: null, manner: null, stop: null, year: null, role: null, source: null };
+  var state = { lens: "all", skill: null, manner: null, stop: null, year: null };
   var data = null;
   var skillLabel = {};   // id -> label
   var byId = {};         // asset / engagement / role id -> record
@@ -278,7 +278,7 @@
         bar.style.width = w + "%";
         bar.title = s.label + " · " + r.dates;
         bar.setAttribute("aria-label", s.label + ", " + r.title + ", " + r.dates + ". Go to role.");
-        bar.addEventListener("click", function () { setRole(r.id); });
+        bar.addEventListener("click", function () { goToRole(r.id); });
         lanes.appendChild(bar);
         traceables.push({ el: bar, rec: r, type: "bar" });
       });
@@ -293,59 +293,13 @@
       'style="width:calc(' + pct(maxY) + '% + 14px)" />');
     scrub.firstChild.addEventListener("input", function (e) { setYear(+e.target.value); });
 
-    var gutter = el("div", "strip-gutter",
-      '<span class="g-place"><i class="g-dot" aria-hidden="true"></i>Place</span>' +
-      '<span class="g-role"><i class="g-dot" aria-hidden="true"></i>Roles</span>' +
-      '<span></span>' +
-      '<span class="g-time"><i class="g-dot" aria-hidden="true"></i>Year</span>');
+    var gutter = el("div", "strip-gutter", "<span>Place</span><span>Roles</span><span></span><span>Year</span>");
     var main = el("div", "strip-main");
     main.append(lanes, scrub, axis);
     $("strip").append(gutter, main);
   }
 
-  function roleActiveInYear(r, y) {
-    if (!r || !r.spans) return false;
-    return r.spans.some(function (s) {
-      var a = Math.floor(ym(s.start));
-      var b = Math.floor(s.end ? ym(s.end) : T1);
-      return y >= a && y <= b;
-    });
-  }
-  function activeSource() {
-    if (state.source === "role" && state.role) return "role";
-    if (state.source === "time" && state.year != null) return "time";
-    if (state.source === "place" && state.stop) return "place";
-    if (state.role) return "role";
-    if (state.stop) return "place";
-    if (state.year != null) return "time";
-    return null;
-  }
-  function setRole(id) {
-    if (state.role === id) {
-      state.role = null;
-      state.source = activeSource();
-      apply();
-      return;
-    }
-    state.role = id;
-    state.stop = null;
-    state.year = null;
-    state.source = "role";
-    manualRoles[id] = true;
-    apply();
-    var li = $("role-" + id);
-    if (li) {
-      li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
-      li.classList.remove("is-flash");
-      void li.offsetWidth;
-      li.classList.add("is-flash");
-    }
-  }
   function goToRole(id) {
-    state.role = id;
-    state.stop = null;
-    state.year = null;
-    state.source = "role";
     var li = $("role-" + id);
     manualRoles[id] = true;
     apply();
@@ -585,41 +539,28 @@
   }
   function setSkill(id) {
     state.skill = state.skill === id ? null : id;
-    state.source = state.skill ? "skill" : activeSource();
     apply();
   }
 
   function setManner(id) {
     state.manner = state.manner === id ? null : id;
-    state.source = state.manner ? "manner" : activeSource();
     apply();
   }
   /* Selecting a stop parks the year marker at the start of its latest stay. */
   function setStop(id) {
-    if (state.stop === id) {
-      state.stop = null;
-      state.year = null;
-      state.source = activeSource();
-    } else {
-      state.stop = id;
-      state.role = null;
-      var ys = stopById[id].years;
-      state.year = ys[ys.length - 1].start;
-      state.source = "place";
-    }
+    if (state.stop === id) { state.stop = null; state.year = null; }
+    else { state.stop = id; var ys = stopById[id].years; state.year = ys[ys.length - 1].start; }
     apply();
   }
   /* Scrubbing picks whichever stop covers that year (none in a gap). */
   function setYear(y) {
     state.year = y;
-    state.role = null;
     var s = stopAt(y);
     state.stop = s ? s.id : null;
-    state.source = "time";
     apply();
   }
   function clearTrace() {
-    state.skill = state.manner = state.stop = state.year = state.role = state.source = null;
+    state.skill = state.manner = state.stop = state.year = null;
     apply();
   }
 
@@ -659,13 +600,9 @@
       if (owner && owner.manners) checks.push(has(owner.manners, state.manner));
     }
     var st = stopById[state.stop];
-    var rid = rec.spans ? rec.id : rec.role;
-    if (state.role && rid) {
-      checks.push(rid === state.role);
-    } else if (state.source === "time" && state.year != null && rid) {
-      checks.push(roleActiveInYear(byId[rid], state.year));
-    } else if (st && st.roleIds.length && rid) {
-      checks.push(has(st.roleIds, rid));
+    if (st && st.roleIds.length) {
+      var rid = rec.spans ? rec.id : rec.role;
+      if (rid) checks.push(has(st.roleIds, rid));
     }
     var ok = checks.indexOf(false) === -1;
     return { ok: ok, hit: ok && checks.length > 0 };
@@ -685,15 +622,7 @@
     var lens = data.lenses.filter(function (l) { return l.id === state.lens; })[0] || data.lenses[0];
     state.lens = lens.id;
     var st = stopById[state.stop];
-    var tracing = !!(state.skill || state.manner || state.role || (state.source === "time" && state.year != null) || (st && st.roleIds.length));
-    var careerEl = $("career");
-    if (careerEl) {
-      if (state.source === "place" || state.source === "role" || state.source === "time") {
-        careerEl.dataset.traceSource = state.source;
-      } else {
-        delete careerEl.dataset.traceSource;
-      }
-    }
+    var tracing = !!(state.skill || state.manner || (st && st.roleIds.length));
 
     /* Lens tabs + hero copy */
     Array.prototype.forEach.call($("lens-tabs").children, function (b) {
@@ -764,9 +693,7 @@
     var parts = [];
     if (state.skill) parts.push(skillLabel[state.skill]);
     if (state.manner) parts.push(mannerLabel[state.manner]);
-    if (state.role && byId[state.role]) parts.push(byId[state.role].company.split(" · ")[0]);
-    if (state.source === "time" && state.year != null) parts.push(String(state.year));
-    else if (st) parts.push(st.city);
+    if (st) parts.push(st.city);
     if (parts.length) {
       var plural = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
       status.innerHTML = "<span>Tracing <b>" + esc(parts.join(" · ")) + "</b>: " +
