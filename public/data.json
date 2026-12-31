@@ -241,19 +241,19 @@
       "points": [],
       "gallery": [
         {
-          "src": "images/mfs/mfs-01-open-app.webp",
-          "caption": "Launching Mule Flow Studio via /open-app in Claude Desktop"
+          "src": "images/mfs/mfs-01-open-app.webp?v=2",
+          "caption": "Launching Mule Flow Studio via /mfs:open-app and selecting a workspace app"
         },
         {
-          "src": "images/mfs/mfs-02-inline-flow.webp",
-          "caption": "Inline MCP App — flow diagram rendered inside the conversation"
+          "src": "images/mfs/mfs-02-inline-flow.webp?v=2",
+          "caption": "Inline MCP App rendered directly inside the conversation"
         },
         {
-          "src": "images/mfs/mfs-03-inline-mcp.webp",
-          "caption": "Inline MCP App — Tools, Resources & Prompts inspector"
+          "src": "images/mfs/mfs-03-inline-mcp.webp?v=2",
+          "caption": "Full-window flow diagram with local Mule runtime controls"
         },
         {
-          "src": "images/mfs/mfs-04-mcp-overview.webp",
+          "src": "images/mfs/mfs-04-mcp-overview.webp?v=2",
           "caption": "Full-window view — MCP server tools, resources & session gate"
         },
         {
