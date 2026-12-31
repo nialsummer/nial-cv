@@ -243,8 +243,8 @@ strong { font-weight: 600; color: var(--ink); }
   text-wrap: balance; padding-top: var(--s-2);
 }
 .hero-summary { max-width: 62ch; color: var(--sheet-ink-2); font-size: var(--fs-lead); line-height: 1.6; }
-.hero-headline, .hero-summary { transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out); }
-.is-swapping .hero-headline, .is-swapping .hero-summary { opacity: 0; transform: translateY(6px); }
+.hero-headline { transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out); }
+.is-swapping .hero-headline { opacity: 0; transform: translateY(6px); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); padding-top: var(--s-3); }
 
 .titleblock { border: 1px solid var(--sheet-line); background: rgba(8, 14, 30, .45); min-width: 0; }

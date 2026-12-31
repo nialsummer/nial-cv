@@ -697,7 +697,6 @@
       b.tabIndex = on ? 0 : -1;
     });
     $("lens-headline").textContent = lens.headline;
-    $("lens-summary").textContent = lens.summary;
 
     /* Trace every role, card, bar, engagement and publication */
     var hits = { role: 0, project: 0 };
