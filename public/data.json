@@ -802,6 +802,11 @@
       "id": "excess-costs",
       "kind": "Engagement",
       "title": "AI-driven Claims Justification",
+      "pdf": {
+        "url": "articles/missouri-dese-claims.pdf",
+        "thumb": "images/missouri-dese-claims-thumb.webp",
+        "label": "Missouri DESE Claims Architecture"
+      },
       "client": "State Education Departments",
       "blurb": "AI-driven reconciliation of claims with supporting documentation before payment.",
       "role": "salesforce",
