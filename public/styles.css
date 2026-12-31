@@ -566,7 +566,15 @@ strong { font-weight: 600; color: var(--ink); }
 .work-link.is-hit { border-color: var(--signal-fill); background: var(--signal-soft); }
 
 /* ---------- Writing ---------- */
-.pubs { display: flex; flex-direction: column; }
+.pubs {
+  display: flex; flex-direction: column;
+  max-height: clamp(440px, 60vh, 680px); overflow-y: auto; overscroll-behavior: contain;
+  padding-right: 10px; scrollbar-gutter: stable;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.pubs::-webkit-scrollbar { width: 8px; }
+.pubs::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+.pubs::-webkit-scrollbar-track { background: transparent; }
 .pub { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line); transition: opacity var(--t-med); }
 .pub-meta { color: var(--ink-3); padding-top: 4px; }
 .pub h3 { font-family: var(--font-display); font-weight: 700; font-stretch: 104%; font-size: 17px; line-height: 1.3; text-wrap: balance; }
@@ -780,5 +788,5 @@ strong { font-weight: 600; color: var(--ink); }
   .hero { background: #fff; color: #000; }
   .role.is-collapsed .role-body { grid-template-rows: 1fr; visibility: visible; }
   .career-grid { grid-template-columns: 1fr; }
-  .roles { height: auto; max-height: none; overflow: visible; padding-right: 0; border-bottom: 0; }
+  .roles, .pubs { height: auto; max-height: none; overflow: visible; padding-right: 0; border-bottom: 0; }
 }
