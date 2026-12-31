@@ -207,6 +207,9 @@
       '<g class="grat-labels">' + labels + '</g><g class="legs">' + legs + "</g></svg>" + pins;
 
     $("stop-list").innerHTML = data.stops.map(function (s, n) {
+      return { s: s, n: n };
+    }).reverse().map(function (item) {
+      var s = item.s, n = item.n;
       return '<li><button type="button" class="stop-row" data-stop="' + esc(s.id) + '" aria-pressed="false">' +
         '<span class="stop-n">' + (n + 1) + "</span>" +
         '<span class="stop-name">' + esc(s.city) + "<small>" + esc(s.country) + "</small></span>" +
