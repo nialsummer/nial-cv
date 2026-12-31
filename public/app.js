@@ -130,6 +130,16 @@
           "</div>" +
         "</div>";
       li.querySelector("[data-open]").setAttribute("aria-label", "Details: " + a.title);
+      if (a.id !== "chai" && (hasGallery || primary)) {
+        li.classList.add("is-previewable");
+        li.addEventListener("click", function (e) {
+          if (e.target.closest("a, button")) return;
+          if (window.getSelection && String(window.getSelection()).trim()) return;
+          if (hasGallery) openGallery(a.id, 0);
+          else if (primary.embed) openViewer(a.title, primary.url);
+          else window.open(primary.url, "_blank", "noopener,noreferrer");
+        });
+      }
       list.appendChild(li);
       traceables.push({ el: li, rec: a, type: "project" });
     });

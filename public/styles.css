@@ -320,6 +320,7 @@ strong { font-weight: 600; color: var(--ink); }
   transition: opacity var(--t-med), border-color var(--t-fast), box-shadow var(--t-med), transform var(--t-med) var(--ease-out);
 }
 .card:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+.card.is-previewable { cursor: pointer; }
 .card-art {
   position: relative; height: 92px; display: grid; place-items: center;
   background-color: var(--sheet-bg);
