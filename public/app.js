@@ -580,6 +580,10 @@
     document.body.classList.add("is-swapping");
     setTimeout(function () { apply(); document.body.classList.remove("is-swapping"); }, reduceMotion ? 0 : 160);
   }
+  function scrollRolesTop() {
+    clearTimeout(scrollSettleTimer);
+    $("roles").scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }
   function setSkill(id) {
     var next = state.skill === id ? null : id;
     state.skill = next;
@@ -587,6 +591,7 @@
     manualRoles = {};
     apply();
     if (next) scrollFirstHitRole(true);
+    else scrollRolesTop();
   }
 
   function setManner(id) {
@@ -596,6 +601,7 @@
     manualRoles = {};
     apply();
     if (next) scrollFirstHitRole(true);
+    else scrollRolesTop();
   }
   /* Selecting a stop parks the year marker at the start of its latest stay. */
   function setStop(id) {
@@ -606,6 +612,7 @@
     else { state.stop = next; var ys = stopById[next].years; state.year = ys[ys.length - 1].start; }
     apply();
     if (next) scrollFirstHitRole(true);
+    else scrollRolesTop();
   }
   /* Scrubbing picks whichever stop covers that year (none in a gap). */
   function setYear(y) {
@@ -620,6 +627,7 @@
   function clearTrace() {
     state.skill = state.manner = state.stop = state.year = null;
     apply();
+    scrollRolesTop();
   }
 
   function syncChips() {
