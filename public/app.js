@@ -473,7 +473,10 @@
     } catch (e) { $("viewer-url").textContent = url; }
     $("viewer-external").href = url;
     viewerStage.classList.remove("is-loaded");
-    viewerFrame.src = url;
+    var frameUrl = /\.pdf(?:$|[?#])/i.test(url) && url.indexOf("#") === -1
+      ? url + "#view=FitH&pagemode=none"
+      : url;
+    viewerFrame.src = frameUrl;
     if (!viewer.open) viewer.showModal();
   }
   viewerFrame.addEventListener("load", function () {
