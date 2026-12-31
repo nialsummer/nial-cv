@@ -465,11 +465,6 @@
       "kind": "iOS app",
       "status": "Customer facing",
       "title": "Pyr",
-      "pdf": {
-        "url": "articles/pyr-architecture.pdf",
-        "thumb": "images/pyr-architecture-thumb.webp",
-        "label": "Pyr Clean Architecture"
-      },
       "blurb": "Direct-to-consumer iOS app for AI-driven typological alignments across biblical texts.",
       "role": "summersolt",
       "lenses": [
@@ -531,6 +526,11 @@
       "kind": "Marketplace · Web & Mobile",
       "status": "Customer facing",
       "title": "Summersolt & CampFire",
+      "pdf": {
+        "url": "articles/summersolt-architecture.pdf",
+        "thumb": "images/summersolt-architecture-thumb.webp",
+        "label": "Summersolt Clean Architecture"
+      },
       "blurb": "Two-sided marketplace built to connect parents with summer camp and extracurricular providers, with drag-and-drop branded storefronts.",
       "role": "summersolt",
       "lenses": [
