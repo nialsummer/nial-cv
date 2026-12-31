@@ -254,43 +254,25 @@
       "San Francisco": "SF",
       "Okemos": "OKM"
     };
-    var placeBars = [];
-    data.stops.forEach(function (s, n) {
+    data.stops.forEach(function (s) {
       s.years.forEach(function (v) {
         var w = pct(v.end || T1) - pct(v.start);
-        var abbr = s.abbr || cityAbbr[s.city] || s.city.slice(0, 3).toUpperCase();
-        var bar = el("button", "bar bar-place" +
+        var code = s.abbr || cityAbbr[s.city] || s.city.slice(0, 3).toUpperCase();
+        var bar = el("button", "bar bar-place is-abbr" +
           (has(s.manners, "craft") ? " is-craft" : "") +
           (v.approx || v.approxStart ? " is-approx-start" : "") + (v.approx || v.approxEnd ? " is-approx-end" : "") +
           (v.end ? "" : " is-open-ended"),
-          esc(s.city));
+          esc(code));
         bar.type = "button";
         bar.dataset.lane = "p";
         bar.dataset.stop = s.id;
-        bar.dataset.full = s.city;
-        bar.dataset.abbr = abbr;
         bar.style.left = pct(v.start) + "%";
         bar.style.width = w + "%";
         bar.title = s.city + " · " + yearsLong(v);
         bar.setAttribute("aria-label", s.city + ", " + yearsLong(v) + ": " + v.label);
         lanes.appendChild(bar);
-        placeBars.push(bar);
       });
     });
-
-    function fitPlaceBars() {
-      placeBars.forEach(function (bar) {
-        bar.classList.remove("is-abbr");
-        bar.textContent = bar.dataset.full;
-        if (bar.scrollWidth > bar.clientWidth + 1) {
-          bar.textContent = bar.dataset.abbr;
-          bar.classList.add("is-abbr");
-        }
-      });
-    }
-    window.addEventListener("resize", fitPlaceBars, { passive: true });
-    requestAnimationFrame(fitPlaceBars);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlaceBars);
 
     /* Role lanes */
     data.roles.forEach(function (r) {
