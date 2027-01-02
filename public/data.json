@@ -389,6 +389,7 @@
       "art": "docs",
       "kind": "Documentation",
       "status": "Internal",
+      "ribbon": "Claude Code & GSD Core",
       "title": "Introduction to Claude Code & Open GSD",
       "blurb": "Enablement documentation for building with Claude Code and Open GSD.",
       "role": "salesforce",
