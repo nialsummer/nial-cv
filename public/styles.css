@@ -204,6 +204,8 @@ strong { font-weight: 600; color: var(--ink); }
 
 /* ---------- Hero (title sheet) ---------- */
 .hero {
+  position: relative;
+  overflow: hidden;
   background-color: var(--sheet-bg);
   background-image:
     linear-gradient(var(--sheet-grid) 1px, transparent 1px),
@@ -211,6 +213,21 @@ strong { font-weight: 600; color: var(--ink); }
   background-size: 32px 32px;
   color: var(--sheet-ink);
   padding-block: clamp(40px, 7vw, 84px) clamp(36px, 5vw, 64px);
+}
+.hero-ribbon {
+  position: absolute; top: 26px; left: -44px; z-index: 2;
+  width: 176px; padding: 5px 0;
+  transform: rotate(-45deg);
+  background: var(--signal-fill); color: var(--signal-ink);
+  border-top: 1px solid rgba(255, 255, 255, .28);
+  border-bottom: 1px solid rgba(13, 22, 38, .22);
+  box-shadow: 0 3px 10px rgba(8, 14, 30, .45);
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 500;
+  line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; text-align: center;
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .hero-ribbon { top: 18px; left: -40px; width: 144px; padding: 3px 0; font-size: 8px; }
 }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); column-gap: var(--s-7); row-gap: var(--s-4); align-items: start; }
 .hero-eyebrow { grid-column: 1 / -1; }
