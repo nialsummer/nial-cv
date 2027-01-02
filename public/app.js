@@ -543,80 +543,67 @@
   var viewer = $("viewer");
   var viewerFrame = $("viewer-frame");
   var viewerStage = $("viewer-stage");
-  var viewerImgWrap = $("viewer-image-wrap");
-  var viewerImg = $("viewer-img");
+  var viewerExpandBtn = $("viewer-expand");
   var viewerReturnSheet = null;
   function setViewerExpanded(on) {
     viewer.classList.toggle("is-expanded", on);
-    if (viewer.classList.contains("is-image")) {
-      viewerImg.title = on ? "Click to collapse" : "Click to expand";
+    if (viewerExpandBtn) {
+      viewerExpandBtn.innerHTML = on
+        ? 'Collapse <span aria-hidden="true">⤡</span>'
+        : 'Expand <span aria-hidden="true">⤢</span>';
+      viewerExpandBtn.setAttribute("aria-label", on ? "Collapse to overlay" : "Expand full screen");
     }
   }
   function openViewer(url, title, opts) {
     opts = opts || {};
     viewerReturnSheet = opts.returnSheet || null;
     if (sheet.open) sheet.close();
-    var isImg = !!opts.img;
-    viewer.classList.toggle("is-image", isImg);
     setViewerExpanded(!!opts.expanded);
     $("viewer-title").textContent = title || "Preview";
     try {
       var u = new URL(url, location.href);
       $("viewer-url").textContent = u.origin === location.origin ? u.pathname.split("/").pop() : u.host;
     } catch (e) { $("viewer-url").textContent = url; }
+    var isPdf = /\.pdf(?:$|[?#])/i.test(url);
     var ext = $("viewer-external");
     ext.href = url;
-    ext.innerHTML = (isImg ? "Open PDF" : "Open in new tab") + ' <span aria-hidden="true">↗</span>';
-    if (isImg) {
-      viewerFrame.src = "about:blank";
-      viewerImgWrap.hidden = false;
-      viewerImg.src = opts.img;
-      viewerImg.alt = title || "Document preview";
-      viewerImg.title = "Click to expand";
-      viewerStage.classList.add("is-loaded");
-    } else {
-      viewerImgWrap.hidden = true;
-      viewerImg.src = "";
-      viewerStage.classList.remove("is-loaded");
-      var frameUrl = /\.pdf(?:$|[?#])/i.test(url) && url.indexOf("#") === -1
-        ? url + "#view=FitH&pagemode=none"
-        : url;
-      viewerFrame.src = frameUrl;
-    }
+    ext.innerHTML = (isPdf ? "Open PDF" : "Open in new tab") + ' <span aria-hidden="true">↗</span>';
+    viewerStage.classList.remove("is-loaded");
+    var frameUrl = isPdf && url.indexOf("#") === -1
+      ? url + "#view=FitH&pagemode=none"
+      : url;
+    viewerFrame.src = frameUrl;
     if (!viewer.open) viewer.showModal();
   }
   viewerFrame.addEventListener("load", function () {
     if (viewerFrame.src && viewerFrame.src !== "about:blank") viewerStage.classList.add("is-loaded");
   });
-  viewerImg.addEventListener("click", function () {
-    setViewerExpanded(!viewer.classList.contains("is-expanded"));
-  });
-  viewerImgWrap.addEventListener("click", function (e) {
-    if (viewer.classList.contains("is-expanded") && e.target === viewerImgWrap) {
-      setViewerExpanded(false);
-    }
-  });
+  if (viewerExpandBtn) {
+    viewerExpandBtn.addEventListener("click", function () {
+      setViewerExpanded(!viewer.classList.contains("is-expanded"));
+    });
+  }
   function closeViewer() {
     if (viewer.open) viewer.close();
   }
   viewer.addEventListener("cancel", function (e) {
-    if (viewer.classList.contains("is-image") && viewer.classList.contains("is-expanded")) {
+    if (viewer.classList.contains("is-expanded")) {
       e.preventDefault();
       setViewerExpanded(false);
     }
   });
   viewer.addEventListener("close", function () {
     viewerFrame.src = "about:blank";
-    viewerImg.src = "";
-    viewerImgWrap.hidden = true;
     viewerStage.classList.remove("is-loaded");
-    viewer.classList.remove("is-expanded", "is-image");
+    setViewerExpanded(false);
     var ret = viewerReturnSheet;
     viewerReturnSheet = null;
     if (ret) openSheet(ret);
   });
   viewer.querySelector(".viewer-head").addEventListener("click", function (e) {
-    if (viewer.classList.contains("is-expanded") && !e.target.closest("a, button")) closeViewer();
+    if (!e.target.closest("a, button")) {
+      setViewerExpanded(!viewer.classList.contains("is-expanded"));
+    }
   });
   $("viewer-close").addEventListener("click", closeViewer);
   viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
@@ -945,7 +932,6 @@
     var pdfBtn = e.target.closest("[data-pdf-url]");
     if (pdfBtn) {
       openViewer(pdfBtn.dataset.pdfUrl, pdfBtn.dataset.pdfTitle, {
-        img: pdfBtn.dataset.pdfImg || null,
         returnSheet: pdfBtn.dataset.pdfSheet || null
       });
       return;
