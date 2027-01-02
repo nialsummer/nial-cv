@@ -109,6 +109,11 @@
       li.innerHTML =
         '<div class="card-art">' +
           (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" />' : art(a.art)) +
+          (a.ribbon
+            ? '<span class="card-ribbon" title="' + esc(a.ribbon) + '">' +
+                esc(a.ribbon).replace(" &amp; ", "<br />&amp; ") +
+              "</span>"
+            : "") +
           '<span class="card-status" data-live="' + live + '">' + esc(a.status) + "</span>" +
         "</div>" +
         '<div class="card-body">' +
