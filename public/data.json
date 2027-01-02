@@ -1553,6 +1553,19 @@
       ]
     },
     {
+      "meta": "LinkedIn · Jun 2016",
+      "title": "Build Business Capabilities, not APIs",
+      "text": "Adopting a composable enterprise strategy built around core business capabilities rather than point-to-point APIs.",
+      "url": "https://www.linkedin.com/pulse/build-business-capabilities-apis-nial-darbey/",
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "api-strategy",
+        "enterprise-arch"
+      ]
+    },
+    {
       "meta": "MuleSoft whitepaper · May 2016",
       "title": "Best Practices for Microservices",
       "text": "Architectural patterns and governance practices for enterprise microservices adoption.",
@@ -1631,6 +1644,19 @@
       "skills": [
         "dataweave",
         "mulesoft"
+      ]
+    },
+    {
+      "meta": "LinkedIn · Apr 2015",
+      "title": "An Architecture for the API Economy",
+      "text": "Designing enterprise API architecture around customer experience across every business channel.",
+      "url": "https://www.linkedin.com/pulse/architecture-api-economy-nial-darbey/",
+      "lenses": [
+        "enterprise"
+      ],
+      "skills": [
+        "api-strategy",
+        "enterprise-arch"
       ]
     }
   ],
