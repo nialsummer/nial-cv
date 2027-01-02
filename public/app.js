@@ -111,7 +111,7 @@
           (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" />' : art(a.art)) +
           (a.ribbon
             ? '<span class="card-ribbon" title="' + esc(a.ribbon) + '">' +
-                esc(a.ribbon).replace(" &amp; ", "<br />&amp; ") +
+                esc(a.ribbon).replace(/^Built with /, "Built with<br />").replace(" &amp; ", "<br />&amp; ") +
               "</span>"
             : "") +
           '<span class="card-status" data-live="' + live + '">' + esc(a.status) + "</span>" +
